@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="이 제목, 웃겨요?"><meta property="og:description" content="AI가 쓴 짤 제목 심사. 5분이면 끝나요."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>짤 제목 심사 v3</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="이 제목, 웃겨요?"><meta property="og:description" content="AI가 쓴 짤 제목 심사. 몇 분이면 끝나요."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>짤 제목 심사 v3</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -61,7 +61,7 @@ textarea{min-height:140px;font-size:12px;font-family:ui-monospace,Menlo,monospac
 <div class="wrap">
   <section id="intro" class="panel">
     <h1>이 제목, 웃겨요?</h1>
-    <p>AI가 짤에 붙인 한 줄 제목 60개예요. 하나씩 보고 바로 느낌대로 골라 주세요. 5~7분 걸려요.</p>
+    <p>AI가 짤에 붙인 한 줄 제목 <span id="total">60</span>개예요. 하나씩 보고 바로 느낌대로 골라 주세요. 중간에 그만둬도 괜찮아요.</p>
     <div class="scale">
       <span>😂</span><span><b>웃김</b> 피식이라도 했다</span>
       <span>🙂</span><span><b>괜찮음</b> 안 웃기진 않은데 그냥 그럼</span>
@@ -76,7 +76,7 @@ textarea{min-height:140px;font-size:12px;font-family:ui-monospace,Menlo,monospac
   </section>
 
   <section id="judge" hidden>
-    <div class="top"><div class="bar"><i id="barfill"></i></div><span class="count" id="count">1/60</span></div>
+    <div class="top"><div class="bar"><i id="barfill"></i></div><span class="count" id="count">1</span></div>
     <div class="shot"><img id="photo" alt="심사할 짤"><div class="cap" id="cap"></div></div>
     <div class="rates">
       <button class="rate" data-v="웃김" aria-pressed="false"><span>😂</span>웃김</button>
@@ -113,7 +113,8 @@ textarea{min-height:140px;font-size:12px;font-family:ui-monospace,Menlo,monospac
 <script>
 const ITEMS=[{"id": "V301", "img": "7b5882c2", "cap": "치과 선생님이 더 크게 벌리래서"}, {"id": "V302", "img": "7b5882c2", "cap": "굴에서 누가 돌아왔게~!!!"}, {"id": "V303", "img": "e8cdca1a", "cap": "택시!"}, {"id": "V304", "img": "e8cdca1a", "cap": "저요 저요 제가 할게요"}, {"id": "V305", "img": "e4d18c2b", "cap": "엄마 같이 가!!"}, {"id": "V306", "img": "d93df847", "cap": "몇 시인데 이제 들어와"}, {"id": "V307", "img": "b6cbdf25", "cap": "흠 썬크림 바를걸.."}, {"id": "V308", "img": "9f171794", "cap": "이 쿠션 정보 좀요"}, {"id": "V309", "img": "4f0d1c2a", "cap": "택배 온다더니 안 옴"}, {"id": "V310", "img": "2cfeaa08", "cap": "토슈즈 신고 버틴 지 300년"}, {"id": "V311", "img": "118131cd", "cap": "엄마랑 정상 인증샷"}, {"id": "V312", "img": "1445953e", "cap": "어서 오세요 몇 분이세요?"}, {"id": "V313", "img": "45bcd2cc", "cap": "엄마 오늘 친구네서 자고 와도 돼?"}, {"id": "V314", "img": "2fde1468", "cap": "가슴 운동만 하는 헬스 친구들"}, {"id": "V315", "img": "0a579085", "cap": "찜질방 바닥 지지는 중"}, {"id": "V316", "img": "3d99f54a", "cap": "방금 누가 떠들었어"}, {"id": "V317", "img": "3d99f54a", "cap": "엄마가 성적표 봤을 때"}, {"id": "V318", "img": "158a2715", "cap": "버스 손잡이 안 닿음"}, {"id": "V319", "img": "158a2715", "cap": "편의점 맨 위 칸 과자"}, {"id": "V320", "img": "8a6998b8", "cap": "어머 계산을 벌써 하셨어요?"}, {"id": "V321", "img": "8a6998b8", "cap": "제가요? 반장이요?"}, {"id": "V322", "img": "ba0bb45e", "cap": "수강신청 10초 전"}, {"id": "V323", "img": "ba0bb45e", "cap": "콘서트 티켓팅 1분 전"}, {"id": "V324", "img": "c09179d8", "cap": "삼겹살 뒤집는 소리 들림"}, {"id": "V325", "img": "c09179d8", "cap": "한 입만"}, {"id": "V326", "img": "dc50e1de", "cap": "집 나온 지 3분 만에 후회 중"}, {"id": "A01", "img": "7b5882c2", "cap": "하품하다가 턱 빠진 거 아니지?"}, {"id": "A02", "img": "45bcd2cc", "cap": "엄마 사랑해 그래서 말인데"}, {"id": "A04", "img": "94211fa0", "cap": "냉탕 47초째"}, {"id": "A06", "img": "c09179d8", "cap": "아까 떨어뜨린 거 다 봤어"}, {"id": "A09", "img": "2cfeaa08", "cap": "선생님이 힘 빼랬는데 다 뺐어요"}, {"id": "A10", "img": "e4d18c2b", "cap": "꼭 한 명씩 있지"}, {"id": "A11", "img": "f98708ee", "cap": "김밥 재료 대기 중"}, {"id": "A13", "img": "158a2715", "cap": "윗집 층간소음 확인하러 가는 길"}, {"id": "F301", "img": "0a579085", "cap": "샤워하고 안 닦고 바로 누웠지?"}, {"id": "F302", "img": "118131cd", "cap": "엄마 여기 와이파이 안 터져"}, {"id": "F303", "img": "1445953e", "cap": "바닷물 들어간 거예요 안 울었어요"}, {"id": "F304", "img": "158a2715", "cap": "엄마 과자 맨 위 칸에 숨긴 거 알아"}, {"id": "F305", "img": "158a2715", "cap": "여기서 와이파이 한 칸 떠"}, {"id": "F306", "img": "2cfeaa08", "cap": "제 순서 아직이에요?"}, {"id": "F307", "img": "2fde1468", "cap": "하체는 안 하는 형들"}, {"id": "F308", "img": "3d99f54a", "cap": "지금 웃은 사람 나와"}, {"id": "F309", "img": "3d99f54a", "cap": "풀네임 부르기 직전"}, {"id": "F310", "img": "45bcd2cc", "cap": "우리 아기 이대로 동결건조"}, {"id": "F311", "img": "4f0d1c2a", "cap": "왕년엔 나도 공 좀 쫓았어"}, {"id": "F312", "img": "7b5882c2", "cap": "아 더 크게요?"}, {"id": "F313", "img": "7b5882c2", "cap": "축가 고음 파트"}, {"id": "F314", "img": "8a6998b8", "cap": "저요? 제가 1등이요?"}, {"id": "F315", "img": "8a6998b8", "cap": "깜짝이야 노크 좀 하지"}, {"id": "F316", "img": "9f171794", "cap": "깨우지 마 꿈에서 고백받았어"}, {"id": "F317", "img": "b6cbdf25", "cap": "나 보라카이 다녀온 거 티 나?"}, {"id": "F318", "img": "ba0bb45e", "cap": "제발 체크아웃 한 시간만"}, {"id": "F319", "img": "ba0bb45e", "cap": "살 안 찌게 기도해 드릴게요"}, {"id": "F320", "img": "c09179d8", "cap": "엄마한텐 비밀로 할게 한 입만"}, {"id": "F321", "img": "c09179d8", "cap": "나 아직 저녁 안 먹었어"}, {"id": "F322", "img": "d93df847", "cap": "그 옷 입고 나가게?"}, {"id": "F323", "img": "dc50e1de", "cap": "케이지 문 열려 있길래.."}, {"id": "F324", "img": "e4d18c2b", "cap": "같이 가 나도 이 집 애야"}, {"id": "F325", "img": "e8cdca1a", "cap": "사장님 여기 한 그릇 더요"}, {"id": "F326", "img": "e8cdca1a", "cap": "저 이번 판 기권할게요"}];
 const REASONS=["이해 안 됨","AI 같음","뻔함","억지","말투 어색"];
-const KEY="v3-review";
+const ROUND="v3";
+const KEY=ROUND+"-review";
 const ENDPOINT="https://script.google.com/macros/s/AKfycbzVZ2PZ23g8kMoac_-pKFv4NHVcr7Sis5Ocm_CGMt-gJj0XwYyenn7QOxa3VM24mPW1/exec";  // Apps Script 웹 앱 URL (…/exec). 비어 있으면 저장 안 하고 복사만
 function send(it){
   if(!ENDPOINT)return;
@@ -159,7 +160,7 @@ function finish(){
   $("partial").hidden=n>=all;$("partial").textContent=all+"개 중 "+n+"개 했어요. 한 것까지 저장됐어요.";
   $("resume").hidden=n>=all;
   const c={웃김:0,괜찮음:0,별로:0};
-  const lines=["[짤 제목 심사 v3] "+(st.nick||"익명")];
+  const lines=["[짤 제목 심사 "+ROUND+"] "+(st.nick||"익명")];
   st.order.forEach((it,k)=>{const a=st.ans[it.id]||{};if(a.r)c[a.r]++;
     let s=it.id+" "+(a.r||"-");if(a.why)s+="("+a.why+")";if(a.memo)s+=' "'+a.memo.replace(/"/g,"'")+'"';s+=" #"+(k+1)+" "+(a.sec||0)+"s";lines.push(s)});
   $("tally").innerHTML="";
@@ -191,6 +192,7 @@ $("copy").onclick=async()=>{
   $("copied").hidden=false;
 };
 
+$("total").textContent=ITEMS.length;
 const saved=load();
 if(saved&&saved.order&&saved.order.length===ITEMS.length){st=saved;if(st.done)finish();else{show("judge");render()}}
 </script>
