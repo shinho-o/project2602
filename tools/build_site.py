@@ -5,7 +5,7 @@
 """
 import json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROUNDS = [("v3", "data/v3_review_set.json", "docs"), ("v4", "data/v4_review_set.json", "docs/v4")]
+ROUNDS = [("v3", "data/v3_review_set.json", "docs", 0), ("v4", "data/v4_review_set.json", "docs/v4", 45)]  # 마지막 값: 사람당 보여 줄 개수 (0=전부)
 url = sys.argv[1] if len(sys.argv) > 1 else ""
 if url:
     assert re.match(r"^https://script\.google\.com/macros/s/[\w-]+/exec$", url), "웹 앱 URL 형식이 아님"
@@ -16,9 +16,9 @@ head = ('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta property="og:description" content="AI가 쓴 짤 제목 심사. 몇 분이면 끝나요.">'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
         'body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>')
-for rnd, setfile, outdir in ROUNDS:
+for rnd, setfile, outdir, maxn in ROUNDS:
     items = json.load(open(os.path.join(ROOT, setfile), encoding="utf-8"))["items"]
-    src = base.replace('const ROUND="v3";', f'const ROUND="{rnd}";', 1)
+    src = base.replace('const ROUND="v3";', f'const ROUND="{rnd}";', 1).replace("const MAXN=0;", f"const MAXN={maxn};", 1)
     src = re.sub(r"const ITEMS=\[.*?\];", lambda m: "const ITEMS=" + json.dumps(
         [{"id": x["id"], "img": x["img"], "cap": x["cap"]} for x in items], ensure_ascii=False).replace("<", "\u003c") + ";", src, count=1, flags=re.S)
     if url:
