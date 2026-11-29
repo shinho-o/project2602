@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PYTHONIOENCODING=utf-8 python \"C:/project2602/tools/precheck.py\"",
+            "timeout": 60,
+            "statusMessage": "배포 전 검사 중"
+          }
+        ]
+      }
+    ]
+  }
+}

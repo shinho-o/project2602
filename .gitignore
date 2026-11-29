@@ -1,0 +1,9 @@
+.env
+data/yt_comments.csv
+images/pool/
+data/yt_videos.csv
+images/internet/
+images/masterpiece/
+images/user/
+images/legend_kr/
+data/snapshots/

@@ -105,3 +105,17 @@ function doGet(e) {
 function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// ── 매일 백업: 시트 전체를 드라이브에 사본으로 저장 (폴더 "짤 제목 백업") ──
+// 설치: Apps Script 편집기에서 installBackupTrigger 를 한 번 실행 (권한 허용)
+function dailyBackup() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const it = DriveApp.getFoldersByName('짤 제목 백업');
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder('짤 제목 백업');
+  const name = '짤 제목 심사 백업 ' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+  DriveApp.getFileById(ss.getId()).makeCopy(name, folder);
+}
+function installBackupTrigger() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'dailyBackup').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('dailyBackup').timeBased().everyDays(1).atHour(4).inTimezone('Asia/Seoul').create();
+}
