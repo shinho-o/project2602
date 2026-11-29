@@ -143,7 +143,7 @@ const ENDPOINT="https://script.google.com/macros/s/AKfycbzVZ2PZ23g8kMoac_-pKFv4N
 function send(it){
   if(!ENDPOINT)return;
   const a=st.ans[it.id]||{};if(!a.r)return;
-  const body=JSON.stringify({nick:(st.age+"/"+(st.gender||"")+"/"+(st.nick||"")).slice(0,20),sid:st.sid,id:it.id,img:it.img,cap:it.cap,r:a.r,why:a.why||"",memo:a.memo||"",pos:st.order.indexOf(it)+1,sec:a.sec||0,age:st.age,gender:st.gender,from:st.from||"",seen:a.seen?1:0,round:st.n||1,len:it.cap.length});
+  const body=JSON.stringify({nick:st.nick||"",sid:st.sid,id:it.id,img:it.img,cap:it.cap,r:a.r,why:a.why||"",memo:a.memo||"",pos:st.order.indexOf(it)+1,sec:a.sec||0,age:st.age,gender:st.gender,from:st.from||"",seen:a.seen?1:0,round:st.n||1,len:it.cap.length});
   const id=it.id;st.sent=st.sent||{};st.sent[id]="wait";
   const p=fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
     .then(r=>r.json()).then(j=>{st.sent[id]=j&&j.ok?"ok":"fail"}).catch(()=>{st.sent[id]="fail"}).finally(()=>save());
