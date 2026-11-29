@@ -213,6 +213,7 @@ function addSeen(ids){try{localStorage.setItem(SEENKEY,JSON.stringify([...new Se
 // 사진 하나당 제목 1개만 (같은 사진 제목끼리 비교되지 않게). 이 기기에서 안 본 사진 먼저.
 let STATS={};
 if(ENDPOINT){fetch(ENDPOINT+"?stats=1").then(r=>r.json()).then(j=>{STATS=j.stats||{}}).catch(()=>{})}
+const HOOK=["A838","A830","A829","A855","A842","A818","A808","A801"], HOOKN=3;
 const V6=/^[BGK]7\d\d$/, V6N=6; // 1판에는 주 비교(v6) 사진을 6장 고정 (분석 계획 수정 9)
 function pickOrder(n){
   const done=new Set(seen()), seenImg=new Set(ITEMS.filter(x=>done.has(x.id)).map(x=>x.img));
@@ -221,10 +222,15 @@ function pickOrder(n){
   const cnt=id=>(STATS[id]&&STATS[id].n)||0;
   let imgs=shuffle(Object.keys(by).map(k=>({img:k,n:by[k].reduce((t,x)=>t+cnt(x.id),0)/by[k].length+Math.random()*1.5})));
   imgs.sort((a,b)=>(seenImg.has(a.img)-seenImg.has(b.img))||(a.n-b.n));
-  if((n||1)===1){const isV6=o=>by[o.img].some(x=>V6.test(x.id));const a=imgs.filter(isV6).slice(0,V6N),r=new Set(a.map(o=>o.img));imgs=a.concat(imgs.filter(o=>!r.has(o.img)))}
-  const pick=imgs.slice(0,MAXN||imgs.length).map(o=>{const c=shuffle(by[o.img]);c.sort((a,b)=>cnt(a.id)-cnt(b.id));return c[0]});
+  const hk={};
+  if((n||1)===1){const isV6=o=>by[o.img].some(x=>V6.test(x.id));const a=imgs.filter(isV6).slice(0,V6N),r=new Set(a.map(o=>o.img));
+    // 1판 재미 보장: 사람이 쓴 제목 중 웃김을 받은 것 3개 (분석 계획 수정 14, 참고용이라 주 비교와 무관)
+    shuffle(HOOK.slice()).forEach(id=>{const x=ITEMS.find(y=>y.id===id);if(x&&!done.has(id)&&!r.has(x.img)&&by[x.img]&&Object.keys(hk).length<HOOKN){hk[x.img]=x;r.add(x.img)}});
+    imgs=a.concat(Object.keys(hk).map(k=>({img:k})),imgs.filter(o=>!r.has(o.img)))}
+  const pick=imgs.slice(0,MAXN||imgs.length).map(o=>{if(hk[o.img])return hk[o.img];const c=shuffle(by[o.img]);c.sort((a,b)=>cnt(a.id)-cnt(b.id));return c[0]});
   if(!pick.length)return pick;
   const out=shuffle(pick);
+  {const h=out.findIndex(x=>hk[x.img]&&hk[x.img].id===x.id);if(h>0){const [x]=out.splice(h,1);out.unshift(x)}}
   // 주의 확인 문항 2개: 사진과 상관없는 제목
   const used=new Set(out.map(x=>x.img));
   const pool=shuffle(ITEMS.filter(x=>!used.has(x.img))).concat(shuffle(ITEMS));

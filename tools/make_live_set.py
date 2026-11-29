@@ -40,9 +40,14 @@ if os.path.exists(os.path.join(ROOT, "data/controls_v10.json")):
 if os.path.exists(os.path.join(ROOT, "data/loop/20261129/captions.json")):
     for k, x in enumerate(J("data/loop/20261129/captions.json")):
         new.append({"id": f"X{101+k}", "img": x["img"], "cap": x["cap"]}); idmap[f"X{101+k}"] = "루프 X1 (대사형 한마디, 20261129 제안)"
+# 새 사진 60장 (코미디 야생동물 공모전 본선작, 2026-11-30, 수정 14, 탐색): P = 기본, Q = 스킬+지식, R = 추상화 원리 (S는 노잼 판정으로 미배포)
+for pre, f, lab in [("P", "data/fresh_B_captions.json", "fresh P (기본 지시, 새 사진)"), ("Q", "data/fresh_SK_captions.json", "fresh Q (압축 스킬 + 공통 지식 은행, 공감 소재 금지)"), ("R", "data/fresh_A_captions.json", "fresh R (추상화 원리 6개 + 지식 은행, 예시 없음)")]:
+    if os.path.exists(os.path.join(ROOT, f)):
+        for k, x in enumerate(J(f)):
+            new.append({"id": f"{pre}{101+k}", "img": x["img"], "cap": x["cap"]}); idmap[f"{pre}{101+k}"] = lab
 for x in new:
     dst = os.path.join(ROOT, "web", "img", x["img"] + ".jpg")
-    if not os.path.exists(dst): shutil.copy(os.path.join(ROOT, "images", "legend_kr2" if x["img"].startswith("lk2_") else "legend_kr", "clean", x["img"] + ".jpg"), dst)
+    if not os.path.exists(dst): shutil.copy(os.path.join(ROOT, "images", "fresh" if x["img"].startswith("fr_") else "legend_kr2" if x["img"].startswith("lk2_") else "legend_kr", "clean", x["img"] + ".jpg"), dst)
 out = {"_note": "v7 라이브 세트 (수정 7). 무료 사진 옛 제목 제외 + v7 레전드 44장", "items": items + new, "id_map": idmap,
        "human_meta": base.get("human_meta"), "legend_meta": base.get("legend_meta")}
 json.dump(out, open(os.path.join(ROOT, "data/live_set_v7.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
