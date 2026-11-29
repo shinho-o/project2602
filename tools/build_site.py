@@ -12,8 +12,8 @@ if url:
 base = open(os.path.join(ROOT, "web", "review.html"), encoding="utf-8").read()
 head = ('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        '<meta property="og:title" content="이 제목, 웃겨요?">'
-        '<meta property="og:description" content="AI가 쓴 짤 제목 심사. 몇 분이면 끝나요.">'
+        '<meta property="og:title" content="짤 제목, 웃긴지 골라 주세요">'
+        '<meta property="og:description" content="사진 보고 제목이 웃긴지만 누르면 돼요. 5분쯤 걸려요.">'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
         'body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>')
 for rnd, setfile, outdir, maxn in ROUNDS:
