@@ -91,7 +91,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
   <section id="intro" class="panel">
     <p class="stage">짤 제목 심사</p>
     <h1>이 짤 제목, 웃긴가요?</h1>
-    <p>사진마다 제목이 하나씩 붙어 있습니다. 읽자마자 느낀 대로 골라 주세요. 한 번에 15장이고 2분 정도 걸립니다.</p>
+    <p>사진마다 제목이 하나씩 붙어 있습니다. 읽자마자 느낀 대로 고르시면 됩니다. 한 번에 15장이고 2분 정도 걸립니다.</p>
     <div class="scale">
       <b>웃김</b><span>조금이라도 웃겼다</span>
       <b>괜찮음</b><span>나쁘지 않지만 웃기지는 않았다</span>
@@ -124,16 +124,16 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
       <button class="rate" data-v="별로" aria-pressed="false">별로</button>
     </div>
     <div id="why" class="panel" hidden>
-      <label>왜 별로였어요? (안 골라도 돼요)</label>
+      <label>별로인 이유 (선택)</label>
       <div class="chips" id="chips"></div>
     </div>
     <div>
-      <label for="memo">하고 싶은 말 (안 써도 돼요)</label>
-      <input id="memo" type="text" maxlength="200" placeholder="이렇게 바꾸면 웃길 듯">
+      <label for="memo">하고 싶은 말 (선택)</label>
+      <input id="memo" type="text" maxlength="200" placeholder="자유롭게 적어 주십시오">
     </div>
     <div>
-      <label for="sugg">내가 쓰면 이렇게 (제목 제안, 안 써도 돼요)</label>
-      <input id="sugg" type="text" maxlength="60" placeholder="좋은 제안은 골라서 다음 판에 다른 사람들이 심사해요">
+      <label for="sugg">더 나은 제목 제안 (선택)</label>
+      <input id="sugg" type="text" maxlength="60" placeholder="좋은 제안은 다음 판에 다른 참여자들이 심사합니다">
     </div>
     <div class="row">
       <button id="back" class="ghost">이전</button>
@@ -144,26 +144,26 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
 
   <section id="done" class="panel" hidden>
     <p class="stage" id="clearstage">STAGE 1</p>
-    <h1 id="donetitle">클리어!</h1>
-        <div id="fav" hidden><p class="muted note" style="margin-bottom:6px">이번 판에서 제일 웃겼던 짤</p><div class="shot"><img id="favimg" alt="제일 웃겼던 짤"><div class="cap" id="favcap"></div></div></div>
+    <h1 id="donetitle">완료했습니다</h1>
+        <div id="fav" hidden><p class="muted note" style="margin-bottom:6px">이번 판에서 가장 웃겼던 짤</p><div class="shot"><img id="favimg" alt="제일 웃겼던 짤"><div class="cap" id="favcap"></div></div></div>
     <div class="level"><span id="leveltxt"></span><div class="bar"><i id="levelbar"></i></div></div>
     <div class="panel" style="padding:14px">
       <p class="stage" style="font-size:13px">후기</p>
       <div id="revlist" class="rv"></div>
-      <div><label for="cnick">닉네임 (실명 말고 아무거나)</label><input id="cnick" type="text" maxlength="12" placeholder="익명"></div>
-      <div class="cbox"><input id="revtxt" type="text" maxlength="100" placeholder="해 본 소감 자유롭게"><button id="revgo">등록</button></div>
+      <div><label for="cnick">닉네임 (실명은 쓰지 마십시오)</label><input id="cnick" type="text" maxlength="12" placeholder="익명"></div>
+      <div class="cbox"><input id="revtxt" type="text" maxlength="100" placeholder="참여 소감을 자유롭게 적어 주십시오"><button id="revgo">등록</button></div>
       <p id="revmsg" class="muted note" hidden></p>
     </div>
-    <div><p class="muted note" style="margin-bottom:8px">이번 판 짤, 다른 사람들은?</p><div class="rv" id="rv"></div></div>
+    <div><p class="muted note" style="margin-bottom:8px">이번 판 짤에 대한 다른 참여자들의 반응</p><div class="rv" id="rv"></div></div>
     <p id="partial" class="muted" hidden></p>
     <div class="tally" id="tally"></div>
         <button id="resume" class="ghost" hidden>이어서 하기</button>
     <p id="savestate" class="muted note">저장 확인 중...</p>
     <button id="again" class="primary">다음 스테이지</button>
     <p id="againnote" class="muted note" hidden></p>
-    <button id="newperson" class="ghost">다른 사람이 하기 (처음 화면으로)</button>
+    <button id="newperson" class="ghost">다른 사람이 참여하기 (처음 화면으로)</button>
     <div id="fallback" hidden>
-      <p class="muted note">일부가 저장되지 않았어요. 아래 버튼으로 복사해서 보내 주세요.</p>
+      <p class="muted note">일부 응답이 저장되지 않았습니다. 아래 버튼으로 복사해서 보내 주십시오.</p>
       <button id="copy" class="ghost">결과 복사</button>
       <p id="copied" class="muted note" hidden></p>
       <textarea id="out" readonly aria-label="결과 텍스트"></textarea>
@@ -237,7 +237,7 @@ function render(){
   $("barfill").style.width=(st.i/st.order.length*100)+"%";
   document.querySelectorAll(".rate").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===a.r)));
   $("why").hidden=a.r!=="별로";
-  $("memo").placeholder=a.r==="별로"?"왜 별로였는지 자유롭게 (안 써도 돼요)":"이렇게 바꾸면 웃길 듯";
+  $("memo").placeholder=a.r==="별로"?"별로인 이유를 자유롭게 적어 주십시오":"자유롭게 적어 주십시오";
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.textContent===a.why)));
   $("memo").value=a.memo||"";
   $("sugg").value=a.sugg||"";
@@ -253,8 +253,8 @@ function advance(){
 function finish(){
   st.done=true;save();show("done");
   const n=Object.values(st.ans).filter(a=>a&&a.r).length, all=st.order.length;
-  $("donetitle").textContent=n<all?"여기까지 고마워요":"다 했어요. 고마워요";
-  $("partial").hidden=n>=all;$("partial").textContent=all+"개 중 "+n+"개 했고, 거기까지 저장됐어요.";
+  $("donetitle").textContent=n<all?"참여해 주셔서 감사합니다":"완료했습니다";
+  $("partial").hidden=n>=all;$("partial").textContent=all+"개 중 "+n+"개에 응답하셨고, 모두 저장되었습니다.";
   $("resume").hidden=n>=all;
   const c={웃김:0,괜찮음:0,별로:0};
   const lines=["[짤 제목 심사 "+ROUND+"] "+(st.nick||"익명")];
@@ -266,7 +266,7 @@ function finish(){
   $("out").value=lines.join("\n");
   addSeen(st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r).map(it=>it.id));
   const left=ITEMS.length-seen().length;
-  $("again").hidden=left<=0;$("againnote").hidden=left>0;$("againnote").textContent="준비된 짤을 다 보셨어요. 고마워요.";
+  $("again").hidden=left<=0;$("againnote").hidden=left>0;$("againnote").textContent="준비된 짤을 모두 보셨습니다. 감사합니다.";
   checkSaved();
 }
 async function checkSaved(){
@@ -276,13 +276,13 @@ async function checkSaved(){
   await Promise.race([Promise.allSettled(pending),new Promise(r=>setTimeout(r,6000))]);
   const rated=st.order.filter(it=>st.ans[it.id]&&st.ans[it.id].r);
   const bad=rated.filter(it=>(st.sent||{})[it.id]!=="ok");
-  if(!bad.length)$("savestate").textContent="모두 저장됐어요. 따로 보내실 건 없어요.";
+  if(!bad.length)$("savestate").textContent="모두 저장되었습니다. 따로 보내실 것은 없습니다.";
   else{$("savestate").textContent="";$("fallback").hidden=false}
 }
 
 $("start").onclick=()=>{
   const age=Number($("age").value);
-  if(!(age>=10&&age<=99)||!gsel){$("err").textContent=!gsel?"성별을 골라 주세요.":"나이를 숫자로 적어 주세요.";$("err").hidden=false;return}
+  if(!(age>=10&&age<=99)||!gsel){$("err").textContent=!gsel?"성별을 선택해 주십시오.":"나이를 숫자로 입력해 주십시오.";$("err").hidden=false;return}
   st=null;newRound($("nick").value.trim(),null,1);
 };
 document.querySelectorAll(".rate").forEach(b=>b.onclick=()=>{
@@ -300,8 +300,8 @@ $("stop").onclick=()=>{send(st.order[st.i]);finish()};
 $("resume").onclick=()=>{st.done=false;const k=st.order.findIndex(it=>!(st.ans[it.id]&&st.ans[it.id].r));st.i=k<0?st.order.length-1:k;save();show("judge");render()};
 $("back").onclick=()=>{if(st.i>0){st.i--;save();render()}};
 $("copy").onclick=async()=>{
-  try{await navigator.clipboard.writeText($("out").value);$("copied").textContent="복사됐어요. 카톡에 붙여넣어 주세요."}
-  catch(e){$("out").select();$("copied").textContent="자동 복사가 안 돼요. 아래 글을 길게 눌러 전체 선택 후 복사해 주세요."}
+  try{await navigator.clipboard.writeText($("out").value);$("copied").textContent="복사되었습니다. 카카오톡에 붙여 넣어 주십시오."}
+  catch(e){$("out").select();$("copied").textContent="자동 복사가 되지 않습니다. 아래 글을 길게 눌러 복사해 주십시오."}
   $("copied").hidden=false;
 };
 
@@ -313,7 +313,7 @@ document.querySelectorAll("#gender button").forEach(b=>b.onclick=()=>{gsel=b.dat
 
 function gameResult(n,all){
   $("clearstage").textContent="STAGE "+(st.n||1);
-  $("donetitle").textContent=n<all?"여기까지 고마워요":"클리어!";
+  $("donetitle").textContent=n<all?"참여해 주셔서 감사합니다":"완료했습니다";
   const real=st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r);
   const fun=real.filter(it=>st.ans[it.id].r==="웃김");const p=real.length?fun.length/real.length:0;
   loadStats(real);
@@ -350,9 +350,9 @@ $("revgo").onclick=async()=>{const txt=$("revtxt").value.trim();if(!txt)return;c
   try{localStorage.setItem(KEY+"-cnick",nick)}catch(e){}
   $("revgo").disabled=true;$("revmsg").hidden=true;
   try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"comment",id:"R01",img:"",cnick:nick,text:txt,sid:st.sid})});const j=await r.json();
-    if(j.ok){addRev(nick,txt,true);$("revtxt").value="";$("revmsg").textContent="남겼어요. 고마워요";}
-    else $("revmsg").textContent=j.error==="blocked"?"이 표현은 쓸 수 없어요":"등록이 안 됐어요";}
-  catch(e){$("revmsg").textContent="등록이 안 됐어요"}
+    if(j.ok){addRev(nick,txt,true);$("revtxt").value="";$("revmsg").textContent="등록했습니다. 감사합니다.";}
+    else $("revmsg").textContent=j.error==="blocked"?"사용할 수 없는 표현이 있습니다":"등록되지 않았습니다";}
+  catch(e){$("revmsg").textContent="등록되지 않았습니다"}
   $("revmsg").hidden=false;$("revgo").disabled=false};
 $("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY);localStorage.removeItem(KEY+"-total")}catch(e){}
   $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
