@@ -83,6 +83,13 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
 .rvi .cm{font-size:12px;background:var(--card);border-radius:8px;padding:4px 8px;margin-top:4px;word-break:break-all}
 .rvi .cm b{font-weight:700;margin-right:6px}
 .cbox{display:flex;gap:6px;margin-top:6px}.cbox input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.reveal{background:var(--bg);border-radius:14px;padding:14px;text-align:center}
+.reveal b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--accent);display:block;line-height:1.3;margin:4px 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.tag.ai{background:var(--accent);color:#fff}.tag.hu{background:var(--good);color:#fff}
+.quiz .opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.quiz .opts button{background:var(--card);border:2px solid var(--line);padding:12px;font-weight:700;text-align:left;word-break:keep-all}
+.quiz .opts button.ok{border-color:var(--good);color:var(--good)}.quiz .opts button.no{border-color:var(--bad);color:var(--bad)}
 .cbox button{background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}.shot.anim,#done .badge{animation:none}}
 </style>
@@ -97,7 +104,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
       <b>괜찮음</b><span>나쁘지 않지만 웃기지는 않았다</span>
       <b>별로</b><span>재미없거나 어색했다</span>
     </div>
-    <p class="muted note">제목을 누가 썼는지는 공개하지 않습니다. 한 번을 마치면 다른 참여자들의 반응을 볼 수 있습니다.</p>
+    <p class="muted note">제목을 누가 썼는지는 한 번을 마친 뒤에 알려 드립니다. 다른 참여자들의 반응도 그때 볼 수 있습니다.</p>
     <p class="muted note">수업 과제용 조사이며 이름이나 연락처는 받지 않습니다. 중간에 그만두셔도 응답하신 부분까지 저장됩니다.</p>
     <div>
       <label for="age">나이</label>
@@ -146,6 +153,14 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
     <p class="stage" id="clearstage">STAGE 1</p>
     <h1 id="donetitle">완료했습니다</h1>
         <div id="fav" hidden><p class="muted note" style="margin-bottom:6px">이번 판에서 가장 웃겼던 짤</p><div class="shot"><img id="favimg" alt="제일 웃겼던 짤"><div class="cap" id="favcap"></div></div></div>
+    <div class="reveal" id="reveal" hidden><span class="muted note">정답 공개</span><b id="revealtxt"></b><span class="muted note" id="revealsub"></span></div>
+    <div class="panel quiz" id="quiz" hidden style="padding:14px">
+      <p class="stage" style="font-size:13px">AI 맞히기 <span id="qnum"></span></p>
+      <p class="muted note">둘 중 사람이 쓴 제목을 고르십시오.</p>
+      <div class="shot"><img id="qimg" alt="문제 사진"></div>
+      <div class="opts" id="qopts"></div>
+      <p class="muted note" id="qmsg"></p>
+    </div>
     <div class="level"><span id="leveltxt"></span><div class="bar"><i id="levelbar"></i></div></div>
     <div class="panel" style="padding:14px">
       <p class="stage" style="font-size:13px">후기</p>
@@ -323,6 +338,7 @@ function gameResult(n,all){
   const real=st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r);
   const fun=real.filter(it=>st.ans[it.id].r==="웃김");const p=real.length?fun.length/real.length:0;
   loadStats(real);
+  doReveal(real);startQuiz();
   $("fav").hidden=!fun.length;if(fun.length){const f=fun[0];$("favimg").src="img/"+f.img+".jpg";$("favcap").textContent=f.cap}
   const TK=KEY+"-total";let tot=0;try{tot=Number(localStorage.getItem(TK))||0}catch(e){}
   if(!st.counted){tot+=real.length;st.counted=true;try{localStorage.setItem(TK,String(tot))}catch(e){}save()}
@@ -342,7 +358,7 @@ async function loadStats(real){
     const row=document.createElement("div");row.className="rvi";
     const im=document.createElement("img");im.src="img/"+it.img+".jpg";im.alt="";im.loading="lazy";
     const box=document.createElement("div");
-    const t=document.createElement("div");t.className="t";t.textContent=it.cap;
+    const t=document.createElement("div");t.className="t";const tg=document.createElement("span");tg.className="tag "+(isHuman(it.id)?"hu":"ai");tg.textContent=isHuman(it.id)?"사람":"AI";t.append(tg,document.createTextNode(it.cap));
     const m=document.createElement("div");m.className="m";
     const pct=n?Math.round(f/n*100):null;
     m.textContent="나: "+a.r+" · "+(pct===null?"아직 다른 응답이 없습니다":n+"명 중 "+pct+"%가 웃기다고 답했습니다");
@@ -364,6 +380,37 @@ $("share").onclick=async()=>{const url=location.origin+location.pathname+"?from=
   try{if(navigator.share){await navigator.share({title:"이 짤 제목, 웃긴가요?",text:"사진 15장, 2분 정도 걸립니다.",url});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(url);$("sharemsg").textContent="링크를 복사했습니다. 카카오톡에 붙여 넣어 주십시오."}catch(e){$("sharemsg").textContent=url}
   $("sharemsg").hidden=false};
+
+// 사람이 쓴 제목: 명작·레전드 (A801~A899)
+const isHuman=id=>/^A8\d\d$/.test(id);
+function doReveal(real){
+  const fun=real.filter(it=>st.ans[it.id].r==="웃김");
+  const ai=fun.filter(it=>!isHuman(it.id)).length, hu=fun.length-ai;
+  $("reveal").hidden=!real.length;
+  if(!fun.length){$("revealtxt").textContent="이번 판에는 웃김이 없었습니다";$("revealsub").textContent="이번 판 "+real.length+"개 중 사람이 쓴 제목은 "+real.filter(it=>isHuman(it.id)).length+"개였습니다."}
+  else{$("revealtxt").textContent="웃김을 누른 "+fun.length+"개 중 "+ai+"개는 AI가 썼습니다";$("revealsub").textContent=hu?"나머지 "+hu+"개는 사람이 쓴 명작이었습니다.":"사람이 쓴 제목에는 이번 판에서 웃김을 누르지 않으셨습니다."}
+}
+// AI 맞히기: 같은 사진의 사람 제목 vs AI 제목, 3문제
+let QZ=[],qi=0,qscore=0;
+function startQuiz(){
+  const by={};ITEMS.forEach(x=>{(by[x.img]=by[x.img]||[]).push(x)});
+  const pairs=Object.values(by).map(c=>{const h=c.filter(x=>isHuman(x.id)),a=c.filter(x=>!isHuman(x.id)&&!/^A9/.test(x.id));return h.length&&a.length?{img:c[0].img,h:h[0],a:a[Math.floor(Math.random()*a.length)]}:null}).filter(Boolean);
+  const shownImgs=new Set(st.order.map(x=>x.img));
+  QZ=shuffle(pairs.filter(p=>!shownImgs.has(p.img))).slice(0,3);if(QZ.length<3)QZ=shuffle(pairs).slice(0,3);
+  qi=0;qscore=0;$("quiz").hidden=!QZ.length;if(QZ.length)showQ();
+}
+function showQ(){
+  const q=QZ[qi];$("qnum").textContent=(qi+1)+"/"+QZ.length;$("qimg").src="img/"+q.img+".jpg";$("qmsg").textContent="";
+  const box=$("qopts");box.innerHTML="";
+  shuffle([q.h,q.a]).forEach(x=>{const b=document.createElement("button");b.textContent=x.cap;b.onclick=()=>pickQ(x,b);box.append(b)});
+}
+function pickQ(x,b){
+  const q=QZ[qi];if(q.done)return;q.done=true;const ok=isHuman(x.id);if(ok)qscore++;
+  [...$("qopts").children].forEach(el=>{el.disabled=true;if(el.textContent===q.h.cap)el.classList.add("ok");else if(el===b)el.classList.add("no")});
+  $("qmsg").textContent=ok?"정답입니다. 사람이 쓴 제목입니다.":"아닙니다. 고르신 제목은 AI가 썼습니다.";
+  if(ENDPOINT){try{fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"quiz",sid:st.sid,img:q.img,h:q.h.id,a:q.a.id,pick:x.id,ok:ok?1:0,age:st.age,gender:st.gender})}).catch(()=>{})}catch(e){}}
+  setTimeout(()=>{qi++;if(qi<QZ.length)showQ();else{$("qopts").innerHTML="";$("qimg").removeAttribute("src");$("qmsg").textContent=QZ.length+"문제 중 "+qscore+"문제를 맞히셨습니다."+(qscore===QZ.length?" AI를 잘 구별하십니다.":qscore===0?" AI가 사람처럼 보이셨습니다.":"")}},1400);
+}
 $("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY);localStorage.removeItem(KEY+"-total")}catch(e){}
   $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
 $("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};

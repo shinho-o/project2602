@@ -25,6 +25,7 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad json' }); }
   if (d.type === 'comment') return addComment(d);
+  if (d.type === 'quiz') return addQuiz(d);
   if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || RATINGS.indexOf(d.r) < 0) return out({ ok: false, error: 'bad row' });
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -54,6 +55,19 @@ function addComment(d) {
     sh.appendRow([new Date(), d.id, clip(nick, 12), clip(txt, 100), clip(d.sid, 12), clip(d.img, 12)]);
   } finally { lock.releaseLock(); }
   try { CacheService.getScriptCache().remove('stats'); } catch (err) {}
+  return out({ ok: true });
+}
+
+// 판 끝난 뒤 AI 맞히기 게임 기록
+function addQuiz(d) {
+  if (!/^[A-Z]\d{2,3}$/.test(d.h || '') || !/^[A-Z]\d{2,3}$/.test(d.a || '')) return out({ ok: false, error: 'bad quiz' });
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sh = ss.getSheetByName('맞히기') || ss.insertSheet('맞히기');
+    if (sh.getLastRow() === 0) sh.appendRow(['시각', '세션', '짤', '사람 제목 ID', 'AI 제목 ID', '고른 ID', '정답', '나이', '성별']);
+    sh.appendRow([new Date(), clip(d.sid, 12), clip(d.img, 12), d.h, d.a, clip(d.pick, 6), d.ok ? 1 : 0, Number(d.age) || '', clip(d.gender, 8)]);
+  } finally { lock.releaseLock(); }
   return out({ ok: true });
 }
 
