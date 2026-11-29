@@ -98,7 +98,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
       <b>별로</b><span>재미없거나 이상했으면</span>
     </div>
     <p class="muted note">제목을 누가 썼는지는 알려 드리지 않아요.</p>
-    <p class="muted note">수업 연구용으로만 쓰고, 이름이나 연락처는 받지 않아요. 언제든 그만둬도 돼요. 스테이지가 끝나면 다른 사람 반응을 보고 댓글을 달 수 있어요.</p>
+    <p class="muted note">수업 연구용으로만 쓰고, 이름이나 연락처는 받지 않아요. 언제든 그만둬도 돼요. 스테이지가 끝나면 다른 사람 반응을 보고 후기를 남길 수 있어요.</p>
     <div>
       <label for="age">나이</label>
       <input id="age" type="number" inputmode="numeric" min="10" max="99" placeholder="숫자만">
@@ -147,9 +147,14 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
     <h1 id="donetitle">클리어!</h1>
         <div id="fav" hidden><p class="muted note" style="margin-bottom:6px">이번 판에서 제일 웃겼던 짤</p><div class="shot"><img id="favimg" alt="제일 웃겼던 짤"><div class="cap" id="favcap"></div></div></div>
     <div class="level"><span id="leveltxt"></span><div class="bar"><i id="levelbar"></i></div></div>
-    <div><p class="muted note" style="margin-bottom:8px">이번 판 짤, 다른 사람들은? 댓글도 달 수 있어요</p>
-      <div style="margin-bottom:10px"><label for="cnick">댓글 닉네임 (실명 말고 아무거나)</label><input id="cnick" type="text" maxlength="12" placeholder="익명"></div>
-      <div class="rv" id="rv"></div></div>
+    <div class="panel" style="padding:14px">
+      <p class="stage" style="font-size:13px">후기</p>
+      <div id="revlist" class="rv"></div>
+      <div><label for="cnick">닉네임 (실명 말고 아무거나)</label><input id="cnick" type="text" maxlength="12" placeholder="익명"></div>
+      <div class="cbox"><input id="revtxt" type="text" maxlength="100" placeholder="해 본 소감 자유롭게"><button id="revgo">등록</button></div>
+      <p id="revmsg" class="muted note" hidden></p>
+    </div>
+    <div><p class="muted note" style="margin-bottom:8px">이번 판 짤, 다른 사람들은?</p><div class="rv" id="rv"></div></div>
     <p id="partial" class="muted" hidden></p>
     <div class="tally" id="tally"></div>
         <button id="resume" class="ghost" hidden>이어서 하기</button>
@@ -324,6 +329,7 @@ async function loadStats(real){
   let S={};
   try{const r=await fetch(ENDPOINT+"?stats=1");const j=await r.json();S=j.stats||{}}catch(e){}
   try{$("cnick").value=localStorage.getItem(KEY+"-cnick")||""}catch(e){}
+  $("revlist").innerHTML="";(S.R01&&S.R01.c||[]).forEach(c=>addRev(c[0],c[1]));
   real.forEach(it=>{
     const a=st.ans[it.id];const s0=S[it.id]||{n:0,f:0,c:[]};
     const n=Math.max(0,s0.n-1), f=Math.max(0,s0.f-(a.r==="웃김"?1:0));
@@ -335,23 +341,19 @@ async function loadStats(real){
     const pct=n?Math.round(f/n*100):null;
     m.textContent="나: "+a.r+" · "+(pct===null?"아직 다른 사람 없음":"다른 사람 "+n+"명 중 "+pct+"%가 웃김");
     const bar=document.createElement("div");bar.className="meter";const bi=document.createElement("i");bi.style.width=(pct||0)+"%";bar.append(bi);
-    const list=document.createElement("div");
-    const addC=(nick,txt)=>{const d=document.createElement("div");d.className="cm";const b=document.createElement("b");b.textContent=nick;d.append(b,document.createTextNode(txt));list.append(d)};
-    (s0.c||[]).forEach(c=>addC(c[0],c[1]));
-    const cb=document.createElement("div");cb.className="cbox";
-    const ci=document.createElement("input");ci.type="text";ci.maxLength=100;ci.placeholder="댓글 달기";
-    const go=document.createElement("button");go.textContent="등록";
-    go.onclick=async()=>{const txt=ci.value.trim();if(!txt)return;const nick=$("cnick").value.trim()||"익명";
-      try{localStorage.setItem(KEY+"-cnick",nick)}catch(e){}
-      go.disabled=true;
-      try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"comment",id:it.id,img:it.img,cnick:nick,text:txt,sid:st.sid})});const j=await r.json();
-        if(j.ok){addC(nick,txt);ci.value=""}else{ci.value="";ci.placeholder=j.error==="blocked"?"이 표현은 쓸 수 없어요":"등록이 안 됐어요"}}
-      catch(e){ci.placeholder="등록이 안 됐어요"}
-      go.disabled=false};
-    cb.append(ci,go);
-    box.append(t,m,bar,list,cb);row.append(im,box);$("rv").append(row);
+    box.append(t,m,bar);row.append(im,box);$("rv").append(row);
   });
 }
+
+function addRev(nick,txt,top){const d=document.createElement("div");d.className="cm";d.style.background="var(--bg)";const b=document.createElement("b");b.textContent=nick;d.append(b,document.createTextNode(txt));top?$("revlist").prepend(d):$("revlist").append(d)}
+$("revgo").onclick=async()=>{const txt=$("revtxt").value.trim();if(!txt)return;const nick=$("cnick").value.trim()||"익명";
+  try{localStorage.setItem(KEY+"-cnick",nick)}catch(e){}
+  $("revgo").disabled=true;$("revmsg").hidden=true;
+  try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"comment",id:"R01",img:"",cnick:nick,text:txt,sid:st.sid})});const j=await r.json();
+    if(j.ok){addRev(nick,txt,true);$("revtxt").value="";$("revmsg").textContent="남겼어요. 고마워요";}
+    else $("revmsg").textContent=j.error==="blocked"?"이 표현은 쓸 수 없어요":"등록이 안 됐어요";}
+  catch(e){$("revmsg").textContent="등록이 안 됐어요"}
+  $("revmsg").hidden=false;$("revgo").disabled=false};
 $("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY);localStorage.removeItem(KEY+"-total")}catch(e){}
   $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
 $("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};
