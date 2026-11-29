@@ -401,14 +401,14 @@ const url=location.origin+location.pathname+"?from=share";
   try{await navigator.clipboard.writeText(url);$("sharemsg").textContent="링크를 복사했습니다. 카카오톡에 붙여 넣어 주십시오."}catch(e){$("sharemsg").textContent=url}
   $("sharemsg").hidden=false};
 
-// 사람이 쓴 제목: 명작·레전드 (A801~A899)
+// 사람이 쓴 제목: 사람 제목·레전드 (A801~A899)
 const isHuman=id=>/^(A8\d\d|H\d{3})$/.test(id);
 function doReveal(real){
   const fun=real.filter(it=>st.ans[it.id].r==="웃김");
   const ai=fun.filter(it=>!isHuman(it.id)).length, hu=fun.length-ai;
   $("reveal").hidden=!real.length;
   if(!fun.length){$("revealtxt").textContent="이번 판에는 웃김이 없었습니다";$("revealsub").textContent="이번 판 "+real.length+"개 중 사람이 쓴 제목은 "+real.filter(it=>isHuman(it.id)).length+"개였습니다."}
-  else{$("revealtxt").textContent="웃김을 누른 "+fun.length+"개 중 "+ai+"개는 AI가 썼습니다";$("revealsub").textContent=hu?"나머지 "+hu+"개는 사람이 쓴 명작이었습니다.":"사람이 쓴 제목에는 이번 판에서 웃김을 누르지 않으셨습니다."}
+  else{$("revealtxt").textContent="웃김을 누른 "+fun.length+"개 중 "+ai+"개는 AI가 썼습니다";$("revealsub").textContent=hu?"나머지 "+hu+"개는 사람이 쓴 제목이었습니다.":"사람이 쓴 제목에는 이번 판에서 웃김을 누르지 않으셨습니다."}
 }
 // AI 맞히기: 같은 사진의 사람 제목 vs AI 제목, 3문제
 let QZ=[],qi=0,qscore=0;
