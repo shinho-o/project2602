@@ -1,0 +1,121 @@
+/**
+ * 짤 제목 심사 → 구글 시트 자동 저장 (Apps Script 웹 앱)
+ *
+ * 설치:
+ * 1. 시트 "짤 제목 심사 데이터" 열기 → 확장 프로그램 → Apps Script
+ * 2. 이 파일 내용을 통째로 붙여넣고 저장
+ * 3. 배포 → 새 배포 → 유형: 웹 앱
+ *    - 실행 계정: 나
+ *    - 액세스 권한: 모든 사용자
+ * 4. 권한 허용 후 나오는 "웹 앱 URL"(…/exec)을 Claude에게 전달
+ *
+ * 페이지는 제목 하나를 평가할 때마다 한 줄을 보낸다. 같은 세션·같은 제목이 여러 줄이면 마지막 줄이 최종 답.
+ */
+const SHEET_ID = '176Z4sTUJdwu07lIFH2tfK4eFVn1zXXBj0UmHiww3rA4';
+const TAB = 'v3 응답';
+const RATINGS = ['웃김', '괜찮음', '별로'];
+const CTAB = '댓글';
+
+function clip(v, n) {
+  const s = String(v == null ? '' : v).slice(0, n);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;  // 수식으로 해석되지 않게
+}
+
+function doPost(e) {
+  let d;
+  try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad json' }); }
+  if (d.type === 'comment') return addComment(d);
+  if (d.type === 'quiz') return addQuiz(d);
+  if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || RATINGS.indexOf(d.r) < 0) return out({ ok: false, error: 'bad row' });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB).appendRow([
+      new Date(), clip(d.nick, 20), clip(d.sid, 12), d.id, d.id[0],
+      clip(d.img, 12), clip(d.cap, 60), d.r, clip(d.why, 12), clip(d.memo, 200),
+      Number(d.pos) || '', Number(d.sec) || '',
+      Number(d.age) || '', clip(d.gender, 8), clip(d.from, 20), d.seen ? 1 : 0, Number(d.round) || 1, Number(d.len) || '', clip(d.sugg, 60)
+    ]);
+  } finally { lock.releaseLock(); }
+  return out({ ok: true });
+}
+
+// 판이 끝난 뒤 보여 줄 집계: 제목별 응답 수, 웃김 수, 최근 한마디 (욕설 걸러서)
+const BAD = /(시발|씨발|ㅅㅂ|병신|ㅂㅅ|좆|존나|개새|새끼|미친놈|미친년|느금|니애미|애미|애비|틀딱|한남|김치녀|장애|fuck|shit)/i;
+// 판이 끝난 뒤 다는 댓글: 닉네임만 받는다 (실명·연락처 없음)
+function addComment(d) {
+  const txt = String(d.text || '').trim(), nick = String(d.cnick || '').trim() || '익명';
+  if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || !txt || txt.length > 100) return out({ ok: false, error: 'bad comment' });
+  if (BAD.test(txt) || BAD.test(nick)) return out({ ok: false, error: 'blocked' });
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sh = ss.getSheetByName(CTAB) || ss.insertSheet(CTAB);
+    if (sh.getLastRow() === 0) sh.appendRow(['시각', '제목 ID', '닉네임', '댓글', '세션', '짤']);
+    sh.appendRow([new Date(), d.id, clip(nick, 12), clip(txt, 100), clip(d.sid, 12), clip(d.img, 12)]);
+  } finally { lock.releaseLock(); }
+  try { CacheService.getScriptCache().remove('stats'); } catch (err) {}
+  return out({ ok: true });
+}
+
+// 판 끝난 뒤 AI 맞히기 게임 기록
+function addQuiz(d) {
+  if (!/^[A-Z]\d{2,3}$/.test(d.h || '') || !/^[A-Z]\d{2,3}$/.test(d.a || '')) return out({ ok: false, error: 'bad quiz' });
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sh = ss.getSheetByName('맞히기') || ss.insertSheet('맞히기');
+    if (sh.getLastRow() === 0) sh.appendRow(['시각', '세션', '짤', '사람 제목 ID', 'AI 제목 ID', '고른 ID', '정답', '나이', '성별']);
+    sh.appendRow([new Date(), clip(d.sid, 12), clip(d.img, 12), d.h, d.a, clip(d.pick, 6), d.ok ? 1 : 0, Number(d.age) || '', clip(d.gender, 8)]);
+  } finally { lock.releaseLock(); }
+  return out({ ok: true });
+}
+
+function doGet(e) {
+  if (!e || !e.parameter || !e.parameter.stats) return out({ ok: true, msg: 'alive' });
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('stats');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  const rows = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB).getDataRange().getValues();
+  const last = {};  // 세션+제목별 마지막 답
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i]; if (!r[3] || /^A9/.test(r[3])) continue;
+    last[r[2] + '|' + r[3]] = { id: r[3], r: r[7], memo: String(r[9] || ''), t: i };
+  }
+  const st = {};
+  Object.keys(last).forEach(k => {
+    const x = last[k]; const s = st[x.id] || (st[x.id] = { n: 0, f: 0, c: [] });
+    s.n++; if (x.r === '웃김') s.f++;
+  });
+  const ct = SpreadsheetApp.openById(SHEET_ID).getSheetByName(CTAB);
+  if (ct) {
+    const cr = ct.getDataRange().getValues();
+    for (let i = cr.length - 1; i >= 1; i--) {
+      const id = cr[i][1], nick = String(cr[i][2] || '익명'), txt = String(cr[i][3] || '');
+      if (!id || BAD.test(txt) || BAD.test(nick)) continue;
+      const s = st[id] || (st[id] = { n: 0, f: 0, c: [] });
+      if (s.c.length < 5) s.c.push([nick, txt]);
+    }
+  }
+  const json = JSON.stringify({ ok: true, stats: st });
+  try { cache.put('stats', json, 60); } catch (err) {}
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ── 매일 백업: 시트 전체를 드라이브에 사본으로 저장 (폴더 "짤 제목 백업") ──
+// 설치: Apps Script 편집기에서 installBackupTrigger 를 한 번 실행 (권한 허용)
+function dailyBackup() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const it = DriveApp.getFoldersByName('짤 제목 백업');
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder('짤 제목 백업');
+  const name = '짤 제목 심사 백업 ' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+  DriveApp.getFileById(ss.getId()).makeCopy(name, folder);
+}
+function installBackupTrigger() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'dailyBackup').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('dailyBackup').timeBased().everyDays(1).atHour(4).inTimezone('Asia/Seoul').create();
+}

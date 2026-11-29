@@ -1,11 +1,20 @@
 # 짤 제목 심사 (project2602)
 
-AI가 쓴 제목학원식 짤 제목을 한국 20대가 평가하고, 그 평가를 데이터로 모아 **AI가 더 웃긴 제목을 쓰게 만드는** 프로젝트입니다. 대학 수업(AI 창업) 과제로 진행 중이며, 마감은 2026-12-10입니다.
-
-- 심사 페이지: https://shinho-o.github.io/project2602/
-- 이 저장소의 `site` 브랜치가 GitHub Pages로 배포됩니다 (`docs/`)
+**질문 하나:** 웃음 감각(규칙, 감 있는 한 사람의 판정, 트렌드, 20대가 공통으로 아는 지식)을 AI에게 넣어 주면, 한국 20대가 실제로 더 웃는 짤 제목을 쓰는가? 정답은 AI가 아니라 블라인드 사람 투표로 정한다.
 
 > 심사에 참여하실 분은 먼저 참여하고 나서 이 문서를 읽어 주세요. 설계를 미리 알면 응답이 달라질 수 있습니다.
+
+| | |
+|---|---|
+| 지금 상태 (2026-11-29) | 응답 수집 중. 14세션·265평가(연구자 제외), 웃김 약 10% |
+| 확증 주장 | 하나만, 결과 보기 전에 정해서 잠금 (`data/analysis_plan.md` 수정 9~10) |
+| 나머지 | 탐색 (경향으로만 보고) |
+| 연구 성격 | 돌려 보고 고치기를 반복한 디자인 연구. 설계 변경은 모두 `analysis_plan.md` 수정 1~9에 기록 |
+| 결과 | 12/7 모집 마감 후 이 자리에 표로 |
+
+**누가 무엇을 했나.** 연구 질문, 주제 전환(명작 비교 → 하네스 효과), 통과·탈락 판정(감 있는 한 사람), 사진 살림·뺌, 화면·말투·게임화 결정, "AI는 아는 게 많아서 무엇이 보편적인지의 가중치가 다르다"는 가설은 연구자 본인이 했습니다 (`process/decisions.md`의 "본인" 항목). 코드 작성, 자료 조사, 제목 생성 파이프라인 구현, 문서 정리는 Claude Code(AI)와 함께 했고, 제목 생성은 대화와 분리된 별도 AI 세션이 했습니다.
+
+**Abstract.** We ask whether giving an LLM a "humor harness" (rules, one tastemaker's accept/reject labels, current Korean internet trends, and a bank of shared cultural knowledge) makes its Korean photo captions (jemok-hakwon style) funnier to Korean people in their 20s. Captions from isolated generation sessions are rated blind (funny / okay / not funny) on a web page, with one caption per photo per rater, pre-registered analysis (sha256-locked), instructed attention checks, and mixed-effects analysis. The project is an iterative research-through-design study; every design change is logged as a numbered amendment.
 
 ## 1. 질문
 
@@ -97,6 +106,9 @@ Google Apps Script 웹 앱이 응답을 시트에 한 줄씩 추가합니다. �
 | `reports/` | 딥 리서치 보고서 2편 (개선안, 재미란 무엇인가), 근거 노트는 `research_notes/` |
 | `process/` | 진행 기록: 타임라인, 결정, 인사이트, 프롬프트 |
 | `CLAUDE.md` | 작업 규칙 (Claude Code용) |
-| `site` 브랜치: `web/review_v5.html`, `tools/` | 심사 페이지 원본, 빌드·저장 스크립트, 배포본 `docs/` |
+| `web/review_v5.html` | 심사 페이지 원본 (배포본은 `site` 브랜치 `docs/`) |
+| `tools/` | 사이트 빌드, 응답 저장 Apps Script, 배포 전 검사, 사진·유튜브 수집 스크립트 |
 
-올리지 않은 것: 응답 원본(개인 응답), 사진 파일(저작권, 출처는 로컬 `sources.csv`에 기록), 유튜브 댓글 원본, API 키.
+**처음 보는 분께:** 지금 볼 파일은 `data/analysis_plan.md`, `data/v6*`, `data/v7*`, `process/timeline.md`. `v2`~`v5`로 시작하는 파일은 지난 탐색 단계 기록입니다 (잠금 해시 경로가 바뀌지 않도록 옮기지 않았습니다).
+
+올리지 않은 것: 응답 원본(개인 응답), 사진 파일(저작권, 출처는 로컬 `sources.csv`에 기록), 유튜브 댓글 원본, API 키, 연구자 개인 노트.

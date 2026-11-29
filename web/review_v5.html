@@ -1,0 +1,439 @@
+<title>이 짤 제목, 웃긴가요?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 한 장씩 넘기는 심사 카드. 사진 아래 굵은 자막 = 제목학원 느낌 */
+:root{
+  --bg:#F3F2EC; --card:#FFFFFF; --ink:#18181B; --muted:#6B6A63; --line:#DEDCD2;
+  --accent:#2747D9; --good:#178A4C; --ok:#B7791F; --bad:#C23B3B; --chip:#EFEEE7;
+  --display:"Black Han Sans","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141416; --card:#1D1D21; --ink:#F1F0EA; --muted:#A3A29A; --line:#33333A;
+  --accent:#8EA2FF; --good:#4CC488; --ok:#E3B35C; --bad:#F07878; --chip:#2A2A30; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141416; --card:#1D1D21; --ink:#F1F0EA; --muted:#A3A29A; --line:#33333A;
+  --accent:#8EA2FF; --good:#4CC488; --ok:#E3B35C; --bad:#F07878; --chip:#2A2A30; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:520px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.scale{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px}
+.scale b{font-weight:700}
+label{font-size:13px;color:var(--muted)}
+input[type=text],textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:none;border-radius:12px;color:var(--ink)}
+.primary{background:var(--accent);color:#fff;font-weight:700;padding:14px;font-size:16px}
+:root[data-theme="dark"] .primary{color:#111}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .primary{color:#111}}
+.top{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.count{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);min-width:44px;text-align:right}
+.shot{background:#000;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot img{width:100%;max-height:52vh;object-fit:contain;display:block;background:#000}
+.cap{font-family:var(--display);font-size:1.6rem;line-height:1.25;color:#fff;text-align:center;padding:14px 14px 16px;text-wrap:balance;word-break:keep-all}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate{background:var(--card);border:2px solid var(--line);padding:12px 4px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rate span{font-size:22px;line-height:1}
+.rate[aria-pressed="true"][data-v="웃김"]{border-color:var(--good);color:var(--good)}
+.rate[aria-pressed="true"][data-v="괜찮음"]{border-color:var(--ok);color:var(--ok)}
+.rate[aria-pressed="true"][data-v="별로"]{border-color:var(--bad);color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);border:1px solid var(--line);padding:7px 12px;font-size:14px;border-radius:99px}
+.chip[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
+.row{display:flex;gap:8px}
+.ghost{background:transparent;border:1px solid var(--line);padding:12px 16px;color:var(--muted)}
+.row .primary{flex:1}
+.stop{align-self:center;border:none;font-size:13px;text-decoration:underline;padding:6px}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.tally div{background:var(--bg);border-radius:10px;padding:10px 4px}
+.tally b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem}
+textarea{min-height:140px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.note{font-size:13px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{background:var(--chip);border:1px solid var(--line);padding:9px 14px;border-radius:99px;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.seenbtn{align-self:flex-start;background:transparent;border:1px solid var(--line);padding:6px 12px;font-size:13px;color:var(--muted);border-radius:99px}
+.seenbtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.err{color:var(--bad);font-size:13px}
+.stage{font-family:var(--display);font-weight:400;font-size:14px;letter-spacing:.06em;color:var(--accent);margin:0}
+@keyframes slidein{from{opacity:0;transform:translateX(28px) rotate(1.5deg)}to{opacity:1;transform:none}}
+.shot.anim{animation:slidein .24s ease-out}
+.rate{transition:transform .08s,border-color .1s,color .1s}.rate:active{transform:scale(.93)}
+.rate{font-size:17px;padding:16px 4px}
+.badge{background:var(--bg);border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.badge b{font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--accent);line-height:1.2}
+@keyframes popin{0%{opacity:0;transform:scale(.85)}70%{transform:scale(1.04)}100%{opacity:1;transform:none}}
+#done:not([hidden]) #donetitle{animation:popin .35s ease-out}
+.level{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.level .bar{height:8px}
+#fav .cap{font-size:1.25rem}
+.rv{display:flex;flex-direction:column;gap:10px}
+.rvi{display:grid;grid-template-columns:84px 1fr;gap:10px;background:var(--bg);border-radius:12px;padding:8px}
+.rvi img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#000}
+.rvi .t{font-weight:700;font-size:14px;line-height:1.35;word-break:keep-all}
+.rvi .m{font-size:12px;color:var(--muted)}
+.rvi .meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0}
+.rvi .meter i{display:block;height:100%;background:var(--good)}
+.rvi .cm{font-size:12px;background:var(--card);border-radius:8px;padding:4px 8px;margin-top:4px;word-break:break-all}
+.rvi .cm b{font-weight:700;margin-right:6px}
+.cbox{display:flex;gap:6px;margin-top:6px}.cbox input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.reveal{background:var(--bg);border-radius:14px;padding:14px;text-align:center}
+.reveal b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--accent);display:block;line-height:1.3;margin:4px 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.tag.ai{background:var(--accent);color:#fff}.tag.hu{background:var(--good);color:#fff}
+.quiz .opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.quiz .opts button{background:var(--card);border:2px solid var(--line);padding:12px;font-weight:700;text-align:left;word-break:keep-all}
+.quiz .opts button.ok{border-color:var(--good);color:var(--good)}.quiz .opts button.no{border-color:var(--bad);color:var(--bad)}
+.cbox button{background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}.shot.anim,#done .badge{animation:none}}
+</style>
+
+<div class="wrap">
+  <section id="intro" class="panel">
+    <p class="stage">짤 제목 심사</p>
+    <h1>이 짤 제목, 웃긴가요?</h1>
+    <p>사진마다 제목이 하나씩 붙어 있습니다. 읽자마자 느낀 대로 고르시면 됩니다. 한 번에 15장이고 2분 정도 걸립니다.</p>
+    <div class="scale">
+      <b>웃김</b><span>조금이라도 웃겼다</span>
+      <b>괜찮음</b><span>나쁘지 않지만 웃기지는 않았다</span>
+      <b>별로</b><span>재미없거나 어색했다</span>
+    </div>
+    <p class="muted note">제목을 누가 썼는지는 한 번을 마친 뒤에 알려 드립니다. 다른 참여자들의 반응도 그때 볼 수 있습니다.</p>
+    <p class="muted note">수업 과제용 조사이며 이름이나 연락처는 받지 않습니다. 중간에 그만두셔도 응답하신 부분까지 저장됩니다.</p>
+    <div>
+      <label for="age">나이</label>
+      <input id="age" type="number" inputmode="numeric" min="10" max="99" placeholder="숫자만">
+    </div>
+    <div>
+      <label>성별</label>
+      <div class="seg" id="gender"><button data-g="남" aria-pressed="false">남</button><button data-g="여" aria-pressed="false">여</button><button data-g="응답 안 함" aria-pressed="false">선택 안 함</button></div>
+    </div>
+    <div>
+      <label for="nick">닉네임 (선택)</label>
+      <input id="nick" type="text" maxlength="20">
+    </div>
+    <p id="err" class="err" hidden></p>
+    <button id="start" class="primary">시작하기</button>
+  </section>
+
+  <section id="judge" hidden>
+    <div class="top"><span class="stage" id="stage">STAGE 1</span><div class="bar"><i id="barfill"></i></div><span class="count" id="count">1</span></div>
+    <div class="shot"><img id="photo" alt="심사할 짤"><div class="cap" id="cap"></div></div>
+    <div class="rates">
+      <button class="rate" data-v="웃김" aria-pressed="false">웃김</button>
+      <button class="rate" data-v="괜찮음" aria-pressed="false">괜찮음</button>
+      <button class="rate" data-v="별로" aria-pressed="false">별로</button>
+    </div>
+    <div id="why" class="panel" hidden>
+      <label>별로인 이유 (선택)</label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div>
+      <label for="memo">하고 싶은 말 (선택)</label>
+      <input id="memo" type="text" maxlength="200" placeholder="자유롭게 적어 주십시오">
+    </div>
+    <div>
+      <label for="sugg">더 나은 제목 제안 (선택)</label>
+      <input id="sugg" type="text" maxlength="60" placeholder="좋은 제안은 다음 판에 다른 참여자들이 심사합니다">
+    </div>
+    <div class="row">
+      <button id="back" class="ghost">이전</button>
+      <button id="next" class="primary" disabled>다음</button>
+    </div>
+    <button id="stop" class="ghost stop">그만하기</button>
+  </section>
+
+  <section id="done" class="panel" hidden>
+    <p class="stage" id="clearstage">STAGE 1</p>
+    <h1 id="donetitle">완료했습니다</h1>
+        <div id="fav" hidden><p class="muted note" style="margin-bottom:6px">이번 판에서 가장 웃겼던 짤</p><div class="shot"><img id="favimg" alt="제일 웃겼던 짤"><div class="cap" id="favcap"></div></div></div>
+    <div class="reveal" id="reveal" hidden><span class="muted note">정답 공개</span><b id="revealtxt"></b><span class="muted note" id="revealsub"></span></div>
+    <div class="panel quiz" id="quiz" hidden style="padding:14px">
+      <p class="stage" style="font-size:13px">AI 맞히기 <span id="qnum"></span></p>
+      <p class="muted note">둘 중 사람이 쓴 제목을 고르십시오.</p>
+      <div class="shot"><img id="qimg" alt="문제 사진"></div>
+      <div class="opts" id="qopts"></div>
+      <p class="muted note" id="qmsg"></p>
+    </div>
+    <div class="level"><span id="leveltxt"></span><div class="bar"><i id="levelbar"></i></div></div>
+    <div class="panel" style="padding:14px">
+      <p class="stage" style="font-size:13px">후기</p>
+      <div id="revlist" class="rv"></div>
+      <div><label for="cnick">닉네임 (실명은 쓰지 마십시오)</label><input id="cnick" type="text" maxlength="12" placeholder="익명"></div>
+      <div class="cbox"><input id="revtxt" type="text" maxlength="100" placeholder="참여 소감을 자유롭게 적어 주십시오"><button id="revgo">등록</button></div>
+      <p id="revmsg" class="muted note" hidden></p>
+    </div>
+    <div><p class="muted note" style="margin-bottom:8px">이번 판 짤에 대한 다른 참여자들의 반응</p><div class="rv" id="rv"></div></div>
+    <p id="partial" class="muted" hidden></p>
+    <div class="tally" id="tally"></div>
+        <button id="resume" class="ghost" hidden>이어서 하기</button>
+    <p id="savestate" class="muted note">저장 확인 중...</p>
+    <button id="again" class="primary">다음 스테이지</button>
+    <p id="againnote" class="muted note" hidden></p>
+    <button id="share" class="primary">결과 카드 공유하기</button>
+    <p id="sharemsg" class="muted note" hidden></p>
+    <button id="newperson" class="ghost">다른 사람이 참여하기 (처음 화면으로)</button>
+    <div id="fallback" hidden>
+      <p class="muted note">일부 응답이 저장되지 않았습니다. 아래 버튼으로 복사해서 보내 주십시오.</p>
+      <button id="copy" class="ghost">결과 복사</button>
+      <p id="copied" class="muted note" hidden></p>
+      <textarea id="out" readonly aria-label="결과 텍스트"></textarea>
+    </div>
+  </section>
+</div>
+
+<script>
+const ITEMS=[{"id": "V301", "img": "7b5882c2", "cap": "치과 선생님이 더 크게 벌리래서"}, {"id": "V302", "img": "7b5882c2", "cap": "굴에서 누가 돌아왔게~!!!"}, {"id": "V303", "img": "e8cdca1a", "cap": "택시!"}, {"id": "V304", "img": "e8cdca1a", "cap": "저요 저요 제가 할게요"}, {"id": "V305", "img": "e4d18c2b", "cap": "엄마 같이 가!!"}, {"id": "V306", "img": "d93df847", "cap": "몇 시인데 이제 들어와"}, {"id": "V307", "img": "b6cbdf25", "cap": "흠 썬크림 바를걸.."}, {"id": "V308", "img": "9f171794", "cap": "이 쿠션 정보 좀요"}, {"id": "V309", "img": "4f0d1c2a", "cap": "택배 온다더니 안 옴"}, {"id": "V310", "img": "2cfeaa08", "cap": "토슈즈 신고 버틴 지 300년"}, {"id": "V311", "img": "118131cd", "cap": "엄마랑 정상 인증샷"}, {"id": "V312", "img": "1445953e", "cap": "어서 오세요 몇 분이세요?"}, {"id": "V313", "img": "45bcd2cc", "cap": "엄마 오늘 친구네서 자고 와도 돼?"}, {"id": "V314", "img": "2fde1468", "cap": "가슴 운동만 하는 헬스 친구들"}, {"id": "V315", "img": "0a579085", "cap": "찜질방 바닥 지지는 중"}, {"id": "V316", "img": "3d99f54a", "cap": "방금 누가 떠들었어"}, {"id": "V317", "img": "3d99f54a", "cap": "엄마가 성적표 봤을 때"}, {"id": "V318", "img": "158a2715", "cap": "버스 손잡이 안 닿음"}, {"id": "V319", "img": "158a2715", "cap": "편의점 맨 위 칸 과자"}, {"id": "V320", "img": "8a6998b8", "cap": "어머 계산을 벌써 하셨어요?"}, {"id": "V321", "img": "8a6998b8", "cap": "제가요? 반장이요?"}, {"id": "V322", "img": "ba0bb45e", "cap": "수강신청 10초 전"}, {"id": "V323", "img": "ba0bb45e", "cap": "콘서트 티켓팅 1분 전"}, {"id": "V324", "img": "c09179d8", "cap": "삼겹살 뒤집는 소리 들림"}, {"id": "V325", "img": "c09179d8", "cap": "한 입만"}, {"id": "V326", "img": "dc50e1de", "cap": "집 나온 지 3분 만에 후회 중"}, {"id": "A01", "img": "7b5882c2", "cap": "하품하다가 턱 빠진 거 아니지?"}, {"id": "A02", "img": "45bcd2cc", "cap": "엄마 사랑해 그래서 말인데"}, {"id": "A04", "img": "94211fa0", "cap": "냉탕 47초째"}, {"id": "A06", "img": "c09179d8", "cap": "아까 떨어뜨린 거 다 봤어"}, {"id": "A09", "img": "2cfeaa08", "cap": "선생님이 힘 빼랬는데 다 뺐어요"}, {"id": "A10", "img": "e4d18c2b", "cap": "꼭 한 명씩 있지"}, {"id": "A11", "img": "f98708ee", "cap": "김밥 재료 대기 중"}, {"id": "A13", "img": "158a2715", "cap": "윗집 층간소음 확인하러 가는 길"}, {"id": "F301", "img": "0a579085", "cap": "샤워하고 안 닦고 바로 누웠지?"}, {"id": "F302", "img": "118131cd", "cap": "엄마 여기 와이파이 안 터져"}, {"id": "F303", "img": "1445953e", "cap": "바닷물 들어간 거예요 안 울었어요"}, {"id": "F304", "img": "158a2715", "cap": "엄마 과자 맨 위 칸에 숨긴 거 알아"}, {"id": "F305", "img": "158a2715", "cap": "여기서 와이파이 한 칸 떠"}, {"id": "F306", "img": "2cfeaa08", "cap": "제 순서 아직이에요?"}, {"id": "F307", "img": "2fde1468", "cap": "하체는 안 하는 형들"}, {"id": "F308", "img": "3d99f54a", "cap": "지금 웃은 사람 나와"}, {"id": "F309", "img": "3d99f54a", "cap": "풀네임 부르기 직전"}, {"id": "F310", "img": "45bcd2cc", "cap": "우리 아기 이대로 동결건조"}, {"id": "F311", "img": "4f0d1c2a", "cap": "왕년엔 나도 공 좀 쫓았어"}, {"id": "F312", "img": "7b5882c2", "cap": "아 더 크게요?"}, {"id": "F313", "img": "7b5882c2", "cap": "축가 고음 파트"}, {"id": "F314", "img": "8a6998b8", "cap": "저요? 제가 1등이요?"}, {"id": "F315", "img": "8a6998b8", "cap": "깜짝이야 노크 좀 하지"}, {"id": "F316", "img": "9f171794", "cap": "깨우지 마 꿈에서 고백받았어"}, {"id": "F317", "img": "b6cbdf25", "cap": "나 보라카이 다녀온 거 티 나?"}, {"id": "F318", "img": "ba0bb45e", "cap": "제발 체크아웃 한 시간만"}, {"id": "F319", "img": "ba0bb45e", "cap": "살 안 찌게 기도해 드릴게요"}, {"id": "F320", "img": "c09179d8", "cap": "엄마한텐 비밀로 할게 한 입만"}, {"id": "F321", "img": "c09179d8", "cap": "나 아직 저녁 안 먹었어"}, {"id": "F322", "img": "d93df847", "cap": "그 옷 입고 나가게?"}, {"id": "F323", "img": "dc50e1de", "cap": "케이지 문 열려 있길래.."}, {"id": "F324", "img": "e4d18c2b", "cap": "같이 가 나도 이 집 애야"}, {"id": "F325", "img": "e8cdca1a", "cap": "사장님 여기 한 그릇 더요"}, {"id": "F326", "img": "e8cdca1a", "cap": "저 이번 판 기권할게요"}];
+const REASONS=["이해가 안 된다","AI가 쓴 것 같다","뻔하다","억지스럽다","말투가 어색하다","직접 입력"];
+const ROUND="v3";
+const MAXN=0;  // 0이면 전부, 아니면 사람마다 무작위로 이만큼만
+const KEY=ROUND+"-review";
+const ENDPOINT="";  // Apps Script 웹 앱 URL (…/exec). 비어 있으면 저장 안 하고 복사만
+function send(it){
+  if(!ENDPOINT)return;
+  const a=st.ans[it.id]||{};if(!a.r)return;
+  const body=JSON.stringify({nick:st.nick||"",sid:st.sid,id:it.id,img:it.img,cap:it.cap,r:a.r,why:a.why||"",memo:a.memo||"",pos:st.order.indexOf(it)+1,sec:a.sec||0,age:st.age,gender:st.gender,from:st.from||"",seen:a.seen?1:0,round:st.n||1,len:it.cap.length,sugg:a.sugg||""});
+  const id=it.id;st.sent=st.sent||{};st.sent[id]="wait";
+  const p=fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
+    .then(r=>r.json()).then(j=>{st.sent[id]=j&&j.ok?"ok":"fail"}).catch(()=>{st.sent[id]="fail"}).finally(()=>save());
+  pending.push(p);
+}
+let pending=[];
+// 이 기기에서 이미 본 제목 (한 번 더 할 때 빼기 위해)
+const SEENKEY=KEY+"-seen";
+function seen(){try{return JSON.parse(localStorage.getItem(SEENKEY))||[]}catch(e){return []}}
+function addSeen(ids){try{localStorage.setItem(SEENKEY,JSON.stringify([...new Set(seen().concat(ids))]))}catch(e){}}
+// 사진 하나당 제목 1개만 (같은 사진 제목끼리 비교되지 않게). 이 기기에서 안 본 사진 먼저.
+let STATS={};
+if(ENDPOINT){fetch(ENDPOINT+"?stats=1").then(r=>r.json()).then(j=>{STATS=j.stats||{}}).catch(()=>{})}
+const V6=/^[BGK]7\d\d$/, V6N=6; // 1판에는 주 비교(v6) 사진을 6장 고정 (분석 계획 수정 9)
+function pickOrder(n){
+  const done=new Set(seen()), seenImg=new Set(ITEMS.filter(x=>done.has(x.id)).map(x=>x.img));
+  const by={};ITEMS.forEach(x=>{if(!done.has(x.id))(by[x.img]=by[x.img]||[]).push(x)});
+  // 응답이 적은 사진·제목부터 (집계를 못 받으면 무작위). 약간의 무작위를 섞어 같은 사진만 몰리지 않게
+  const cnt=id=>(STATS[id]&&STATS[id].n)||0;
+  let imgs=shuffle(Object.keys(by).map(k=>({img:k,n:by[k].reduce((t,x)=>t+cnt(x.id),0)/by[k].length+Math.random()*1.5})));
+  imgs.sort((a,b)=>(seenImg.has(a.img)-seenImg.has(b.img))||(a.n-b.n));
+  if((n||1)===1){const isV6=o=>by[o.img].some(x=>V6.test(x.id));const a=imgs.filter(isV6).slice(0,V6N),r=new Set(a.map(o=>o.img));imgs=a.concat(imgs.filter(o=>!r.has(o.img)))}
+  const pick=imgs.slice(0,MAXN||imgs.length).map(o=>{const c=shuffle(by[o.img]);c.sort((a,b)=>cnt(a.id)-cnt(b.id));return c[0]});
+  if(!pick.length)return pick;
+  const out=shuffle(pick);
+  // 주의 확인 문항 2개: 사진과 상관없는 제목
+  const used=new Set(out.map(x=>x.img));
+  const pool=shuffle(ITEMS.filter(x=>!used.has(x.img))).concat(shuffle(ITEMS));
+  shuffle(ATTN).slice(0,1).forEach((q,k)=>{const im=pool[k].img;const pos=3+Math.floor(Math.random()*Math.max(1,out.length-3));out.splice(pos,0,{id:q.id,img:im,cap:q.cap})});
+  return out;
+}
+function newRound(nick,pid,n){
+  const order=pickOrder(n);
+  if(!order.length)return false;
+  pid=pid||Math.random().toString(36).slice(2,10);
+  const prev=st||{};
+  st={nick,pid,n,age:prev.age||Number($("age").value),gender:prev.gender||gsel,from:prev.from||FROM,sid:pid+(n>1?"-"+n:""),order,total:ITEMS.length,ans:{},sent:{},i:0};
+  save();show("judge");render();window.scrollTo(0,0);return true;
+}
+const $=id=>document.getElementById(id);
+let st=null;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  // 같은 사진이 연달아 나오지 않게 한 번 정리
+  for(let k=0;k<3;k++)for(let i=1;i<a.length;i++)if(a[i].img===a[i-1].img){const j=(i+2+Math.floor(Math.random()*(a.length-3)))%a.length;[a[i],a[j]]=[a[j],a[i]]}
+  return a}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+
+function show(id){for(const s of ["intro","judge","done"])$(s).hidden=s!==id}
+
+function render(){
+  const it=st.order[st.i], a=st.ans[it.id]||{};
+  $("photo").src="img/"+it.img+".jpg";
+  $("cap").textContent=it.cap;
+  $("count").textContent=(st.i+1)+"/"+st.order.length;
+  $("stage").textContent="STAGE "+(st.n||1);
+  const sh=document.querySelector("#judge .shot");if(st.lastShown!==st.i){sh.classList.remove("anim");void sh.offsetWidth;sh.classList.add("anim");st.lastShown=st.i}
+  $("barfill").style.width=(st.i/st.order.length*100)+"%";
+  document.querySelectorAll(".rate").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===a.r)));
+  $("why").hidden=a.r!=="별로";
+  $("memo").placeholder=a.r==="별로"?"별로인 이유를 자유롭게 적어 주십시오":"자유롭게 적어 주십시오";
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.textContent===a.why)));
+  $("memo").value=a.memo||"";
+  $("sugg").value=a.sugg||"";
+  $("next").disabled=!a.r;
+  $("back").disabled=st.i===0;
+  st.shownAt=Date.now();
+}
+function advance(){
+  send(st.order[st.i]);
+  if(st.i<st.order.length-1){st.i++;save();render();window.scrollTo(0,0)}
+  else finish();
+}
+function finish(){
+  st.done=true;save();show("done");
+  const n=Object.values(st.ans).filter(a=>a&&a.r).length, all=st.order.length;
+  $("donetitle").textContent=n<all?"참여해 주셔서 감사합니다":"완료했습니다";
+  $("partial").hidden=n>=all;$("partial").textContent=all+"개 중 "+n+"개에 응답하셨고, 모두 저장되었습니다.";
+  $("resume").hidden=n>=all;
+  const c={웃김:0,괜찮음:0,별로:0};
+  const lines=["[짤 제목 심사 "+ROUND+"] "+(st.nick||"익명")];
+  st.order.forEach((it,k)=>{const a=st.ans[it.id]||{};if(a.r)c[a.r]++;
+    let s=it.id+" "+(a.r||"-");if(a.why)s+="("+a.why+")";if(a.memo)s+=' "'+a.memo.replace(/"/g,"'")+'"';s+=" #"+(k+1)+" "+(a.sec||0)+"s";lines.push(s)});
+  $("tally").innerHTML="";
+  for(const k of ["웃김","괜찮음","별로"]){const d=document.createElement("div");const b=document.createElement("b");b.textContent=c[k];d.append(b,k);$("tally").append(d)}
+  gameResult(n,all);
+  $("out").value=lines.join("\n");
+  addSeen(st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r).map(it=>it.id));
+  const left=ITEMS.length-seen().length;
+  $("again").hidden=left<=0;$("againnote").hidden=left>0;$("againnote").textContent="준비된 짤을 모두 보셨습니다. 감사합니다.";
+  checkSaved();
+}
+async function checkSaved(){
+  $("fallback").hidden=true;
+  if(!ENDPOINT){$("savestate").textContent="";$("fallback").hidden=false;return}
+  $("savestate").textContent="저장 확인 중...";
+  await Promise.race([Promise.allSettled(pending),new Promise(r=>setTimeout(r,6000))]);
+  const rated=st.order.filter(it=>st.ans[it.id]&&st.ans[it.id].r);
+  const bad=rated.filter(it=>(st.sent||{})[it.id]!=="ok");
+  if(!bad.length)$("savestate").textContent="모두 저장되었습니다. 따로 보내실 것은 없습니다.";
+  else{$("savestate").textContent="";$("fallback").hidden=false}
+}
+
+$("start").onclick=()=>{
+  const age=Number($("age").value);
+  if(!(age>=10&&age<=99)||!gsel){$("err").textContent=!gsel?"성별을 선택해 주십시오.":"나이를 숫자로 입력해 주십시오.";$("err").hidden=false;return}
+  st=null;newRound($("nick").value.trim(),null,1);
+};
+document.querySelectorAll(".rate").forEach(b=>b.onclick=()=>{
+  const it=st.order[st.i];const a=st.ans[it.id]||(st.ans[it.id]={});
+  a.r=b.dataset.v;a.sec=Math.round((Date.now()-st.shownAt)/100)/10;
+  if(a.r!=="별로")delete a.why;
+  save();render();
+  if(a.r!=="별로"&&!$("memo").value&&!$("sugg").value)setTimeout(advance,220);
+});
+REASONS.forEach(r=>{const c=document.createElement("button");c.className="chip";c.textContent=r;c.setAttribute("aria-pressed","false");
+  c.onclick=()=>{const a=st.ans[st.order[st.i].id];a.why=a.why===r?undefined:r;save();render();if(a.why==="직접 입력")$("memo").focus()};$("chips").append(c)});
+$("memo").oninput=()=>{const a=st.ans[st.order[st.i].id]||(st.ans[st.order[st.i].id]={});a.memo=$("memo").value.trim();save()};
+$("next").onclick=advance;
+$("stop").onclick=()=>{send(st.order[st.i]);finish()};
+$("resume").onclick=()=>{st.done=false;const k=st.order.findIndex(it=>!(st.ans[it.id]&&st.ans[it.id].r));st.i=k<0?st.order.length-1:k;save();show("judge");render()};
+$("back").onclick=()=>{if(st.i>0){st.i--;save();render()}};
+$("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("out").value);$("copied").textContent="복사되었습니다. 카카오톡에 붙여 넣어 주십시오."}
+  catch(e){$("out").select();$("copied").textContent="자동 복사가 되지 않습니다. 아래 글을 길게 눌러 복사해 주십시오."}
+  $("copied").hidden=false;
+};
+
+
+const ATTN=[{id:"A905",cap:"확인 문항입니다. '괜찮음'을 눌러 주십시오",want:"괜찮음"},{id:"A906",cap:"확인 문항입니다. '별로'를 눌러 주십시오",want:"별로"},{id:"A907",cap:"확인 문항입니다. '괜찮음'을 눌러 주십시오",want:"괜찮음"},{id:"A908",cap:"확인 문항입니다. '별로'를 눌러 주십시오",want:"별로"}];
+const FROM=(new URLSearchParams(location.search).get("from")||"").slice(0,20);
+let gsel="";
+document.querySelectorAll("#gender button").forEach(b=>b.onclick=()=>{gsel=b.dataset.g;document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
+
+function gameResult(n,all){
+  $("clearstage").textContent="STAGE "+(st.n||1);
+  $("donetitle").textContent=n<all?"참여해 주셔서 감사합니다":"완료했습니다";
+  const real=st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r);
+  const fun=real.filter(it=>st.ans[it.id].r==="웃김");const p=real.length?fun.length/real.length:0;
+  loadStats(real);
+  doReveal(real);startQuiz();
+  $("fav").hidden=!fun.length;if(fun.length){const f=fun[0];$("favimg").src="img/"+f.img+".jpg";$("favcap").textContent=f.cap}
+  const TK=KEY+"-total";let tot=0;try{tot=Number(localStorage.getItem(TK))||0}catch(e){}
+  if(!st.counted){tot+=real.length;st.counted=true;try{localStorage.setItem(TK,String(tot))}catch(e){}save()}
+  const lv=1+Math.floor(tot/15);$("leveltxt").textContent="레벨 "+lv+" · 지금까지 "+tot+"장";$("levelbar").style.width=((tot%15)/15*100)+"%";
+}
+
+$("sugg").oninput=()=>{const a=st.ans[st.order[st.i].id]||(st.ans[st.order[st.i].id]={});a.sugg=$("sugg").value.trim();save()};
+async function loadStats(real){
+  $("rv").innerHTML="";
+  let S={};
+  try{const r=await fetch(ENDPOINT+"?stats=1");const j=await r.json();S=j.stats||{}}catch(e){}
+  try{$("cnick").value=localStorage.getItem(KEY+"-cnick")||""}catch(e){}
+  $("revlist").innerHTML="";(S.R01&&S.R01.c||[]).forEach(c=>addRev(c[0],c[1]));
+  real.forEach(it=>{
+    const a=st.ans[it.id];const s0=S[it.id]||{n:0,f:0,c:[]};
+    const n=Math.max(0,s0.n-1), f=Math.max(0,s0.f-(a.r==="웃김"?1:0));
+    const row=document.createElement("div");row.className="rvi";
+    const im=document.createElement("img");im.src="img/"+it.img+".jpg";im.alt="";im.loading="lazy";
+    const box=document.createElement("div");
+    const t=document.createElement("div");t.className="t";const tg=document.createElement("span");tg.className="tag "+(isHuman(it.id)?"hu":"ai");tg.textContent=isHuman(it.id)?"사람":"AI";t.append(tg,document.createTextNode(it.cap));
+    const m=document.createElement("div");m.className="m";
+    const pct=n?Math.round(f/n*100):null;
+    m.textContent="나: "+a.r+" · "+(pct===null?"아직 다른 응답이 없습니다":n+"명 중 "+pct+"%가 웃기다고 답했습니다");
+    const bar=document.createElement("div");bar.className="meter";const bi=document.createElement("i");bi.style.width=(pct||0)+"%";bar.append(bi);
+    box.append(t,m,bar);row.append(im,box);$("rv").append(row);
+  });
+}
+
+function addRev(nick,txt,top){const d=document.createElement("div");d.className="cm";d.style.background="var(--bg)";const b=document.createElement("b");b.textContent=nick;d.append(b,document.createTextNode(txt));top?$("revlist").prepend(d):$("revlist").append(d)}
+$("revgo").onclick=async()=>{const txt=$("revtxt").value.trim();if(!txt)return;const nick=$("cnick").value.trim()||"익명";
+  try{localStorage.setItem(KEY+"-cnick",nick)}catch(e){}
+  $("revgo").disabled=true;$("revmsg").hidden=true;
+  try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"comment",id:"R01",img:"",cnick:nick,text:txt,sid:st.sid})});const j=await r.json();
+    if(j.ok){addRev(nick,txt,true);$("revtxt").value="";$("revmsg").textContent="등록했습니다. 감사합니다.";}
+    else $("revmsg").textContent=j.error==="blocked"?"사용할 수 없는 표현이 있습니다":"등록되지 않았습니다";}
+  catch(e){$("revmsg").textContent="등록되지 않았습니다"}
+  $("revmsg").hidden=false;$("revgo").disabled=false};
+async function makeCard(){
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
+  g.fillStyle="#141416";g.fillRect(0,0,1080,1350);
+  const F='"Noto Sans KR","Malgun Gothic",sans-serif';
+  g.fillStyle="#8EA2FF";g.font="700 40px "+F;g.fillText("짤 제목 심사",80,120);
+  g.fillStyle="#F1F0EA";g.font="700 64px "+F;
+  const wrap=(t,x,y,w,lh)=>{let line="";for(const ch of t){if(g.measureText(line+ch).width>w){g.fillText(line,x,y);y+=lh;line=ch}else line+=ch}g.fillText(line,x,y);return y};
+  let y=wrap($("revealtxt").textContent||"완료했습니다",80,220,920,84);
+  g.fillStyle="#A3A29A";g.font="400 38px "+F;y=wrap($("qmsg").textContent||"",80,y+70,920,54);
+  const im=$("favimg");
+  if(!$("fav").hidden&&im.complete&&im.naturalWidth){const top=y+60,h=1350-top-260;const r=Math.min(920/im.naturalWidth,h/im.naturalHeight);const w2=im.naturalWidth*r,h2=im.naturalHeight*r;g.drawImage(im,80+(920-w2)/2,top,w2,h2);
+    g.fillStyle="#fff";g.font="700 46px "+F;wrap($("favcap").textContent,80,top+h2+70,920,60)}
+  g.fillStyle="#8EA2FF";g.font="700 40px "+F;g.fillText("이 짤 제목, 웃긴가요?  shinho-o.github.io/project2602",80,1290);
+  return await new Promise(r=>c.toBlob(r,"image/png"));
+}
+$("share").onclick=async()=>{
+  try{const b=await makeCard();const f=new File([b],"jjal-result.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"이 짤 제목, 웃긴가요?",text:"사진 15장, 2분 정도 걸립니다. "+location.origin+location.pathname+"?from=share"});return}}catch(e){if(e&&e.name==="AbortError")return}
+const url=location.origin+location.pathname+"?from=share";
+  try{if(navigator.share){await navigator.share({title:"이 짤 제목, 웃긴가요?",text:"사진 15장, 2분 정도 걸립니다.",url});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(url);$("sharemsg").textContent="링크를 복사했습니다. 카카오톡에 붙여 넣어 주십시오."}catch(e){$("sharemsg").textContent=url}
+  $("sharemsg").hidden=false};
+
+// 사람이 쓴 제목: 명작·레전드 (A801~A899)
+const isHuman=id=>/^(A8\d\d|H\d{3})$/.test(id);
+function doReveal(real){
+  const fun=real.filter(it=>st.ans[it.id].r==="웃김");
+  const ai=fun.filter(it=>!isHuman(it.id)).length, hu=fun.length-ai;
+  $("reveal").hidden=!real.length;
+  if(!fun.length){$("revealtxt").textContent="이번 판에는 웃김이 없었습니다";$("revealsub").textContent="이번 판 "+real.length+"개 중 사람이 쓴 제목은 "+real.filter(it=>isHuman(it.id)).length+"개였습니다."}
+  else{$("revealtxt").textContent="웃김을 누른 "+fun.length+"개 중 "+ai+"개는 AI가 썼습니다";$("revealsub").textContent=hu?"나머지 "+hu+"개는 사람이 쓴 명작이었습니다.":"사람이 쓴 제목에는 이번 판에서 웃김을 누르지 않으셨습니다."}
+}
+// AI 맞히기: 같은 사진의 사람 제목 vs AI 제목, 3문제
+let QZ=[],qi=0,qscore=0;
+function startQuiz(){
+  const by={};ITEMS.forEach(x=>{(by[x.img]=by[x.img]||[]).push(x)});
+  const pairs=Object.values(by).map(c=>{const h=c.filter(x=>isHuman(x.id)),a=c.filter(x=>!isHuman(x.id)&&!/^A9/.test(x.id));return h.length&&a.length?{img:c[0].img,h:h[0],a:a[Math.floor(Math.random()*a.length)]}:null}).filter(Boolean);
+  const shownImgs=new Set(st.order.map(x=>x.img));
+  QZ=shuffle(pairs.filter(p=>!shownImgs.has(p.img))).slice(0,3);if(QZ.length<3)QZ=shuffle(pairs).slice(0,3);
+  qi=0;qscore=0;$("quiz").hidden=!QZ.length;if(QZ.length)showQ();
+}
+function showQ(){
+  const q=QZ[qi];$("qnum").textContent=(qi+1)+"/"+QZ.length;$("qimg").src="img/"+q.img+".jpg";$("qmsg").textContent="";
+  const box=$("qopts");box.innerHTML="";
+  shuffle([q.h,q.a]).forEach(x=>{const b=document.createElement("button");b.textContent=x.cap;b.onclick=()=>pickQ(x,b);box.append(b)});
+}
+function pickQ(x,b){
+  const q=QZ[qi];if(q.done)return;q.done=true;const ok=isHuman(x.id);if(ok)qscore++;
+  [...$("qopts").children].forEach(el=>{el.disabled=true;if(el.textContent===q.h.cap)el.classList.add("ok");else if(el===b)el.classList.add("no")});
+  $("qmsg").textContent=ok?"정답입니다. 사람이 쓴 제목입니다.":"아닙니다. 고르신 제목은 AI가 썼습니다.";
+  if(ENDPOINT){try{fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"quiz",sid:st.sid,img:q.img,h:q.h.id,a:q.a.id,pick:x.id,ok:ok?1:0,age:st.age,gender:st.gender})}).catch(()=>{})}catch(e){}}
+  setTimeout(()=>{qi++;if(qi<QZ.length)showQ();else{$("qopts").innerHTML="";$("qimg").removeAttribute("src");$("qmsg").textContent=QZ.length+"문제 중 "+qscore+"문제를 맞히셨습니다."+(qscore===QZ.length?" AI를 잘 구별하십니다.":qscore===0?" AI가 사람처럼 보이셨습니다.":"")}},1400);
+}
+$("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY);localStorage.removeItem(KEY+"-total")}catch(e){}
+  $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
+$("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};
+const saved=load();
+if(saved&&saved.order&&saved.total===ITEMS.length&&saved.order.length<=MAXN+2){st=saved;if(st.done)finish();else{show("judge");render()}}
+</script>
