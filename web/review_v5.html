@@ -212,13 +212,15 @@ function addSeen(ids){try{localStorage.setItem(SEENKEY,JSON.stringify([...new Se
 // 사진 하나당 제목 1개만 (같은 사진 제목끼리 비교되지 않게). 이 기기에서 안 본 사진 먼저.
 let STATS={};
 if(ENDPOINT){fetch(ENDPOINT+"?stats=1").then(r=>r.json()).then(j=>{STATS=j.stats||{}}).catch(()=>{})}
-function pickOrder(){
+const V6=/^[BGK]7\d\d$/, V6N=6; // 1판에는 주 비교(v6) 사진을 6장 고정 (분석 계획 수정 9)
+function pickOrder(n){
   const done=new Set(seen()), seenImg=new Set(ITEMS.filter(x=>done.has(x.id)).map(x=>x.img));
   const by={};ITEMS.forEach(x=>{if(!done.has(x.id))(by[x.img]=by[x.img]||[]).push(x)});
   // 응답이 적은 사진·제목부터 (집계를 못 받으면 무작위). 약간의 무작위를 섞어 같은 사진만 몰리지 않게
   const cnt=id=>(STATS[id]&&STATS[id].n)||0;
   let imgs=shuffle(Object.keys(by).map(k=>({img:k,n:by[k].reduce((t,x)=>t+cnt(x.id),0)/by[k].length+Math.random()*1.5})));
   imgs.sort((a,b)=>(seenImg.has(a.img)-seenImg.has(b.img))||(a.n-b.n));
+  if((n||1)===1){const isV6=o=>by[o.img].some(x=>V6.test(x.id));const a=imgs.filter(isV6).slice(0,V6N),r=new Set(a.map(o=>o.img));imgs=a.concat(imgs.filter(o=>!r.has(o.img)))}
   const pick=imgs.slice(0,MAXN||imgs.length).map(o=>{const c=shuffle(by[o.img]);c.sort((a,b)=>cnt(a.id)-cnt(b.id));return c[0]});
   if(!pick.length)return pick;
   const out=shuffle(pick);
@@ -229,7 +231,7 @@ function pickOrder(){
   return out;
 }
 function newRound(nick,pid,n){
-  const order=pickOrder();
+  const order=pickOrder(n);
   if(!order.length)return false;
   pid=pid||Math.random().toString(36).slice(2,10);
   const prev=st||{};
