@@ -1,0 +1,3 @@
+2026-11-30 생성 직후, 배포·응답 보기 전 잠금 (sha256)
+4b20453af971f893de65451032ba81431495bf1b2901093084c8bc45b958493c  captions.json
+생성: %TEMP%\nightly_20261130 분리 세션, claude -p --allowedTools Read Write --no-session-persistence --model claude-opus-5-5
