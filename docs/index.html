@@ -304,6 +304,6 @@ $("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorag
   $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
 $("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};
 const saved=load();
-if(saved&&saved.order&&saved.total===ITEMS.length){st=saved;if(st.done)finish();else{show("judge");render()}}
+if(saved&&saved.order&&saved.total===ITEMS.length&&saved.order.length<=MAXN+2){st=saved;if(st.done)finish();else{show("judge");render()}}
 </script>
 </body></html>
