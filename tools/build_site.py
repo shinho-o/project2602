@@ -11,6 +11,7 @@ if url:
     assert re.match(r"^https://script\.google\.com/macros/s/[\w-]+/exec$", url), "웹 앱 URL 형식이 아님"
 base = open(os.path.join(ROOT, "web", "review.html"), encoding="utf-8").read()
 head = ('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="robots" content="noindex,nofollow">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta property="og:title" content="짤 제목, 웃긴지 골라 주세요">'
         '<meta property="og:description" content="사진 보고 제목이 웃긴지만 누르면 돼요. 5분쯤 걸려요.">'
