@@ -61,13 +61,26 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
 .seenbtn{align-self:flex-start;background:transparent;border:1px solid var(--line);padding:6px 12px;font-size:13px;color:var(--muted);border-radius:99px}
 .seenbtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .err{color:var(--bad);font-size:13px}
-@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+.stage{font-family:var(--display);font-weight:400;font-size:14px;letter-spacing:.06em;color:var(--accent);margin:0}
+@keyframes slidein{from{opacity:0;transform:translateX(28px) rotate(1.5deg)}to{opacity:1;transform:none}}
+.shot.anim{animation:slidein .24s ease-out}
+.rate{transition:transform .08s,border-color .1s,color .1s}.rate:active{transform:scale(.93)}
+.rate{font-size:17px;padding:16px 4px}
+.badge{background:var(--bg);border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.badge b{font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--accent);line-height:1.2}
+@keyframes popin{0%{opacity:0;transform:scale(.85)}70%{transform:scale(1.04)}100%{opacity:1;transform:none}}
+#done:not([hidden]) .badge{animation:popin .35s ease-out}
+.level{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.level .bar{height:8px}
+#fav .cap{font-size:1.25rem}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}.shot.anim,#done .badge{animation:none}}
 </style></head><body>
 
 <div class="wrap">
   <section id="intro" class="panel">
+    <p class="stage">짤 심사위원 테스트</p>
     <h1>짤 제목, 웃긴지 골라 주세요</h1>
-    <p>사진 한 장에 제목이 한 줄씩 나와요. 보자마자 든 느낌대로 누르면 되고, 한 판에 15장이라 2분이면 끝나요. 중간에 그만둬도 거기까지는 저장돼요.</p>
+    <p>사진 한 장에 제목이 한 줄씩 나와요. 보자마자 든 느낌대로 누르면 되고, 한 스테이지에 15장이라 2분이면 끝나요. 끝나면 내 심사 타입이 나와요. 중간에 그만둬도 거기까지는 저장돼요.</p>
     <div class="scale">
       <b>웃김</b><span>조금이라도 웃겼으면</span>
       <b>괜찮음</b><span>나쁘진 않은데 웃기진 않았으면</span>
@@ -92,7 +105,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
   </section>
 
   <section id="judge" hidden>
-    <div class="top"><div class="bar"><i id="barfill"></i></div><span class="count" id="count">1</span></div>
+    <div class="top"><span class="stage" id="stage">STAGE 1</span><div class="bar"><i id="barfill"></i></div><span class="count" id="count">1</span></div>
     <div class="shot"><img id="photo" alt="심사할 짤"><div class="cap" id="cap"></div></div>
     <div class="rates">
       <button class="rate" data-v="웃김" aria-pressed="false">웃김</button>
@@ -115,12 +128,16 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
   </section>
 
   <section id="done" class="panel" hidden>
-    <h1 id="donetitle">다 했어요. 고마워요</h1>
+    <p class="stage" id="clearstage">STAGE 1</p>
+    <h1 id="donetitle">클리어!</h1>
+    <div class="badge"><span class="muted note">이번 판 심사 타입</span><b id="ptype"></b><span id="pdesc" class="muted note"></span></div>
+    <div id="fav" hidden><p class="muted note" style="margin-bottom:6px">이번 판에서 제일 웃겼던 짤</p><div class="shot"><img id="favimg" alt="제일 웃겼던 짤"><div class="cap" id="favcap"></div></div></div>
+    <div class="level"><span id="leveltxt"></span><div class="bar"><i id="levelbar"></i></div></div>
     <p id="partial" class="muted" hidden></p>
     <div class="tally" id="tally"></div>
         <button id="resume" class="ghost" hidden>이어서 하기</button>
     <p id="savestate" class="muted note">저장 확인 중...</p>
-    <button id="again" class="primary">다른 짤로 한 판 더</button>
+    <button id="again" class="primary">다음 스테이지</button>
     <p id="againnote" class="muted note" hidden></p>
     <button id="newperson" class="ghost">다른 사람이 하기 (처음 화면으로)</button>
     <div id="fallback" hidden>
@@ -193,6 +210,8 @@ function render(){
   $("photo").src="img/"+it.img+".jpg";
   $("cap").textContent=it.cap;
   $("count").textContent=(st.i+1)+"/"+st.order.length;
+  $("stage").textContent="STAGE "+(st.n||1);
+  const sh=document.querySelector("#judge .shot");if(st.lastShown!==st.i){sh.classList.remove("anim");void sh.offsetWidth;sh.classList.add("anim");st.lastShown=st.i}
   $("barfill").style.width=(st.i/st.order.length*100)+"%";
   document.querySelectorAll(".rate").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===a.r)));
   $("why").hidden=a.r!=="별로";
@@ -220,6 +239,7 @@ function finish(){
     let s=it.id+" "+(a.r||"-");if(a.why)s+="("+a.why+")";if(a.memo)s+=' "'+a.memo.replace(/"/g,"'")+'"';s+=" #"+(k+1)+" "+(a.sec||0)+"s";lines.push(s)});
   $("tally").innerHTML="";
   for(const k of ["웃김","괜찮음","별로"]){const d=document.createElement("div");const b=document.createElement("b");b.textContent=c[k];d.append(b,k);$("tally").append(d)}
+  gameResult(n,all);
   $("out").value=lines.join("\n");
   addSeen(st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r).map(it=>it.id));
   const left=ITEMS.length-seen().length;
@@ -267,7 +287,20 @@ const ATTN=[{id:"A901",cap:"부가가치세 신고는 1월 25일까지입니다"
 const FROM=(new URLSearchParams(location.search).get("from")||"").slice(0,20);
 let gsel="";
 document.querySelectorAll("#gender button").forEach(b=>b.onclick=()=>{gsel=b.dataset.g;document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
-$("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY)}catch(e){}
+
+function gameResult(n,all){
+  $("clearstage").textContent="STAGE "+(st.n||1);
+  $("donetitle").textContent=n<all?"여기까지 고마워요":"클리어!";
+  const real=st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r);
+  const fun=real.filter(it=>st.ans[it.id].r==="웃김");const p=real.length?fun.length/real.length:0;
+  const T=p===0?["철벽 심사위원","웃김을 한 번도 안 눌렀어요. AI가 제일 무서워하는 타입"]:p<0.15?["깐깐한 심사위원","웬만해선 안 웃는 타입"]:p<0.35?["웃음 감별사","웃긴 것만 골라내는 타입"]:["웃음 부자","잘 웃어 주는 타입"];
+  $("ptype").textContent=real.length?T[0]:"-";$("pdesc").textContent=real.length?T[1]+" (웃김 "+fun.length+"/"+real.length+")":"";
+  $("fav").hidden=!fun.length;if(fun.length){const f=fun[0];$("favimg").src="img/"+f.img+".jpg";$("favcap").textContent=f.cap}
+  const TK=KEY+"-total";let tot=0;try{tot=Number(localStorage.getItem(TK))||0}catch(e){}
+  if(!st.counted){tot+=real.length;st.counted=true;try{localStorage.setItem(TK,String(tot))}catch(e){}save()}
+  const lv=1+Math.floor(tot/15);$("leveltxt").textContent="레벨 "+lv+" · 지금까지 "+tot+"장";$("levelbar").style.width=((tot%15)/15*100)+"%";
+}
+$("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY);localStorage.removeItem(KEY+"-total")}catch(e){}
   $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
 $("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};
 const saved=load();
