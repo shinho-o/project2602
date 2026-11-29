@@ -28,7 +28,7 @@
 - [V] Kirk et al. (2024) PRISM, NeurIPS D&B: 누구의 선호로 정렬하느냐가 결과를 바꿈 https://arxiv.org/abs/2404.16019
 - [V] Zhong et al. (2024) CVPR: 다국어 오오기리 데이터셋 Oogiri-GO https://arxiv.org/abs/2312.02439
 - [P] Murakami et al. (2025) Oogiri-Master https://arxiv.org/abs/2512.21494
-- [V] MemeQA (2025) ACL: 밈 이해를 시각·상식·문화 지식으로 분리 https://aclanthology.org/2025.acl-long.927
+- [V] Nguyen et al. (2025) MemeQA, ACL 2025 (pp. 18926–18946): 밈 이해를 7개 인지 측면으로 평가 https://aclanthology.org/2025.acl-long.927
 - [P] Shaib et al. (2025) Measuring AI Slop: slop은 AI 생성 여부와 별개 구성개념 https://arxiv.org/abs/2509.19163
 - [V] Jakesch et al. (2023) PNAS: 사람의 AI 글 판별 휴리스틱은 틀리기 쉬움 https://doi.org/10.1073/pnas.2208839120
 - [V] Russell et al. (2025) ACL: LLM을 자주 쓰는 사람은 AI 글을 잘 탐지 https://aclanthology.org/2025.acl-long.267
@@ -41,7 +41,7 @@
 
 ## 학회 (마감일은 직접 확인 필요)
 
-- CHI 2027 Posters: 주최 측 페이지에 2027-01-21로 나옴 (검색 요약으로만 확인) https://chi2027.acm.org/authors/posters/
+- CHI 2027 Posters: 주최 측 페이지에 2027-01-21(AoE)로 나옴 https://chi2027.acm.org/authors/posters/
 - IUI 2027 Posters & Demos, C&C, CSCW/UIST Posters, DIS LBW, ACL/EMNLP 유머·비유 언어 워크숍, HCI Korea
 
 ## 출판하려면 필요한 것
