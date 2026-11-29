@@ -13,7 +13,7 @@ base = open(os.path.join(ROOT, "web", "review_v5.html"), encoding="utf-8").read(
 head = ('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="robots" content="noindex,nofollow">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        '<meta property="og:title" content="이 짤 제목 웃김?">'
+        '<meta property="og:title" content="이 짤 제목 웃겨?">'
         '<meta property="og:description" content="웃긴지 별론지만 누르면 됨. 15장이면 끝">'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
         'body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>')
