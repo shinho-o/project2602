@@ -73,7 +73,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
       <b>괜찮음</b><span>나쁘진 않은데 웃기진 않았으면</span>
       <b>별로</b><span>재미없거나 이상했으면</span>
     </div>
-    <p class="muted note">제목을 누가 썼는지는 알려 드리지 않아요. 이미 본 적 있는 짤이면 "본 적 있음"을 눌러 주세요.</p>
+    <p class="muted note">제목을 누가 썼는지는 알려 드리지 않아요.</p>
     <p class="muted note">수업 연구용으로만 쓰고, 이름이나 연락처는 받지 않아요. 언제든 그만둬도 돼요.</p>
     <div>
       <label for="age">나이</label>
@@ -94,7 +94,6 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
   <section id="judge" hidden>
     <div class="top"><div class="bar"><i id="barfill"></i></div><span class="count" id="count">1</span></div>
     <div class="shot"><img id="photo" alt="심사할 짤"><div class="cap" id="cap"></div></div>
-    <button id="seenbtn" class="seenbtn" aria-pressed="false">이 짤 본 적 있음</button>
     <div class="rates">
       <button class="rate" data-v="웃김" aria-pressed="false">웃김</button>
       <button class="rate" data-v="괜찮음" aria-pressed="false">괜찮음</button>
@@ -200,7 +199,6 @@ function render(){
   $("memo").placeholder=a.r==="별로"?"왜 별로였는지 자유롭게 (안 써도 돼요)":"이렇게 바꾸면 웃길 듯";
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.textContent===a.why)));
   $("memo").value=a.memo||"";
-  $("seenbtn").setAttribute("aria-pressed",String(!!a.seen));
   $("next").disabled=!a.r;
   $("back").disabled=st.i===0;
   st.shownAt=Date.now();
@@ -269,7 +267,6 @@ const ATTN=[{id:"A901",cap:"부가가치세 신고는 1월 25일까지입니다"
 const FROM=(new URLSearchParams(location.search).get("from")||"").slice(0,20);
 let gsel="";
 document.querySelectorAll("#gender button").forEach(b=>b.onclick=()=>{gsel=b.dataset.g;document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
-$("seenbtn").onclick=()=>{const it=st.order[st.i];const a=st.ans[it.id]||(st.ans[it.id]={});a.seen=!a.seen;save();render()};
 $("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY)}catch(e){}
   $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
 $("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};
