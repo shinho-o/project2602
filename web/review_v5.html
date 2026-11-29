@@ -27,6 +27,7 @@ label{font-size:13px;color:var(--muted)}
 input[type=text],textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button{font:inherit;cursor:pointer;border:none;border-radius:12px;color:var(--ink)}
+.nextbtn{position:sticky;bottom:12px;z-index:5;font-size:18px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .primary{background:var(--accent);color:#fff;font-weight:700;padding:14px;font-size:16px}
 :root[data-theme="dark"] .primary{color:#111}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .primary{color:#111}}
@@ -115,7 +116,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
       <div class="seg" id="gender"><button data-g="남" aria-pressed="false">남</button><button data-g="여" aria-pressed="false">여</button><button data-g="응답 안 함" aria-pressed="false">선택 안 함</button></div>
     </div>
     <div>
-      <label for="nick">닉네임 (선택)</label>
+      <label for="nick">닉네임 (선택, 실명 말고)</label>
       <input id="nick" type="text" maxlength="20">
     </div>
     <p id="err" class="err" hidden></p>
@@ -136,7 +137,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
     </div>
     <div>
       <label for="memo">하고 싶은 말 (선택)</label>
-      <input id="memo" type="text" maxlength="200" placeholder="자유롭게 적어 주십시오">
+      <input id="memo" type="text" maxlength="200" placeholder="자유롭게 적어 주세요">
     </div>
     <div>
       <label for="sugg">더 나은 제목 제안 (선택)</label>
@@ -156,7 +157,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
     <div class="reveal" id="reveal" hidden><span class="muted note">정답 공개</span><b id="revealtxt"></b><span class="muted note" id="revealsub"></span></div>
     <div class="panel quiz" id="quiz" hidden style="padding:14px">
       <p class="stage" style="font-size:13px">AI 맞히기 <span id="qnum"></span></p>
-      <p class="muted note">둘 중 사람이 쓴 제목을 고르십시오.</p>
+      <p class="muted note">둘 중 사람이 쓴 제목은 어느 쪽일까요?</p>
       <div class="shot"><img id="qimg" alt="문제 사진"></div>
       <div class="opts" id="qopts"></div>
       <p class="muted note" id="qmsg"></p>
@@ -165,8 +166,8 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
     <div class="panel" style="padding:14px">
       <p class="stage" style="font-size:13px">후기</p>
       <div id="revlist" class="rv"></div>
-      <div><label for="cnick">닉네임 (실명은 쓰지 마십시오)</label><input id="cnick" type="text" maxlength="12" placeholder="익명"></div>
-      <div class="cbox"><input id="revtxt" type="text" maxlength="100" placeholder="참여 소감을 자유롭게 적어 주십시오"><button id="revgo">등록</button></div>
+      <div><label for="cnick">닉네임 (선택, 실명 말고)</label><input id="cnick" type="text" maxlength="12" placeholder="익명"></div>
+      <div class="cbox"><input id="revtxt" type="text" maxlength="100" placeholder="참여 소감을 자유롭게 적어 주세요"><button id="revgo">등록</button></div>
       <p id="revmsg" class="muted note" hidden></p>
     </div>
     <div><p class="muted note" style="margin-bottom:8px">이번 판 짤에 대한 다른 참여자들의 반응</p><div class="rv" id="rv"></div></div>
@@ -174,13 +175,13 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
     <div class="tally" id="tally"></div>
         <button id="resume" class="ghost" hidden>이어서 하기</button>
     <p id="savestate" class="muted note">저장 확인 중...</p>
-    <button id="again" class="primary">다음 스테이지</button>
+    <button id="again" class="primary nextbtn">다음 스테이지 (15장 더)</button>
     <p id="againnote" class="muted note" hidden></p>
     <button id="share" class="primary">결과 카드 공유하기</button>
     <p id="sharemsg" class="muted note" hidden></p>
     <button id="newperson" class="ghost">다른 사람이 참여하기 (처음 화면으로)</button>
     <div id="fallback" hidden>
-      <p class="muted note">일부 응답이 저장되지 않았습니다. 아래 버튼으로 복사해서 보내 주십시오.</p>
+      <p class="muted note">일부 응답이 저장되지 않았습니다. 아래 버튼으로 복사해서 보내 주세요.</p>
       <button id="copy" class="ghost">결과 복사</button>
       <p id="copied" class="muted note" hidden></p>
       <textarea id="out" readonly aria-label="결과 텍스트"></textarea>
@@ -260,7 +261,7 @@ function render(){
   $("barfill").style.width=(st.i/st.order.length*100)+"%";
   document.querySelectorAll(".rate").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===a.r)));
   $("why").hidden=a.r!=="별로";
-  $("memo").placeholder=a.r==="별로"?"별로인 이유를 자유롭게 적어 주십시오":"자유롭게 적어 주십시오";
+  $("memo").placeholder=a.r==="별로"?"별로인 이유를 자유롭게 적어 주세요":"자유롭게 적어 주세요";
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.textContent===a.why)));
   $("memo").value=a.memo||"";
   $("sugg").value=a.sugg||"";
@@ -305,7 +306,7 @@ async function checkSaved(){
 
 $("start").onclick=()=>{
   const age=Number($("age").value);
-  if(!(age>=10&&age<=99)||!gsel){$("err").textContent=!gsel?"성별을 선택해 주십시오.":"나이를 숫자로 입력해 주십시오.";$("err").hidden=false;return}
+  if(!(age>=10&&age<=99)||!gsel){$("err").textContent=!gsel?"성별을 선택해 주세요.":"나이를 숫자로 입력해 주세요.";$("err").hidden=false;return}
   st=null;newRound($("nick").value.trim(),null,1);
 };
 document.querySelectorAll(".rate").forEach(b=>b.onclick=()=>{
@@ -323,8 +324,8 @@ $("stop").onclick=()=>{send(st.order[st.i]);finish()};
 $("resume").onclick=()=>{st.done=false;const k=st.order.findIndex(it=>!(st.ans[it.id]&&st.ans[it.id].r));st.i=k<0?st.order.length-1:k;save();show("judge");render()};
 $("back").onclick=()=>{if(st.i>0){st.i--;save();render()}};
 $("copy").onclick=async()=>{
-  try{await navigator.clipboard.writeText($("out").value);$("copied").textContent="복사되었습니다. 카카오톡에 붙여 넣어 주십시오."}
-  catch(e){$("out").select();$("copied").textContent="자동 복사가 되지 않습니다. 아래 글을 길게 눌러 복사해 주십시오."}
+  try{await navigator.clipboard.writeText($("out").value);$("copied").textContent="복사되었습니다. 카카오톡에 붙여 넣어 주세요."}
+  catch(e){$("out").select();$("copied").textContent="자동 복사가 되지 않습니다. 아래 글을 길게 눌러 복사해 주세요."}
   $("copied").hidden=false;
 };
 
@@ -398,7 +399,7 @@ $("share").onclick=async()=>{
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"이 짤 제목, 웃긴가요?",text:"사진 15장, 2분 정도 걸립니다. "+location.origin+location.pathname+"?from=share"});return}}catch(e){if(e&&e.name==="AbortError")return}
 const url=location.origin+location.pathname+"?from=share";
   try{if(navigator.share){await navigator.share({title:"이 짤 제목, 웃긴가요?",text:"사진 15장, 2분 정도 걸립니다.",url});return}}catch(e){if(e&&e.name==="AbortError")return}
-  try{await navigator.clipboard.writeText(url);$("sharemsg").textContent="링크를 복사했습니다. 카카오톡에 붙여 넣어 주십시오."}catch(e){$("sharemsg").textContent=url}
+  try{await navigator.clipboard.writeText(url);$("sharemsg").textContent="링크를 복사했습니다. 카카오톡에 붙여 넣어 주세요."}catch(e){$("sharemsg").textContent=url}
   $("sharemsg").hidden=false};
 
 // 사람이 쓴 제목: 사람 제목·레전드 (A801~A899)
