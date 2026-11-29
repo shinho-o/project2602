@@ -21,9 +21,20 @@ for img in sorted({x["img"] for x in N}):
     r = lk[img]
     if r["my_take"] == "노잼" or not r["caption"].strip() or h > 899: continue
     new.append({"id": f"A{h}", "img": img, "cap": r["caption"].strip()}); idmap[f"A{h}"] = "v7 H (원래 커뮤 레전드 제목)"; h += 1
+# v7b: 새로 모은 사진 82장 (images/legend_kr2)
+if os.path.exists(os.path.join(ROOT, "data/v7bN_captions.json")):
+    N2 = J("data/v7bN_captions.json"); B2 = J("data/v7bB_captions.json")
+    lk2 = {r["id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "images/legend_kr2/sources.csv"), encoding="utf-8-sig"))}
+    for k, x in enumerate(N2): new.append({"id": f"N{789+k}", "img": x["img"], "cap": x["cap"]}); idmap[f"N{789+k}"] = "v7b N (후보 10개 + 고르기, 군중 피드백)"
+    for k, x in enumerate(B2): new.append({"id": f"B{845+k}", "img": x["img"], "cap": x["cap"]}); idmap[f"B{845+k}"] = "v7b B (기본 지시, Opus 5.5)"
+    h2 = 101
+    for img in sorted({x["img"] for x in N2}):
+        c = lk2[img]["caption"].strip()
+        if not c or img in ("lk2_085",): continue
+        new.append({"id": f"H{h2}", "img": img, "cap": c}); idmap[f"H{h2}"] = "v7b H (원래 커뮤 제목)"; h2 += 1
 for x in new:
     dst = os.path.join(ROOT, "web", "img", x["img"] + ".jpg")
-    if not os.path.exists(dst): shutil.copy(os.path.join(ROOT, "images/legend_kr/clean", x["img"] + ".jpg"), dst)
+    if not os.path.exists(dst): shutil.copy(os.path.join(ROOT, "images", "legend_kr2" if x["img"].startswith("lk2_") else "legend_kr", "clean", x["img"] + ".jpg"), dst)
 out = {"_note": "v7 라이브 세트 (수정 7). 무료 사진 옛 제목 제외 + v7 레전드 44장", "items": items + new, "id_map": idmap,
        "human_meta": base.get("human_meta"), "legend_meta": base.get("legend_meta")}
 json.dump(out, open(os.path.join(ROOT, "data/live_set_v7.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

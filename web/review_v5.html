@@ -400,7 +400,7 @@ const url=location.origin+location.pathname+"?from=share";
   $("sharemsg").hidden=false};
 
 // 사람이 쓴 제목: 명작·레전드 (A801~A899)
-const isHuman=id=>/^A8\d\d$/.test(id);
+const isHuman=id=>/^(A8\d\d|H\d{3})$/.test(id);
 function doReveal(real){
   const fun=real.filter(it=>st.ans[it.id].r==="웃김");
   const ai=fun.filter(it=>!isHuman(it.id)).length, hu=fun.length-ai;
