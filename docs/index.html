@@ -123,6 +123,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
     <p id="savestate" class="muted note">저장 확인 중...</p>
     <button id="again" class="primary">다른 짤로 한 번 더</button>
     <p id="againnote" class="muted note" hidden></p>
+    <button id="newperson" class="ghost">다른 사람이 하기 (처음 화면으로)</button>
     <div id="fallback" hidden>
       <p class="muted note">일부가 저장되지 않았어요. 아래 버튼으로 복사해서 보내 주세요.</p>
       <button id="copy" class="ghost">결과 복사</button>
@@ -268,6 +269,8 @@ const FROM=(new URLSearchParams(location.search).get("from")||"").slice(0,20);
 let gsel="";
 document.querySelectorAll("#gender button").forEach(b=>b.onclick=()=>{gsel=b.dataset.g;document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
 $("seenbtn").onclick=()=>{const it=st.order[st.i];const a=st.ans[it.id]||(st.ans[it.id]={});a.seen=!a.seen;save();render()};
+$("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY)}catch(e){}
+  $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
 $("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};
 const saved=load();
 if(saved&&saved.order&&saved.total===ITEMS.length){st=saved;if(st.done)finish();else{show("judge");render()}}
