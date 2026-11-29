@@ -55,6 +55,12 @@ button{font:inherit;cursor:pointer;border:none;border-radius:12px;color:var(--in
 .tally b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem}
 textarea{min-height:140px;font-size:12px;font-family:ui-monospace,Menlo,monospace}
 .note{font-size:13px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{background:var(--chip);border:1px solid var(--line);padding:9px 14px;border-radius:99px;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.seenbtn{align-self:flex-start;background:transparent;border:1px solid var(--line);padding:6px 12px;font-size:13px;color:var(--muted);border-radius:99px}
+.seenbtn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.err{color:var(--bad);font-size:13px}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
 </style></head><body>
 
@@ -67,17 +73,28 @@ textarea{min-height:140px;font-size:12px;font-family:ui-monospace,Menlo,monospac
       <b>괜찮음</b><span>나쁘진 않은데 웃기진 않았으면</span>
       <b>별로</b><span>재미없거나 이상했으면</span>
     </div>
-    <p class="muted note">같은 사진이 몇 번 나와요. 앞에서 본 제목은 신경 쓰지 말고 지금 제목만 보고 골라 주세요.</p>
+    <p class="muted note">제목을 누가 썼는지는 알려 드리지 않아요. 이미 본 적 있는 짤이면 "본 적 있음"을 눌러 주세요.</p>
+    <p class="muted note">수업 연구용으로만 쓰고, 이름이나 연락처는 받지 않아요. 언제든 그만둬도 돼요.</p>
     <div>
-      <label for="nick">닉네임 (아무거나)</label>
+      <label for="age">나이</label>
+      <input id="age" type="number" inputmode="numeric" min="10" max="99" placeholder="숫자만">
+    </div>
+    <div>
+      <label>성별</label>
+      <div class="seg" id="gender"><button data-g="남" aria-pressed="false">남</button><button data-g="여" aria-pressed="false">여</button><button data-g="응답 안 함" aria-pressed="false">응답 안 함</button></div>
+    </div>
+    <div>
+      <label for="nick">닉네임 (아무거나, 안 써도 돼요)</label>
       <input id="nick" type="text" maxlength="20">
     </div>
+    <p id="err" class="err" hidden></p>
     <button id="start" class="primary">시작하기</button>
   </section>
 
   <section id="judge" hidden>
     <div class="top"><div class="bar"><i id="barfill"></i></div><span class="count" id="count">1</span></div>
     <div class="shot"><img id="photo" alt="심사할 짤"><div class="cap" id="cap"></div></div>
+    <button id="seenbtn" class="seenbtn" aria-pressed="false">이 짤 본 적 있음</button>
     <div class="rates">
       <button class="rate" data-v="웃김" aria-pressed="false">웃김</button>
       <button class="rate" data-v="괜찮음" aria-pressed="false">괜찮음</button>
@@ -104,7 +121,7 @@ textarea{min-height:140px;font-size:12px;font-family:ui-monospace,Menlo,monospac
     <div class="tally" id="tally"></div>
         <button id="resume" class="ghost" hidden>이어서 하기</button>
     <p id="savestate" class="muted note">저장 확인 중...</p>
-    <button id="again" class="primary">다른 제목으로 한 번 더</button>
+    <button id="again" class="primary">다른 짤로 한 번 더</button>
     <p id="againnote" class="muted note" hidden></p>
     <div id="fallback" hidden>
       <p class="muted note">일부가 저장되지 않았어요. 아래 버튼으로 복사해서 보내 주세요.</p>
@@ -125,7 +142,7 @@ const ENDPOINT="https://script.google.com/macros/s/AKfycbzVZ2PZ23g8kMoac_-pKFv4N
 function send(it){
   if(!ENDPOINT)return;
   const a=st.ans[it.id]||{};if(!a.r)return;
-  const body=JSON.stringify({nick:st.nick,sid:st.sid,id:it.id,img:it.img,cap:it.cap,r:a.r,why:a.why||"",memo:a.memo||"",pos:st.order.indexOf(it)+1,sec:a.sec||0});
+  const body=JSON.stringify({nick:(st.age+"/"+(st.gender||"")+"/"+(st.nick||"")).slice(0,20),sid:st.sid,id:it.id,img:it.img,cap:it.cap,r:a.r,why:a.why||"",memo:a.memo||"",pos:st.order.indexOf(it)+1,sec:a.sec||0,age:st.age,gender:st.gender,from:st.from||"",seen:a.seen?1:0,round:st.n||1,len:it.cap.length});
   const id=it.id;st.sent=st.sent||{};st.sent[id]="wait";
   const p=fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
     .then(r=>r.json()).then(j=>{st.sent[id]=j&&j.ok?"ok":"fail"}).catch(()=>{st.sent[id]="fail"}).finally(()=>save());
@@ -136,11 +153,27 @@ let pending=[];
 const SEENKEY=KEY+"-seen";
 function seen(){try{return JSON.parse(localStorage.getItem(SEENKEY))||[]}catch(e){return []}}
 function addSeen(ids){try{localStorage.setItem(SEENKEY,JSON.stringify([...new Set(seen().concat(ids))]))}catch(e){}}
+// 사진 하나당 제목 1개만 (같은 사진 제목끼리 비교되지 않게). 이 기기에서 안 본 사진 먼저.
+function pickOrder(){
+  const done=new Set(seen()), seenImg=new Set(ITEMS.filter(x=>done.has(x.id)).map(x=>x.img));
+  const by={};ITEMS.forEach(x=>{if(!done.has(x.id))(by[x.img]=by[x.img]||[]).push(x)});
+  let imgs=shuffle(Object.keys(by).map(k=>({img:k})));
+  imgs.sort((a,b)=>seenImg.has(a.img)-seenImg.has(b.img));
+  const pick=imgs.slice(0,MAXN||imgs.length).map(o=>{const c=by[o.img];return c[Math.floor(Math.random()*c.length)]});
+  if(!pick.length)return pick;
+  const out=shuffle(pick);
+  // 주의 확인 문항 2개: 사진과 상관없는 제목
+  const used=new Set(out.map(x=>x.img));
+  const pool=shuffle(ITEMS.filter(x=>!used.has(x.img))).concat(shuffle(ITEMS));
+  shuffle(ATTN).slice(0,2).forEach((q,k)=>{const im=pool[k].img;const pos=3+Math.floor(Math.random()*Math.max(1,out.length-3));out.splice(pos,0,{id:q.id,img:im,cap:q.cap})});
+  return out;
+}
 function newRound(nick,pid,n){
-  const done=new Set(seen());const left=ITEMS.filter(x=>!done.has(x.id));
-  if(!left.length)return false;
+  const order=pickOrder();
+  if(!order.length)return false;
   pid=pid||Math.random().toString(36).slice(2,10);
-  st={nick,pid,n,sid:pid+(n>1?"-"+n:""),order:shuffle(left).slice(0,MAXN||left.length),total:ITEMS.length,ans:{},sent:{},i:0};
+  const prev=st||{};
+  st={nick,pid,n,age:prev.age||Number($("age").value),gender:prev.gender||gsel,from:prev.from||FROM,sid:pid+(n>1?"-"+n:""),order,total:ITEMS.length,ans:{},sent:{},i:0};
   save();show("judge");render();window.scrollTo(0,0);return true;
 }
 const $=id=>document.getElementById(id);
@@ -165,6 +198,7 @@ function render(){
   $("why").hidden=a.r!=="별로";
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.textContent===a.why)));
   $("memo").value=a.memo||"";
+  $("seenbtn").setAttribute("aria-pressed",String(!!a.seen));
   $("next").disabled=!a.r;
   $("back").disabled=st.i===0;
   st.shownAt=Date.now();
@@ -187,9 +221,9 @@ function finish(){
   $("tally").innerHTML="";
   for(const k of ["웃김","괜찮음","별로"]){const d=document.createElement("div");const b=document.createElement("b");b.textContent=c[k];d.append(b,k);$("tally").append(d)}
   $("out").value=lines.join("\n");
-  addSeen(st.order.filter(it=>st.ans[it.id]&&st.ans[it.id].r).map(it=>it.id));
+  addSeen(st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r).map(it=>it.id));
   const left=ITEMS.length-seen().length;
-  $("again").hidden=left<=0;$("againnote").hidden=left>0;$("againnote").textContent="준비된 제목을 다 보셨어요. 고마워요.";
+  $("again").hidden=left<=0;$("againnote").hidden=left>0;$("againnote").textContent="준비된 짤을 다 보셨어요. 고마워요.";
   checkSaved();
 }
 async function checkSaved(){
@@ -204,7 +238,9 @@ async function checkSaved(){
 }
 
 $("start").onclick=()=>{
-  newRound($("nick").value.trim(),null,1);
+  const age=Number($("age").value);
+  if(!(age>=10&&age<=99)||!gsel){$("err").textContent=!gsel?"성별을 골라 주세요.":"나이를 숫자로 적어 주세요.";$("err").hidden=false;return}
+  st=null;newRound($("nick").value.trim(),null,1);
 };
 document.querySelectorAll(".rate").forEach(b=>b.onclick=()=>{
   const it=st.order[st.i];const a=st.ans[it.id]||(st.ans[it.id]={});
@@ -226,6 +262,12 @@ $("copy").onclick=async()=>{
   $("copied").hidden=false;
 };
 
+
+const ATTN=[{id:"A901",cap:"부가가치세 신고는 1월 25일까지입니다"},{id:"A902",cap:"지하철 2호선 시청역 3번 출구"},{id:"A903",cap:"세탁기 사용 설명서 12쪽 참고"},{id:"A904",cap:"도시가스 정기 점검 안내"}];
+const FROM=(new URLSearchParams(location.search).get("from")||"").slice(0,20);
+let gsel="";
+document.querySelectorAll("#gender button").forEach(b=>b.onclick=()=>{gsel=b.dataset.g;document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
+$("seenbtn").onclick=()=>{const it=st.order[st.i];const a=st.ans[it.id]||(st.ans[it.id]={});a.seen=!a.seen;save();render()};
 $("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};
 const saved=load();
 if(saved&&saved.order&&saved.total===ITEMS.length){st=saved;if(st.done)finish();else{show("judge");render()}}

@@ -5,11 +5,11 @@
 """
 import json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROUNDS = [("all", "data/all_review_set.json", "docs", 45)]  # 마지막 값: 사람당 보여 줄 개수 (0=전부)
+ROUNDS = [("all", "data/all_review_set.json", "docs", 45)]  # 사진당 1제목이라 실제로는 사진 수(32)만큼  # 마지막 값: 사람당 보여 줄 개수 (0=전부)
 url = sys.argv[1] if len(sys.argv) > 1 else ""
 if url:
     assert re.match(r"^https://script\.google\.com/macros/s/[\w-]+/exec$", url), "웹 앱 URL 형식이 아님"
-base = open(os.path.join(ROOT, "web", "review.html"), encoding="utf-8").read()
+base = open(os.path.join(ROOT, "web", "review_v5.html"), encoding="utf-8").read()  # v5 틀: 나이·성별, 사진당 1제목, 주의 확인, 본 적 있음
 head = ('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="robots" content="noindex,nofollow">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
