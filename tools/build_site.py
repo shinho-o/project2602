@@ -5,7 +5,7 @@
 """
 import json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROUNDS = [("all", "data/all_review_set.json", "docs", 45)]  # 사진당 1제목이라 실제로는 사진 수(32)만큼  # 마지막 값: 사람당 보여 줄 개수 (0=전부)
+ROUNDS = [("all", "data/all_review_set.json", "docs", 15)]  # 사진당 1제목이라 실제로는 사진 수(32)만큼  # 마지막 값: 사람당 보여 줄 개수 (0=전부)
 url = sys.argv[1] if len(sys.argv) > 1 else ""
 if url:
     assert re.match(r"^https://script\.google\.com/macros/s/[\w-]+/exec$", url), "웹 앱 URL 형식이 아님"
@@ -14,7 +14,7 @@ head = ('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="robots" content="noindex,nofollow">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta property="og:title" content="짤 제목, 웃긴지 골라 주세요">'
-        '<meta property="og:description" content="사진 보고 제목이 웃긴지만 누르면 돼요. 5분쯤 걸려요.">'
+        '<meta property="og:description" content="사진 보고 제목이 웃긴지만 누르면 돼요. 2분이면 끝나요.">'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
         'body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>')
 for rnd, setfile, outdir, maxn in ROUNDS:

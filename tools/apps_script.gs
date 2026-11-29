@@ -14,6 +14,7 @@
 const SHEET_ID = '176Z4sTUJdwu07lIFH2tfK4eFVn1zXXBj0UmHiww3rA4';
 const TAB = 'v3 응답';
 const RATINGS = ['웃김', '괜찮음', '별로'];
+const CTAB = '댓글';
 
 function clip(v, n) {
   const s = String(v == null ? '' : v).slice(0, n);
@@ -23,20 +24,69 @@ function clip(v, n) {
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: 'bad json' }); }
-  if (!/^[VFA]\d{2,3}$/.test(d.id || '') || RATINGS.indexOf(d.r) < 0) return out({ ok: false, error: 'bad row' });
+  if (d.type === 'comment') return addComment(d);
+  if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || RATINGS.indexOf(d.r) < 0) return out({ ok: false, error: 'bad row' });
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB).appendRow([
       new Date(), clip(d.nick, 20), clip(d.sid, 12), d.id, d.id[0],
-      clip(d.img, 12), clip(d.cap, 60), d.r, clip(d.why, 10), clip(d.memo, 80),
-      Number(d.pos) || '', Number(d.sec) || ''
+      clip(d.img, 12), clip(d.cap, 60), d.r, clip(d.why, 12), clip(d.memo, 200),
+      Number(d.pos) || '', Number(d.sec) || '',
+      Number(d.age) || '', clip(d.gender, 8), clip(d.from, 20), d.seen ? 1 : 0, Number(d.round) || 1, Number(d.len) || '', clip(d.sugg, 60)
     ]);
   } finally { lock.releaseLock(); }
   return out({ ok: true });
 }
 
-function doGet() { return out({ ok: true, msg: 'alive' }); }
+// 판이 끝난 뒤 보여 줄 집계: 제목별 응답 수, 웃김 수, 최근 한마디 (욕설 걸러서)
+const BAD = /(시발|씨발|ㅅㅂ|병신|ㅂㅅ|좆|존나|개새|새끼|미친놈|미친년|느금|니애미|애미|애비|틀딱|한남|김치녀|장애|fuck|shit)/i;
+// 판이 끝난 뒤 다는 댓글: 닉네임만 받는다 (실명·연락처 없음)
+function addComment(d) {
+  const txt = String(d.text || '').trim(), nick = String(d.cnick || '').trim() || '익명';
+  if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || !txt || txt.length > 100) return out({ ok: false, error: 'bad comment' });
+  if (BAD.test(txt) || BAD.test(nick)) return out({ ok: false, error: 'blocked' });
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sh = ss.getSheetByName(CTAB) || ss.insertSheet(CTAB);
+    if (sh.getLastRow() === 0) sh.appendRow(['시각', '제목 ID', '닉네임', '댓글', '세션', '짤']);
+    sh.appendRow([new Date(), d.id, clip(nick, 12), clip(txt, 100), clip(d.sid, 12), clip(d.img, 12)]);
+  } finally { lock.releaseLock(); }
+  try { CacheService.getScriptCache().remove('stats'); } catch (err) {}
+  return out({ ok: true });
+}
+
+function doGet(e) {
+  if (!e || !e.parameter || !e.parameter.stats) return out({ ok: true, msg: 'alive' });
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('stats');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  const rows = SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB).getDataRange().getValues();
+  const last = {};  // 세션+제목별 마지막 답
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i]; if (!r[3] || /^A9/.test(r[3])) continue;
+    last[r[2] + '|' + r[3]] = { id: r[3], r: r[7], memo: String(r[9] || ''), t: i };
+  }
+  const st = {};
+  Object.keys(last).forEach(k => {
+    const x = last[k]; const s = st[x.id] || (st[x.id] = { n: 0, f: 0, c: [] });
+    s.n++; if (x.r === '웃김') s.f++;
+  });
+  const ct = SpreadsheetApp.openById(SHEET_ID).getSheetByName(CTAB);
+  if (ct) {
+    const cr = ct.getDataRange().getValues();
+    for (let i = cr.length - 1; i >= 1; i--) {
+      const id = cr[i][1], nick = String(cr[i][2] || '익명'), txt = String(cr[i][3] || '');
+      if (!id || BAD.test(txt) || BAD.test(nick)) continue;
+      const s = st[id] || (st[id] = { n: 0, f: 0, c: [] });
+      if (s.c.length < 5) s.c.push([nick, txt]);
+    }
+  }
+  const json = JSON.stringify({ ok: true, stats: st });
+  try { cache.put('stats', json, 60); } catch (err) {}
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
 
 function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
