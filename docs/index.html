@@ -73,6 +73,14 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
 .level{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 .level .bar{height:8px}
 #fav .cap{font-size:1.25rem}
+.rv{display:flex;flex-direction:column;gap:10px}
+.rvi{display:grid;grid-template-columns:84px 1fr;gap:10px;background:var(--bg);border-radius:12px;padding:8px}
+.rvi img{width:84px;height:84px;object-fit:cover;border-radius:8px;background:#000}
+.rvi .t{font-weight:700;font-size:14px;line-height:1.35;word-break:keep-all}
+.rvi .m{font-size:12px;color:var(--muted)}
+.rvi .meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0}
+.rvi .meter i{display:block;height:100%;background:var(--good)}
+.rvi .cm{font-size:12px;background:var(--card);border-radius:8px;padding:4px 8px;margin-top:4px}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}.shot.anim,#done .badge{animation:none}}
 </style></head><body>
 
@@ -87,7 +95,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
       <b>별로</b><span>재미없거나 이상했으면</span>
     </div>
     <p class="muted note">제목을 누가 썼는지는 알려 드리지 않아요.</p>
-    <p class="muted note">수업 연구용으로만 쓰고, 이름이나 연락처는 받지 않아요. 언제든 그만둬도 돼요.</p>
+    <p class="muted note">수업 연구용으로만 쓰고, 이름이나 연락처는 받지 않아요. 언제든 그만둬도 돼요. 남긴 한마디는 스테이지가 끝난 뒤 다른 사람에게도 보일 수 있어요.</p>
     <div>
       <label for="age">나이</label>
       <input id="age" type="number" inputmode="numeric" min="10" max="99" placeholder="숫자만">
@@ -120,6 +128,10 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
       <label for="memo">하고 싶은 말 (안 써도 돼요)</label>
       <input id="memo" type="text" maxlength="200" placeholder="이렇게 바꾸면 웃길 듯">
     </div>
+    <div>
+      <label for="sugg">내가 쓰면 이렇게 (제목 제안, 안 써도 돼요)</label>
+      <input id="sugg" type="text" maxlength="60" placeholder="좋은 제안은 골라서 다음 판에 다른 사람들이 심사해요">
+    </div>
     <div class="row">
       <button id="back" class="ghost">이전</button>
       <button id="next" class="primary" disabled>다음</button>
@@ -130,9 +142,10 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
   <section id="done" class="panel" hidden>
     <p class="stage" id="clearstage">STAGE 1</p>
     <h1 id="donetitle">클리어!</h1>
-    <div class="badge"><span class="muted note">이번 판 심사 타입</span><b id="ptype"></b><span id="pdesc" class="muted note"></span></div>
+    <div class="badge"><span class="muted note">유머감각 점수</span><b id="ptype">계산 중</b><span id="pdesc" class="muted note">다른 사람들과 웃음 포인트가 얼마나 맞는지</span></div>
     <div id="fav" hidden><p class="muted note" style="margin-bottom:6px">이번 판에서 제일 웃겼던 짤</p><div class="shot"><img id="favimg" alt="제일 웃겼던 짤"><div class="cap" id="favcap"></div></div></div>
     <div class="level"><span id="leveltxt"></span><div class="bar"><i id="levelbar"></i></div></div>
+    <div><p class="muted note" style="margin-bottom:8px">이번 판 짤, 다른 사람들은?</p><div class="rv" id="rv"></div></div>
     <p id="partial" class="muted" hidden></p>
     <div class="tally" id="tally"></div>
         <button id="resume" class="ghost" hidden>이어서 하기</button>
@@ -159,7 +172,7 @@ const ENDPOINT="https://script.google.com/macros/s/AKfycbzVZ2PZ23g8kMoac_-pKFv4N
 function send(it){
   if(!ENDPOINT)return;
   const a=st.ans[it.id]||{};if(!a.r)return;
-  const body=JSON.stringify({nick:st.nick||"",sid:st.sid,id:it.id,img:it.img,cap:it.cap,r:a.r,why:a.why||"",memo:a.memo||"",pos:st.order.indexOf(it)+1,sec:a.sec||0,age:st.age,gender:st.gender,from:st.from||"",seen:a.seen?1:0,round:st.n||1,len:it.cap.length});
+  const body=JSON.stringify({nick:st.nick||"",sid:st.sid,id:it.id,img:it.img,cap:it.cap,r:a.r,why:a.why||"",memo:a.memo||"",pos:st.order.indexOf(it)+1,sec:a.sec||0,age:st.age,gender:st.gender,from:st.from||"",seen:a.seen?1:0,round:st.n||1,len:it.cap.length,sugg:a.sugg||""});
   const id=it.id;st.sent=st.sent||{};st.sent[id]="wait";
   const p=fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
     .then(r=>r.json()).then(j=>{st.sent[id]=j&&j.ok?"ok":"fail"}).catch(()=>{st.sent[id]="fail"}).finally(()=>save());
@@ -218,6 +231,7 @@ function render(){
   $("memo").placeholder=a.r==="별로"?"왜 별로였는지 자유롭게 (안 써도 돼요)":"이렇게 바꾸면 웃길 듯";
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.textContent===a.why)));
   $("memo").value=a.memo||"";
+  $("sugg").value=a.sugg||"";
   $("next").disabled=!a.r;
   $("back").disabled=st.i===0;
   st.shownAt=Date.now();
@@ -267,7 +281,7 @@ document.querySelectorAll(".rate").forEach(b=>b.onclick=()=>{
   a.r=b.dataset.v;a.sec=Math.round((Date.now()-st.shownAt)/100)/10;
   if(a.r!=="별로")delete a.why;
   save();render();
-  if(a.r!=="별로"&&!$("memo").value)setTimeout(advance,220);
+  if(a.r!=="별로"&&!$("memo").value&&!$("sugg").value)setTimeout(advance,220);
 });
 REASONS.forEach(r=>{const c=document.createElement("button");c.className="chip";c.textContent=r;c.setAttribute("aria-pressed","false");
   c.onclick=()=>{const a=st.ans[st.order[st.i].id];a.why=a.why===r?undefined:r;save();render();if(a.why==="직접 쓸게요")$("memo").focus()};$("chips").append(c)});
@@ -293,12 +307,37 @@ function gameResult(n,all){
   $("donetitle").textContent=n<all?"여기까지 고마워요":"클리어!";
   const real=st.order.filter(it=>!/^A9/.test(it.id)&&st.ans[it.id]&&st.ans[it.id].r);
   const fun=real.filter(it=>st.ans[it.id].r==="웃김");const p=real.length?fun.length/real.length:0;
-  const T=p===0?["철벽 심사위원","웃김을 한 번도 안 눌렀어요. AI가 제일 무서워하는 타입"]:p<0.15?["깐깐한 심사위원","웬만해선 안 웃는 타입"]:p<0.35?["웃음 감별사","웃긴 것만 골라내는 타입"]:["웃음 부자","잘 웃어 주는 타입"];
-  $("ptype").textContent=real.length?T[0]:"-";$("pdesc").textContent=real.length?T[1]+" (웃김 "+fun.length+"/"+real.length+")":"";
+  loadStats(real);
   $("fav").hidden=!fun.length;if(fun.length){const f=fun[0];$("favimg").src="img/"+f.img+".jpg";$("favcap").textContent=f.cap}
   const TK=KEY+"-total";let tot=0;try{tot=Number(localStorage.getItem(TK))||0}catch(e){}
   if(!st.counted){tot+=real.length;st.counted=true;try{localStorage.setItem(TK,String(tot))}catch(e){}save()}
   const lv=1+Math.floor(tot/15);$("leveltxt").textContent="레벨 "+lv+" · 지금까지 "+tot+"장";$("levelbar").style.width=((tot%15)/15*100)+"%";
+}
+
+$("sugg").oninput=()=>{const a=st.ans[st.order[st.i].id]||(st.ans[st.order[st.i].id]={});a.sugg=$("sugg").value.trim();save()};
+async function loadStats(real){
+  $("rv").innerHTML="";$("ptype").textContent="계산 중";
+  let S={};
+  try{const r=await fetch(ENDPOINT+"?stats=1");const j=await r.json();S=j.stats||{}}catch(e){}
+  let sum=0,k=0;
+  real.forEach(it=>{
+    const a=st.ans[it.id];const s0=S[it.id]||{n:0,f:0,c:[]};
+    const n=Math.max(0,s0.n-1), f=Math.max(0,s0.f-(a.r==="웃김"?1:0));
+    if(n>=2){const p=f/n;sum+=a.r==="웃김"?p:1-p;k++}
+    const row=document.createElement("div");row.className="rvi";
+    const im=document.createElement("img");im.src="img/"+it.img+".jpg";im.alt="";im.loading="lazy";
+    const box=document.createElement("div");
+    const t=document.createElement("div");t.className="t";t.textContent=it.cap;
+    const m=document.createElement("div");m.className="m";
+    const pct=n?Math.round(f/n*100):null;
+    m.textContent="나: "+a.r+" · "+(pct===null?"아직 다른 사람 없음":"다른 사람 "+n+"명 중 "+pct+"%가 웃김");
+    const bar=document.createElement("div");bar.className="meter";const bi=document.createElement("i");bi.style.width=(pct||0)+"%";bar.append(bi);
+    box.append(t,m,bar);
+    (s0.c||[]).filter(c=>c!==a.memo).slice(0,2).forEach(c=>{const d=document.createElement("div");d.className="cm";d.textContent=c;box.append(d)});
+    row.append(im,box);$("rv").append(row);
+  });
+  if(k>=3){$("ptype").textContent=Math.round(sum/k*100)+"점";$("pdesc").textContent="다른 사람들과 웃음 포인트가 맞은 정도 (짤 "+k+"장 기준)"}
+  else{$("ptype").textContent="집계 중";$("pdesc").textContent="아직 다른 사람 응답이 적어요. 조금 뒤에 다시 보면 점수가 나와요"}
 }
 $("newperson").onclick=()=>{st=null;try{localStorage.removeItem(KEY);localStorage.removeItem(SEENKEY);localStorage.removeItem(KEY+"-total")}catch(e){}
   $("age").value="";$("nick").value="";gsel="";document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed","false"));$("err").hidden=true;show("intro");window.scrollTo(0,0)};
