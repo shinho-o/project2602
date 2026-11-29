@@ -103,10 +103,15 @@ textarea{min-height:140px;font-size:12px;font-family:ui-monospace,Menlo,monospac
     <p id="partial" class="muted" hidden></p>
     <div class="tally" id="tally"></div>
         <button id="resume" class="ghost" hidden>이어서 하기</button>
-    <p class="muted note">결과는 자동으로 저장돼요. 저장이 안 됐을 때만 아래 버튼으로 복사해서 보내 주세요.</p>
-    <button id="copy" class="primary">결과 복사</button>
-    <p id="copied" class="muted note" hidden></p>
-    <textarea id="out" readonly aria-label="결과 텍스트"></textarea>
+    <p id="savestate" class="muted note">저장 확인 중...</p>
+    <button id="again" class="primary">다른 제목으로 한 번 더</button>
+    <p id="againnote" class="muted note" hidden></p>
+    <div id="fallback" hidden>
+      <p class="muted note">일부가 저장되지 않았어요. 아래 버튼으로 복사해서 보내 주세요.</p>
+      <button id="copy" class="ghost">결과 복사</button>
+      <p id="copied" class="muted note" hidden></p>
+      <textarea id="out" readonly aria-label="결과 텍스트"></textarea>
+    </div>
   </section>
 </div>
 
@@ -121,7 +126,22 @@ function send(it){
   if(!ENDPOINT)return;
   const a=st.ans[it.id]||{};if(!a.r)return;
   const body=JSON.stringify({nick:st.nick,sid:st.sid,id:it.id,img:it.img,cap:it.cap,r:a.r,why:a.why||"",memo:a.memo||"",pos:st.order.indexOf(it)+1,sec:a.sec||0});
-  try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body,keepalive:true}).catch(()=>{})}catch(e){}
+  const id=it.id;st.sent=st.sent||{};st.sent[id]="wait";
+  const p=fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
+    .then(r=>r.json()).then(j=>{st.sent[id]=j&&j.ok?"ok":"fail"}).catch(()=>{st.sent[id]="fail"}).finally(()=>save());
+  pending.push(p);
+}
+let pending=[];
+// 이 기기에서 이미 본 제목 (한 번 더 할 때 빼기 위해)
+const SEENKEY=KEY+"-seen";
+function seen(){try{return JSON.parse(localStorage.getItem(SEENKEY))||[]}catch(e){return []}}
+function addSeen(ids){try{localStorage.setItem(SEENKEY,JSON.stringify([...new Set(seen().concat(ids))]))}catch(e){}}
+function newRound(nick,pid,n){
+  const done=new Set(seen());const left=ITEMS.filter(x=>!done.has(x.id));
+  if(!left.length)return false;
+  pid=pid||Math.random().toString(36).slice(2,10);
+  st={nick,pid,n,sid:pid+(n>1?"-"+n:""),order:shuffle(left).slice(0,MAXN||left.length),total:ITEMS.length,ans:{},sent:{},i:0};
+  save();show("judge");render();window.scrollTo(0,0);return true;
 }
 const $=id=>document.getElementById(id);
 let st=null;
@@ -167,11 +187,24 @@ function finish(){
   $("tally").innerHTML="";
   for(const k of ["웃김","괜찮음","별로"]){const d=document.createElement("div");const b=document.createElement("b");b.textContent=c[k];d.append(b,k);$("tally").append(d)}
   $("out").value=lines.join("\n");
+  addSeen(st.order.filter(it=>st.ans[it.id]&&st.ans[it.id].r).map(it=>it.id));
+  const left=ITEMS.length-seen().length;
+  $("again").hidden=left<=0;$("againnote").hidden=left>0;$("againnote").textContent="준비된 제목을 다 보셨어요. 고마워요.";
+  checkSaved();
+}
+async function checkSaved(){
+  $("fallback").hidden=true;
+  if(!ENDPOINT){$("savestate").textContent="";$("fallback").hidden=false;return}
+  $("savestate").textContent="저장 확인 중...";
+  await Promise.race([Promise.allSettled(pending),new Promise(r=>setTimeout(r,6000))]);
+  const rated=st.order.filter(it=>st.ans[it.id]&&st.ans[it.id].r);
+  const bad=rated.filter(it=>(st.sent||{})[it.id]!=="ok");
+  if(!bad.length)$("savestate").textContent="모두 저장됐어요. 따로 보내실 건 없어요.";
+  else{$("savestate").textContent="";$("fallback").hidden=false}
 }
 
 $("start").onclick=()=>{
-  st={nick:$("nick").value.trim(),sid:Math.random().toString(36).slice(2,10),order:shuffle(ITEMS).slice(0,MAXN||ITEMS.length),total:ITEMS.length,ans:{},i:0};
-  save();show("judge");render();
+  newRound($("nick").value.trim(),null,1);
 };
 document.querySelectorAll(".rate").forEach(b=>b.onclick=()=>{
   const it=st.order[st.i];const a=st.ans[it.id]||(st.ans[it.id]={});
@@ -193,7 +226,7 @@ $("copy").onclick=async()=>{
   $("copied").hidden=false;
 };
 
-$("total").textContent=MAXN&&MAXN<ITEMS.length?MAXN:ITEMS.length;
+$("again").onclick=()=>{newRound(st.nick,st.pid||st.sid,(st.n||1)+1)};
 const saved=load();
 if(saved&&saved.order&&saved.total===ITEMS.length){st=saved;if(st.done)finish();else{show("judge");render()}}
 </script>
