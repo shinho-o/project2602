@@ -1,0 +1,30 @@
+"""v7 라이브 세트: all_review_set에서 밋밋한 무료 사진 제목을 빼고 v7(레전드 44장: N/B/H)을 더한다.
+사용: python tools/make_live_set.py  → data/live_set_v7.json (사이트가 이 파일을 씀)"""
+import json, os, re, csv, shutil
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
+base = J("data/all_review_set.json")
+def keep(it):
+    i, im = it["id"], it["img"]
+    if re.match(r"^(B7|G7|K7|A8|A9)", i): return True
+    if re.match(r"^F(5\d\d|60\d|610)$", i): return True
+    return False
+items = [x for x in base["items"] if keep(x)]
+N = J("data/v7N_captions.json"); B = J("data/v7B_captions.json")
+lk = {r["id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "images/legend_kr/sources.csv"), encoding="utf-8-sig"))}
+idmap = dict(base.get("id_map", {}))
+new = []
+for k, x in enumerate(N): new.append({"id": f"N{701+k}", "img": x["img"], "cap": x["cap"]}); idmap[f"N{701+k}"] = "v7 N (후보 10개 + 고르기, 군중 피드백)"
+for k, x in enumerate(B): new.append({"id": f"B{801+k}", "img": x["img"], "cap": x["cap"]}); idmap[f"B{801+k}"] = "v7 B (기본 지시, Opus 5.5)"
+h = 856
+for img in sorted({x["img"] for x in N}):
+    r = lk[img]
+    if r["my_take"] == "노잼" or not r["caption"].strip() or h > 899: continue
+    new.append({"id": f"A{h}", "img": img, "cap": r["caption"].strip()}); idmap[f"A{h}"] = "v7 H (원래 커뮤 레전드 제목)"; h += 1
+for x in new:
+    dst = os.path.join(ROOT, "web", "img", x["img"] + ".jpg")
+    if not os.path.exists(dst): shutil.copy(os.path.join(ROOT, "images/legend_kr/clean", x["img"] + ".jpg"), dst)
+out = {"_note": "v7 라이브 세트 (수정 7). 무료 사진 옛 제목 제외 + v7 레전드 44장", "items": items + new, "id_map": idmap,
+       "human_meta": base.get("human_meta"), "legend_meta": base.get("legend_meta")}
+json.dump(out, open(os.path.join(ROOT, "data/live_set_v7.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("kept", len(items), "new", len(new), "photos", len({x["img"] for x in out["items"]}))
