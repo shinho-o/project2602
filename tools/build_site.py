@@ -1,11 +1,11 @@
 """web/review.html → docs/ (GitHub Pages용 단독 페이지)
 
 사용: python tools/build_site.py <Apps Script 웹 앱 URL>
-- v3 세트는 docs/, v4 세트는 docs/v4/ 에 만든다. 라운드마다 브라우저 저장 키가 달라 서로 안 섞인다.
+- v3+v4 통합 세트 하나를 docs/ 에 만든다 (링크 하나). 옛 /v4/ 주소는 docs/ 로 넘긴다.
 """
 import json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROUNDS = [("v3", "data/v3_review_set.json", "docs", 0), ("v4", "data/v4_review_set.json", "docs/v4", 45)]  # 마지막 값: 사람당 보여 줄 개수 (0=전부)
+ROUNDS = [("all", "data/all_review_set.json", "docs", 45)]  # 마지막 값: 사람당 보여 줄 개수 (0=전부)
 url = sys.argv[1] if len(sys.argv) > 1 else ""
 if url:
     assert re.match(r"^https://script\.google\.com/macros/s/[\w-]+/exec$", url), "웹 앱 URL 형식이 아님"
@@ -31,5 +31,9 @@ for rnd, setfile, outdir, maxn in ROUNDS:
     for i in sorted({x["img"] for x in items}):
         shutil.copy(os.path.join(ROOT, "web", "img", i + ".jpg"), os.path.join(out, "img", i + ".jpg"))
     print(rnd, len(items), "->", outdir)
+shutil.rmtree(os.path.join(ROOT, "docs", "v4"), ignore_errors=True)
+os.makedirs(os.path.join(ROOT, "docs", "v4"))
+open(os.path.join(ROOT, "docs", "v4", "index.html"), "w", encoding="utf-8").write(
+    '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><a href="../">이동</a>')
 open(os.path.join(ROOT, "docs", ".nojekyll"), "w").close()
 print("저장 연결됨" if url else "저장 URL 없음: 복사만")
