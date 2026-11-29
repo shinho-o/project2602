@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="이 짤 제목, 웃긴가요?"><meta property="og:description" content="사진마다 붙은 제목이 웃긴지 골라 주세요. 15장, 2분 정도 걸립니다."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>이 짤 제목, 웃긴가요?</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="이 짤 제목, 웃긴가요?"><meta property="og:image" content="https://shinho-o.github.io/project2602/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="사진마다 붙은 제목이 웃긴지 골라 주세요. 15장, 2분 정도 걸립니다."><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>이 짤 제목, 웃긴가요?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -176,7 +176,7 @@ input[type=number]{width:100%;box-sizing:border-box;font:inherit;color:var(--ink
     <p id="savestate" class="muted note">저장 확인 중...</p>
     <button id="again" class="primary">다음 스테이지</button>
     <p id="againnote" class="muted note" hidden></p>
-    <button id="share" class="ghost">친구에게 공유하기</button>
+    <button id="share" class="primary">결과 카드 공유하기</button>
     <p id="sharemsg" class="muted note" hidden></p>
     <button id="newperson" class="ghost">다른 사람이 참여하기 (처음 화면으로)</button>
     <div id="fallback" hidden>
@@ -225,7 +225,7 @@ function pickOrder(){
   // 주의 확인 문항 2개: 사진과 상관없는 제목
   const used=new Set(out.map(x=>x.img));
   const pool=shuffle(ITEMS.filter(x=>!used.has(x.img))).concat(shuffle(ITEMS));
-  shuffle(ATTN).slice(0,2).forEach((q,k)=>{const im=pool[k].img;const pos=3+Math.floor(Math.random()*Math.max(1,out.length-3));out.splice(pos,0,{id:q.id,img:im,cap:q.cap})});
+  shuffle(ATTN).slice(0,1).forEach((q,k)=>{const im=pool[k].img;const pos=3+Math.floor(Math.random()*Math.max(1,out.length-3));out.splice(pos,0,{id:q.id,img:im,cap:q.cap})});
   return out;
 }
 function newRound(nick,pid,n){
@@ -327,7 +327,7 @@ $("copy").onclick=async()=>{
 };
 
 
-const ATTN=[{id:"A901",cap:"부가가치세 신고는 1월 25일까지입니다"},{id:"A902",cap:"지하철 2호선 시청역 3번 출구"},{id:"A903",cap:"세탁기 사용 설명서 12쪽 참고"},{id:"A904",cap:"도시가스 정기 점검 안내"}];
+const ATTN=[{id:"A905",cap:"확인 문항입니다. '괜찮음'을 눌러 주십시오",want:"괜찮음"},{id:"A906",cap:"확인 문항입니다. '별로'를 눌러 주십시오",want:"별로"},{id:"A907",cap:"확인 문항입니다. '괜찮음'을 눌러 주십시오",want:"괜찮음"},{id:"A908",cap:"확인 문항입니다. '별로'를 눌러 주십시오",want:"별로"}];
 const FROM=(new URLSearchParams(location.search).get("from")||"").slice(0,20);
 let gsel="";
 document.querySelectorAll("#gender button").forEach(b=>b.onclick=()=>{gsel=b.dataset.g;document.querySelectorAll("#gender button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
@@ -376,7 +376,25 @@ $("revgo").onclick=async()=>{const txt=$("revtxt").value.trim();if(!txt)return;c
     else $("revmsg").textContent=j.error==="blocked"?"사용할 수 없는 표현이 있습니다":"등록되지 않았습니다";}
   catch(e){$("revmsg").textContent="등록되지 않았습니다"}
   $("revmsg").hidden=false;$("revgo").disabled=false};
-$("share").onclick=async()=>{const url=location.origin+location.pathname+"?from=share";
+async function makeCard(){
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
+  g.fillStyle="#141416";g.fillRect(0,0,1080,1350);
+  const F='"Noto Sans KR","Malgun Gothic",sans-serif';
+  g.fillStyle="#8EA2FF";g.font="700 40px "+F;g.fillText("짤 제목 심사",80,120);
+  g.fillStyle="#F1F0EA";g.font="700 64px "+F;
+  const wrap=(t,x,y,w,lh)=>{let line="";for(const ch of t){if(g.measureText(line+ch).width>w){g.fillText(line,x,y);y+=lh;line=ch}else line+=ch}g.fillText(line,x,y);return y};
+  let y=wrap($("revealtxt").textContent||"완료했습니다",80,220,920,84);
+  g.fillStyle="#A3A29A";g.font="400 38px "+F;y=wrap($("qmsg").textContent||"",80,y+70,920,54);
+  const im=$("favimg");
+  if(!$("fav").hidden&&im.complete&&im.naturalWidth){const top=y+60,h=1350-top-260;const r=Math.min(920/im.naturalWidth,h/im.naturalHeight);const w2=im.naturalWidth*r,h2=im.naturalHeight*r;g.drawImage(im,80+(920-w2)/2,top,w2,h2);
+    g.fillStyle="#fff";g.font="700 46px "+F;wrap($("favcap").textContent,80,top+h2+70,920,60)}
+  g.fillStyle="#8EA2FF";g.font="700 40px "+F;g.fillText("이 짤 제목, 웃긴가요?  shinho-o.github.io/project2602",80,1290);
+  return await new Promise(r=>c.toBlob(r,"image/png"));
+}
+$("share").onclick=async()=>{
+  try{const b=await makeCard();const f=new File([b],"jjal-result.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"이 짤 제목, 웃긴가요?",text:"사진 15장, 2분 정도 걸립니다. "+location.origin+location.pathname+"?from=share"});return}}catch(e){if(e&&e.name==="AbortError")return}
+const url=location.origin+location.pathname+"?from=share";
   try{if(navigator.share){await navigator.share({title:"이 짤 제목, 웃긴가요?",text:"사진 15장, 2분 정도 걸립니다.",url});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(url);$("sharemsg").textContent="링크를 복사했습니다. 카카오톡에 붙여 넣어 주십시오."}catch(e){$("sharemsg").textContent=url}
   $("sharemsg").hidden=false};

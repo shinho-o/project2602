@@ -14,6 +14,9 @@ head = ('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="robots" content="noindex,nofollow">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta property="og:title" content="이 짤 제목, 웃긴가요?">'
+        '<meta property="og:image" content="https://shinho-o.github.io/project2602/og.jpg">'
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+        '<meta name="twitter:card" content="summary_large_image">'
         '<meta property="og:description" content="사진마다 붙은 제목이 웃긴지 골라 주세요. 15장, 2분 정도 걸립니다.">'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
         'body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>')
@@ -36,5 +39,6 @@ shutil.rmtree(os.path.join(ROOT, "docs", "v4"), ignore_errors=True)
 os.makedirs(os.path.join(ROOT, "docs", "v4"))
 open(os.path.join(ROOT, "docs", "v4", "index.html"), "w", encoding="utf-8").write(
     '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><a href="../">이동</a>')
+shutil.copy(os.path.join(ROOT, "web", "og.jpg"), os.path.join(ROOT, "docs", "og.jpg"))
 open(os.path.join(ROOT, "docs", ".nojekyll"), "w").close()
 print("저장 연결됨" if url else "저장 URL 없음: 복사만")
