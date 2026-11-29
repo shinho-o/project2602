@@ -1,0 +1,307 @@
+{
+ "_note": "사람 명작 제목 (조건 H, 시트에는 A8xx로 저장). 원본: images/masterpiece/sources.csv",
+ "items": [
+  {
+   "id": "A801",
+   "img": "mp_03",
+   "cap": "재채기가 나올 듯 안나온다"
+  },
+  {
+   "id": "A802",
+   "img": "mp_04",
+   "cap": "아까 잘가~라고 인사했는데 집에 가는 방향이 같아서 어색함."
+  },
+  {
+   "id": "A803",
+   "img": "mp_07",
+   "cap": "골키퍼가 아무래도 경기에 관심이 없는 것 같다"
+  },
+  {
+   "id": "A804",
+   "img": "mp_12",
+   "cap": "핸드폰 안면인식 15번 실패했을 때 내 표정"
+  },
+  {
+   "id": "A805",
+   "img": "mp_13",
+   "cap": "카메라를 켰는데 셀카모드였다."
+  },
+  {
+   "id": "A806",
+   "img": "mp_15",
+   "cap": "조심해! 안에 표백제가 들어있어!"
+  },
+  {
+   "id": "A807",
+   "img": "mp_18",
+   "cap": "엄마: \"아들~ 컴퓨터 좀 쓸게\""
+  },
+  {
+   "id": "A808",
+   "img": "mp_23",
+   "cap": "일어나라, 산책시간이다"
+  },
+  {
+   "id": "A809",
+   "img": "mp_28",
+   "cap": "어이 인간 얕보지 마십쇼"
+  },
+  {
+   "id": "A810",
+   "img": "mp_29",
+   "cap": "이 말랑한 발로는 연필을 잡을 수 없다냥..."
+  },
+  {
+   "id": "A811",
+   "img": "mp_30",
+   "cap": "아 맞다 가스불"
+  },
+  {
+   "id": "A812",
+   "img": "mp_31",
+   "cap": "여기서 신문 읽으면 집중이 잘 되더군. 아자스!!"
+  },
+  {
+   "id": "A813",
+   "img": "mp_32",
+   "cap": "\"저기요, 흘리셨어요.\""
+  },
+  {
+   "id": "A814",
+   "img": "mp_36",
+   "cap": "월급날까지 앞으로 9일"
+  },
+  {
+   "id": "A815",
+   "img": "mp_37",
+   "cap": "정전 때문에 벌써 2시간째 여기 발이 묶여 있다."
+  },
+  {
+   "id": "A816",
+   "img": "mp_41",
+   "cap": "코에 꽂힌 제비가 안빠짐"
+  },
+  {
+   "id": "A817",
+   "img": "mp_45",
+   "cap": "콘크리트가 마르기 전에 발자국 찍어두려고 했더니 의외로 깊었다"
+  },
+  {
+   "id": "A818",
+   "img": "mp_49",
+   "cap": "비데에 '파티'라는 버튼이 있었다"
+  },
+  {
+   "id": "A819",
+   "img": "mp_50",
+   "cap": "장보러 갔는데 급한 미팅 생겼을때"
+  },
+  {
+   "id": "A820",
+   "img": "mp_56",
+   "cap": "아직도 일어서네... 파트라슈"
+  },
+  {
+   "id": "A821",
+   "img": "mp_59",
+   "cap": "지난주에 넣어 둔 고래밥이 엄청 컸다"
+  },
+  {
+   "id": "A822",
+   "img": "mp_60",
+   "cap": "Ctrl+S"
+  },
+  {
+   "id": "A823",
+   "img": "mp_61",
+   "cap": "월급"
+  },
+  {
+   "id": "A824",
+   "img": "mp_63",
+   "cap": "헹가레"
+  },
+  {
+   "id": "A825",
+   "img": "mp_65",
+   "cap": "치우는 담당이 우승해 버렸다"
+  }
+ ],
+ "meta": {
+  "A801": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "1 공감 상황"
+  },
+  "A802": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "1 공감 상황"
+  },
+  "A803": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "1 공감 상황"
+  },
+  "A804": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "1 공감 상황"
+  },
+  "A805": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "1 공감 상황"
+  },
+  "A806": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "2 대사·속마음"
+  },
+  "A807": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "2 대사·속마음"
+  },
+  "A808": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "2 대사·속마음"
+  },
+  "A809": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": false,
+   "structure": "2 대사·속마음"
+  },
+  "A810": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "2 대사·속마음"
+  },
+  "A811": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "2 대사·속마음"
+  },
+  "A812": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "2 대사·속마음"
+  },
+  "A813": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "2 대사·속마음"
+  },
+  "A814": {
+   "cond": "H",
+   "site": "bokete.jp (殿堂入り 100)",
+   "translated": true,
+   "ai_image": false,
+   "structure": "3 숫자·시간"
+  },
+  "A815": {
+   "cond": "H",
+   "site": "bokete.jp (殿堂入り 100)",
+   "translated": true,
+   "ai_image": false,
+   "structure": "3 숫자·시간"
+  },
+  "A816": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "4 디테일 지목"
+  },
+  "A817": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "5 인과 역추적"
+  },
+  "A818": {
+   "cond": "H",
+   "site": "bokete.jp (殿堂入り 100)",
+   "translated": true,
+   "ai_image": false,
+   "structure": "5 인과 역추적"
+  },
+  "A819": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "5 인과 역추적"
+  },
+  "A820": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "7 공유 지식"
+  },
+  "A821": {
+   "cond": "H",
+   "site": "bokete.jp (殿堂入り 100)",
+   "translated": true,
+   "ai_image": false,
+   "structure": "7 공유 지식"
+  },
+  "A822": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "8 한 단어"
+  },
+  "A823": {
+   "cond": "H",
+   "site": "jemokhakwon.com",
+   "translated": false,
+   "ai_image": true,
+   "structure": "8 한 단어"
+  },
+  "A824": {
+   "cond": "H",
+   "site": "shinsnote.com (보케테 번역 정리 블로그)",
+   "translated": false,
+   "ai_image": false,
+   "structure": "8 한 단어"
+  },
+  "A825": {
+   "cond": "H",
+   "site": "bokete.jp (殿堂入り 100)",
+   "translated": true,
+   "ai_image": false,
+   "structure": "9 반전"
+  }
+ }
+}

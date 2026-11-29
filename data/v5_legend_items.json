@@ -1,0 +1,367 @@
+{
+ "_note": "한국 커뮤 레전드 사람 제목 (HK, A826~). 원본 images/legend_kr/sources.csv",
+ "items": [
+  {
+   "id": "A826",
+   "img": "lk_001",
+   "cap": "th"
+  },
+  {
+   "id": "A827",
+   "img": "lk_003",
+   "cap": "지금 내가 막 잠든 순간에 '임종하셨습니다'라고 한 녀석 누구야?"
+  },
+  {
+   "id": "A828",
+   "img": "lk_004",
+   "cap": "고양이를 버리러 갔던 할아버지가 돌아오셨..."
+  },
+  {
+   "id": "A829",
+   "img": "lk_007",
+   "cap": "줄곧 우리 새낀줄 알고 키웠던 놈이 저 하늘로 날아갔다."
+  },
+  {
+   "id": "A830",
+   "img": "lk_011",
+   "cap": "내, 내려요! 저 내려요!"
+  },
+  {
+   "id": "A831",
+   "img": "lk_014",
+   "cap": "사귀던 시절의 여자친구과 아내가 되고 난 후의 그녀"
+  },
+  {
+   "id": "A832",
+   "img": "lk_018",
+   "cap": "아침 산책이 너무 기대되어서 잠이 안온다"
+  },
+  {
+   "id": "A833",
+   "img": "lk_019",
+   "cap": "아까부터 썰매가 이상하게 가볍다"
+  },
+  {
+   "id": "A834",
+   "img": "lk_020",
+   "cap": "아내와 나에 대한 태도가 명백하게 다르다"
+  },
+  {
+   "id": "A835",
+   "img": "lk_023",
+   "cap": "5분간격으로 도둑맞지 않았는지 세어보러 옴"
+  },
+  {
+   "id": "A836",
+   "img": "lk_027",
+   "cap": "내가 새벽에 들어온 이유를 설명할 때의 마눌님의 표정"
+  },
+  {
+   "id": "A837",
+   "img": "lk_033",
+   "cap": "혼을 내면 \"그럼 버리던가?\"의 포지셔닝"
+  },
+  {
+   "id": "A838",
+   "img": "lk_036",
+   "cap": "처음으로 거울을 봤다"
+  },
+  {
+   "id": "A839",
+   "img": "lk_037",
+   "cap": "지금까지 쓰러트려온 개의 숫자"
+  },
+  {
+   "id": "A840",
+   "img": "lk_041",
+   "cap": "물수건이 귀엽기로 소문난 술집."
+  },
+  {
+   "id": "A841",
+   "img": "lk_042",
+   "cap": "탁구부놈들 용서못해!"
+  },
+  {
+   "id": "A842",
+   "img": "lk_043",
+   "cap": "보호필름 붙이는게 엄청 서툴다"
+  },
+  {
+   "id": "A843",
+   "img": "lk_045",
+   "cap": "[NO SMOKING]이라는 표어가 붙어있었기에 전철을 탈 수 없다"
+  },
+  {
+   "id": "A844",
+   "img": "lk_046",
+   "cap": "역 앞에 세워둔 자전거를 자전거를 타고 가지러 와버렸다"
+  },
+  {
+   "id": "A845",
+   "img": "lk_047",
+   "cap": "출몰하는건 인간이잖아!"
+  },
+  {
+   "id": "A846",
+   "img": "lk_078",
+   "cap": "곰이 불쌍하다고 민원이 들어왔으므로 민원을 넣은 사람한테 배달하러 간다"
+  },
+  {
+   "id": "A847",
+   "img": "lk_080",
+   "cap": "\"안녕하세요? 어제 구해주신 똥입니다.\""
+  },
+  {
+   "id": "A848",
+   "img": "lk_082",
+   "cap": "오늘부터 하복이라고 어제 못들었어?"
+  },
+  {
+   "id": "A849",
+   "img": "lk_084",
+   "cap": "빨간불이 세 시간째 바뀌지 않고 있다"
+  },
+  {
+   "id": "A850",
+   "img": "lk_088",
+   "cap": "\"물어와~\"라며 던진 볼이 검은 벤츠에 부딪혀서 주인이 어디론가 끌려갔다"
+  },
+  {
+   "id": "A851",
+   "img": "lk_090",
+   "cap": "색깔이 비슷하다느니 하는 소릴 들으려는 게 아니라, 라켓으로 후려친 것에 대해 뭔가 할 말 없냐고 묻는 거라고."
+  },
+  {
+   "id": "A852",
+   "img": "lk_091",
+   "cap": "모두를 깜짝 놀래켜주려고 하룻동안 벽장에서 숨어 있었더니, 가족이 다음 고양이는 뭘로 할까 하는 화제로 들뜨기 시작했다."
+  },
+  {
+   "id": "A853",
+   "img": "lk_095",
+   "cap": "\"암호으 마해아\""
+  },
+  {
+   "id": "A854",
+   "img": "lk_097",
+   "cap": "무궁화 꽃이 피었.."
+  },
+  {
+   "id": "A855",
+   "img": "lk_099",
+   "cap": "구글 맵을 믿어보기로 했다"
+  }
+ ],
+ "meta": {
+  "A826": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "170",
+   "seen_in": "3",
+   "my_take": "재밌음"
+  },
+  "A827": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "124",
+   "seen_in": "2",
+   "my_take": "재밌음"
+  },
+  "A828": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "124",
+   "seen_in": "2",
+   "my_take": "재밌음"
+  },
+  "A829": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "124",
+   "seen_in": "2",
+   "my_take": "재밌음"
+  },
+  "A830": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "145",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A831": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A832": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A833": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A834": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A835": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A836": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A837": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A838": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A839": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A840": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A841": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "127",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A842": {
+   "cond": "HK",
+   "site": "todayhumor",
+   "likes": "106",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A843": {
+   "cond": "HK",
+   "site": "ruliweb",
+   "likes": "80",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A844": {
+   "cond": "HK",
+   "site": "ruliweb",
+   "likes": "80",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A845": {
+   "cond": "HK",
+   "site": "ruliweb",
+   "likes": "80",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A846": {
+   "cond": "HK",
+   "site": "ruliweb",
+   "likes": "32",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A847": {
+   "cond": "HK",
+   "site": "ruliweb",
+   "likes": "2",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A848": {
+   "cond": "HK",
+   "site": "ruliweb",
+   "likes": "2",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A849": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A850": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A851": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A852": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A853": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A854": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  },
+  "A855": {
+   "cond": "HK",
+   "site": "shinsnote(tistory)",
+   "likes": "",
+   "seen_in": "1",
+   "my_take": "재밌음"
+  }
+ }
+}

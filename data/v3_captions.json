@@ -1,0 +1,351 @@
+{
+ "_note": "2026-11-29 v3. v2 검수 교훈 반영: 바로 이해되는 것, 사진 자세와 정확히 맞는 일상 순간, 트렌드는 자세와 딱 맞을 때만. pred = 다수 심사자가 웃김/괜찮음을 줄지에 대한 Claude 예측 (심사 전 고정). anchor = v2에서 본인이 통과/탈락시킨 제목을 섞어 다른 사람과 본인의 일치도를 본다.",
+ "items": [
+  {
+   "id": "V301",
+   "img": "7b5882c2",
+   "cap": "치과 선생님이 더 크게 벌리래서",
+   "kind": "new",
+   "ref": "직관(자세=상황)",
+   "pred": "pass",
+   "conf": 0.6
+  },
+  {
+   "id": "V302",
+   "img": "7b5882c2",
+   "cap": "굴에서 누가 돌아왔게~!!!",
+   "kind": "new",
+   "ref": "트렌드: 누가 돌아왔게(정점, 대중) + 굴에서 나오는 자세",
+   "pred": "pass",
+   "conf": 0.5
+  },
+  {
+   "id": "V303",
+   "img": "e8cdca1a",
+   "cap": "택시!",
+   "kind": "new",
+   "ref": "직관(손 든 자세)",
+   "pred": "pass",
+   "conf": 0.55
+  },
+  {
+   "id": "V304",
+   "img": "e8cdca1a",
+   "cap": "저요 저요 제가 할게요",
+   "kind": "new",
+   "ref": "직관(손 든 자세)",
+   "pred": "fail",
+   "conf": 0.5
+  },
+  {
+   "id": "V305",
+   "img": "e4d18c2b",
+   "cap": "엄마 같이 가!!",
+   "kind": "new",
+   "ref": "관찰(뒤처진 새끼) 대사",
+   "pred": "pass",
+   "conf": 0.5
+  },
+  {
+   "id": "V306",
+   "img": "d93df847",
+   "cap": "몇 시인데 이제 들어와",
+   "kind": "new",
+   "ref": "대사(못마땅한 표정)",
+   "pred": "pass",
+   "conf": 0.55
+  },
+  {
+   "id": "V307",
+   "img": "b6cbdf25",
+   "cap": "흠 썬크림 바를걸..",
+   "kind": "new",
+   "ref": "본인 수정 제안(v2 T145)",
+   "pred": "pass",
+   "conf": 0.6
+  },
+  {
+   "id": "V308",
+   "img": "9f171794",
+   "cap": "이 쿠션 정보 좀요",
+   "kind": "new",
+   "ref": "트렌드: OO 정보(정점, 대중) 댓글 말투",
+   "pred": "pass",
+   "conf": 0.5
+  },
+  {
+   "id": "V309",
+   "img": "4f0d1c2a",
+   "cap": "택배 온다더니 안 옴",
+   "kind": "new",
+   "ref": "공감 상황",
+   "pred": "fail",
+   "conf": 0.5
+  },
+  {
+   "id": "V310",
+   "img": "2cfeaa08",
+   "cap": "토슈즈 신고 버틴 지 300년",
+   "kind": "new",
+   "ref": "어정쩡한 숫자(v2 쇼윈도 아이디어 살림)",
+   "pred": "fail",
+   "conf": 0.55
+  },
+  {
+   "id": "V311",
+   "img": "118131cd",
+   "cap": "엄마랑 정상 인증샷",
+   "kind": "new",
+   "ref": "직관",
+   "pred": "fail",
+   "conf": 0.5
+  },
+  {
+   "id": "V312",
+   "img": "1445953e",
+   "cap": "어서 오세요 몇 분이세요?",
+   "kind": "new",
+   "ref": "대사(손 짚은 자세)",
+   "pred": "pass",
+   "conf": 0.5
+  },
+  {
+   "id": "V313",
+   "img": "45bcd2cc",
+   "cap": "엄마 오늘 친구네서 자고 와도 돼?",
+   "kind": "new",
+   "ref": "반전(애교→용건), v2 굿과 같은 구조",
+   "pred": "pass",
+   "conf": 0.55
+  },
+  {
+   "id": "V314",
+   "img": "2fde1468",
+   "cap": "가슴 운동만 하는 헬스 친구들",
+   "kind": "new",
+   "ref": "관찰(부푼 가슴)",
+   "pred": "pass",
+   "conf": 0.55
+  },
+  {
+   "id": "V315",
+   "img": "0a579085",
+   "cap": "찜질방 바닥 지지는 중",
+   "kind": "new",
+   "ref": "직관(배 깔고 납작)",
+   "pred": "pass",
+   "conf": 0.5
+  },
+  {
+   "id": "V316",
+   "img": "3d99f54a",
+   "cap": "방금 누가 떠들었어",
+   "kind": "new",
+   "ref": "대사(v2 굿 '핸드폰 전원'과 같은 결)",
+   "pred": "pass",
+   "conf": 0.55
+  },
+  {
+   "id": "V317",
+   "img": "3d99f54a",
+   "cap": "엄마가 성적표 봤을 때",
+   "kind": "new",
+   "ref": "클리셰 확인용",
+   "pred": "fail",
+   "conf": 0.5
+  },
+  {
+   "id": "V318",
+   "img": "158a2715",
+   "cap": "버스 손잡이 안 닿음",
+   "kind": "new",
+   "ref": "공감 상황(까치발)",
+   "pred": "pass",
+   "conf": 0.6
+  },
+  {
+   "id": "V319",
+   "img": "158a2715",
+   "cap": "편의점 맨 위 칸 과자",
+   "kind": "new",
+   "ref": "공감 상황(까치발)",
+   "pred": "fail",
+   "conf": 0.5
+  },
+  {
+   "id": "V320",
+   "img": "8a6998b8",
+   "cap": "어머 계산을 벌써 하셨어요?",
+   "kind": "new",
+   "ref": "대사(어머 손)",
+   "pred": "pass",
+   "conf": 0.6
+  },
+  {
+   "id": "V321",
+   "img": "8a6998b8",
+   "cap": "제가요? 반장이요?",
+   "kind": "new",
+   "ref": "대사(어머 손)",
+   "pred": "fail",
+   "conf": 0.5
+  },
+  {
+   "id": "V322",
+   "img": "ba0bb45e",
+   "cap": "수강신청 10초 전",
+   "kind": "new",
+   "ref": "시즌·공감(비는 손)",
+   "pred": "pass",
+   "conf": 0.65
+  },
+  {
+   "id": "V323",
+   "img": "ba0bb45e",
+   "cap": "콘서트 티켓팅 1분 전",
+   "kind": "new",
+   "ref": "공감(비는 손)",
+   "pred": "pass",
+   "conf": 0.5
+  },
+  {
+   "id": "V324",
+   "img": "c09179d8",
+   "cap": "삼겹살 뒤집는 소리 들림",
+   "kind": "new",
+   "ref": "대사(올려다봄)",
+   "pred": "pass",
+   "conf": 0.5
+  },
+  {
+   "id": "V325",
+   "img": "c09179d8",
+   "cap": "한 입만",
+   "kind": "new",
+   "ref": "클리셰 확인용",
+   "pred": "fail",
+   "conf": 0.5
+  },
+  {
+   "id": "V326",
+   "img": "dc50e1de",
+   "cap": "집 나온 지 3분 만에 후회 중",
+   "kind": "new",
+   "ref": "관찰(놀란 얼굴)",
+   "pred": "pass",
+   "conf": 0.5
+  },
+  {
+   "id": "A01",
+   "img": "7b5882c2",
+   "cap": "하품하다가 턱 빠진 거 아니지?",
+   "kind": "anchor",
+   "v2_id": "T134",
+   "owner_label": "P"
+  },
+  {
+   "id": "A02",
+   "img": "45bcd2cc",
+   "cap": "엄마 사랑해 그래서 말인데",
+   "kind": "anchor",
+   "v2_id": "T162",
+   "owner_label": "P"
+  },
+  {
+   "id": "A03",
+   "img": "94211fa0",
+   "cap": "목욕탕에서 아는 사람 마주침",
+   "kind": "anchor",
+   "v2_id": "T171",
+   "owner_label": "P"
+  },
+  {
+   "id": "A04",
+   "img": "94211fa0",
+   "cap": "냉탕 47초째",
+   "kind": "anchor",
+   "v2_id": "T172",
+   "owner_label": "P"
+  },
+  {
+   "id": "A05",
+   "img": "3d99f54a",
+   "cap": "핸드폰 전원 꺼 주세요",
+   "kind": "anchor",
+   "v2_id": "T174",
+   "owner_label": "P"
+  },
+  {
+   "id": "A06",
+   "img": "c09179d8",
+   "cap": "아까 떨어뜨린 거 다 봤어",
+   "kind": "anchor",
+   "v2_id": "T181",
+   "owner_label": "P"
+  },
+  {
+   "id": "A07",
+   "img": "118131cd",
+   "cap": "엄마 나도 좀 나오게 찍어줘",
+   "kind": "anchor",
+   "v2_id": "T155",
+   "owner_label": "P"
+  },
+  {
+   "id": "A08",
+   "img": "4f0d1c2a",
+   "cap": "꿈꾸던 어른이 되었나요?",
+   "kind": "anchor",
+   "v2_id": "T150",
+   "owner_label": "P"
+  },
+  {
+   "id": "A09",
+   "img": "2cfeaa08",
+   "cap": "선생님이 힘 빼랬는데 다 뺐어요",
+   "kind": "anchor",
+   "v2_id": "T152",
+   "owner_label": "F"
+  },
+  {
+   "id": "A10",
+   "img": "e4d18c2b",
+   "cap": "꼭 한 명씩 있지",
+   "kind": "anchor",
+   "v2_id": "T138",
+   "owner_label": "F"
+  },
+  {
+   "id": "A11",
+   "img": "f98708ee",
+   "cap": "김밥 재료 대기 중",
+   "kind": "anchor",
+   "v2_id": "T164",
+   "owner_label": "F"
+  },
+  {
+   "id": "A12",
+   "img": "1445953e",
+   "cap": "어차피 오늘 울려고 했음",
+   "kind": "anchor",
+   "v2_id": "T159",
+   "owner_label": "F"
+  },
+  {
+   "id": "A13",
+   "img": "158a2715",
+   "cap": "윗집 층간소음 확인하러 가는 길",
+   "kind": "anchor",
+   "v2_id": "T175",
+   "owner_label": "F"
+  },
+  {
+   "id": "A14",
+   "img": "3d99f54a",
+   "cap": "수능 감독관",
+   "kind": "anchor",
+   "v2_id": "T173",
+   "owner_label": "F"
+  }
+ ]
+}

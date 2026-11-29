@@ -1,0 +1,6 @@
+.env
+images/
+data/snapshots/
+data/yt_comments.csv
+data/yt_videos.csv
+notebook/

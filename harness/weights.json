@@ -1,0 +1,5 @@
+{
+  "_note": "초기값. 응답 데이터가 없어서 모든 전략이 같은 가중치. update_weights.py가 덮어씀",
+  "동물": {"weights": {"LABEL": 0.5, "ROLE": 0.5, "DRY": 0.5, "CUT": 0.5, "PUN": 0.5, "EXAG": 0.5}, "trials": {}, "wins": {}},
+  "사물": {"weights": {"LABEL": 0.5, "ROLE": 0.5, "DRY": 0.5, "CUT": 0.5, "PUN": 0.5, "EXAG": 0.5}, "trials": {}, "wins": {}}
+}
