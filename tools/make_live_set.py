@@ -32,6 +32,10 @@ if os.path.exists(os.path.join(ROOT, "data/v7bN_captions.json")):
         c = lk2[img]["caption"].strip()
         if not c or img in ("lk2_085",): continue
         new.append({"id": f"H{h2}", "img": img, "cap": c}); idmap[f"H{h2}"] = "v7b H (원래 커뮤 제목)"; h2 += 1
+# 측정기 점검용 음성 대조: 사진을 그냥 설명한 문장 (분석 계획 수정 10)
+if os.path.exists(os.path.join(ROOT, "data/controls_v10.json")):
+    for x in J("data/controls_v10.json"):
+        new.append({"id": x["id"], "img": x["img"], "cap": x["cap"]}); idmap[x["id"]] = "대조 Z (사진 설명만, 노잼 기준선)"
 for x in new:
     dst = os.path.join(ROOT, "web", "img", x["img"] + ".jpg")
     if not os.path.exists(dst): shutil.copy(os.path.join(ROOT, "images", "legend_kr2" if x["img"].startswith("lk2_") else "legend_kr", "clean", x["img"] + ".jpg"), dst)
