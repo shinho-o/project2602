@@ -1,0 +1,30 @@
+{
+ "n_test_contests": 46,
+ "n_test_captions": 290738,
+ "E": {
+  "alpha": 1,
+  "pair_acc": 0.608,
+  "ci": [
+   0.597,
+   0.62
+  ],
+  "spearman": 0.147
+ },
+ "S": {
+  "alpha": 1,
+  "pair_acc": 0.604,
+  "ci": [
+   0.592,
+   0.616
+  ],
+  "spearman": 0.147
+ },
+ "length_only": {
+  "pair_acc": 0.521,
+  "ci": [
+   0.509,
+   0.532
+  ]
+ },
+ "E_usable_as_scorer": false
+}
