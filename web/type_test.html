@@ -36,7 +36,8 @@ const ENDPOINT="";
 const POOL=[];  // [{img, caps:[{c,cap,t}]}]  t = 유형 라벨 (0 = 없음)
 const IMG="../img/";
 const TYPES={1:["우기기형","말도 안 되는 닮음을 끝까지 사실이라고 우길 때 웃습니다."],2:["사연 제조기형","이상한 결과에 그럴듯한 원인을 붙여 줄 때 웃습니다."],3:["표정 해설가형","표정 하나에서 딱 그 순간을 찾아낼 때 웃습니다."],4:["뒷이야기형","다음 장면을 말하지 않고 상상하게 둘 때 웃습니다."],5:["역할 뒤집기형","보는 쪽과 보이는 쪽이 자리를 바꿀 때 웃습니다."],6:["격 떨구기형","거창한 말과 하찮은 장면이 부딪힐 때 웃습니다."],7:["태연형","말도 안 되는 상황을 아무 일 아닌 듯 말할 때 웃습니다."]};
-const FROM=(new URLSearchParams(location.search).get("from")||"").slice(0,20);
+const QS=new URLSearchParams(location.search);const FROM=(QS.get("from")||"").slice(0,N);
+const N=FROM==="test"?Math.max(5,Math.min(60,parseInt(QS.get("n"))||20)):20;  // 연구자(test)만 문항 수 조절
 const sid=Math.random().toString(36).slice(2,10);
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -44,7 +45,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 let order=[],i=0,picks=[],t0=0,age="",gender="";
 function send(o){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({type:"htype",sid,age,gender,from:FROM},o))}).catch(()=>{})}catch(e){}}
 function start(){
-  app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 제목 두 개가 나옵니다. 더 웃긴 쪽을 고르면 됩니다. 20문항, 3분 정도 걸립니다.</p><p class="mut">제목은 모두 AI가 썼습니다. 사람마다 나오는 사진과 제목이 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이대 (선택)<select id="age"><option value="">고르지 않음</option><option value="15">10대</option><option value="22">20대 초반</option><option value="27">20대 후반</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
+  app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 제목 두 개가 나옵니다. 더 웃긴 쪽을 고르면 됩니다. '+N+'문항, '+Math.ceil(N*9/60)+'분 정도 걸립니다.</p><p class="mut">제목은 모두 AI가 썼습니다. 사람마다 나오는 사진과 제목이 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이대 (선택)<select id="age"><option value="">고르지 않음</option><option value="15">10대</option><option value="22">20대 초반</option><option value="27">20대 후반</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
   document.getElementById("go").onclick=()=>{age=document.getElementById("age").value;gender=document.getElementById("gender").value;
     const nm=x=>x.cap.replace(/[\s.,!?…~'"]/g,"");
     order=shuffle(POOL.slice()).slice(0,20).map(p=>{const c=shuffle(p.caps.slice());const a=c[0],b=c.find(x=>nm(x)!==nm(a));return {img:p.img,a,b}});i=0;picks=[];q()};  // 조건이 달라도 같은 제목이면 짝으로 안 씀
@@ -63,7 +64,7 @@ function result(){
   const rate=Object.keys(TYPES).filter(k=>seen[k]>=2).map(k=>[k,((got[k]||0)+1)/(seen[k]+2)]).sort((a,b)=>b[1]-a[1]);
   const none=picks.filter(p=>!p.ch).length;
   const tops=rate.filter(r=>r[1]===rate[0][1]).map(r=>r[0]);
-  const strict=none>=9;  // 20문항 중 9번 이상 "둘 다 별로"
+  const strict=none>=Math.ceil(N*0.45);  // 20문항이면 9번 이상 "둘 다 별로"
   const name=strict?"깐깐한 심사위원형":tops.length>2||rate[0][1]===0?"아직 모르는 형":tops.map(k=>TYPES[k][0]).join(" + ");
   const desc=strict?"웃음 문턱이 높습니다. AI 제목으로는 아직 웃기기 어려운 분입니다.":tops.length>2||rate[0][1]===0?"고른 제목이 고르게 퍼져서 한 유형으로 묶이지 않습니다.":TYPES[tops[0]][1];
   const ti=strict?8:(tops.length===1&&rate[0][1]>0?tops[0]:0);
