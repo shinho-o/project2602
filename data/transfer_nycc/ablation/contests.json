@@ -1,0 +1,182 @@
+[
+ {
+  "contest": 543,
+  "scene": "a living room",
+  "description": "A large elephant is standing in the middle of a living room. Two people are sitting on chairs, seemingly ignoring the elephant.",
+  "uncanny": "It is highly unusual to have an elephant inside a living room."
+ },
+ {
+  "contest": 544,
+  "scene": "an office environment",
+  "description": "Two men are standing and talking to each other. On top of their heads, there are miniature office workers sitting at desks, working on computers.",
+  "uncanny": "It is unusual to have miniature office workers on top of people's heads."
+ },
+ {
+  "contest": 548,
+  "scene": "a rural road",
+  "description": "A police officer has pulled over a futuristic rocket car on a rural road. The driver is sitting in the rocket car while the officer stands beside it, writing a ticket.",
+  "uncanny": "Rocket cars are not typically seen on rural roads and are not usually pulled over by regular police."
+ },
+ {
+  "contest": 553,
+  "scene": "a post-apocalyptic landscape",
+  "description": "Two people are sitting on rocks in the middle of a post-apocalyptic landscape. They appear to be having a casual conversation despite the destruction around them.",
+  "uncanny": "It's unusual for people to have a casual conversation in the middle of a devastated, smoking wasteland."
+ },
+ {
+  "contest": 576,
+  "scene": "a park or garden",
+  "description": "A woman is standing in front of a tree. Hanging from one of the branches is a cocoon with a human face emerging from it.",
+  "uncanny": "Cocoons do not have human faces emerging from them."
+ },
+ {
+  "contest": 579,
+  "scene": "a living room",
+  "description": "Two people are sitting on separate couches, facing each other. Between them, a cat is lounging on a throne, wearing a crown and a royal robe.",
+  "uncanny": "It is unusual for a cat to be treated like royalty and sit on a throne with a crown."
+ },
+ {
+  "contest": 590,
+  "scene": "a prehistoric cave",
+  "description": "A dinosaur is drawing cave paintings on the wall while two cavemen watch from the entrance of the cave.",
+  "uncanny": "Dinosaurs and humans did not coexist, and dinosaurs did not create cave paintings."
+ },
+ {
+  "contest": 600,
+  "scene": "a spaceship",
+  "description": "Three aliens are standing in a spaceship, looking at a dog that is sitting in the middle of the room. The spaceship has large windows showing outer space.",
+  "uncanny": "Aliens and dogs don't usually interact in a spaceship."
+ },
+ {
+  "contest": 604,
+  "scene": "a cave",
+  "description": "A caveman is painting a picture of a mammoth on the wall of a cave. A real mammoth is standing nearby, watching him.",
+  "uncanny": "The mammoth seems to be observing the caveman's artwork as if it understands."
+ },
+ {
+  "contest": 617,
+  "scene": "hell",
+  "description": "A group of people are standing in front of a television that is showing flames. A devil-like figure with a trident is standing nearby, overseeing the scene.",
+  "uncanny": "People in hell are watching a TV showing flames, which is an unusual form of punishment."
+ },
+ {
+  "contest": 621,
+  "scene": "an office or dressing room",
+  "description": "A man in a suit of armor is standing in front of a full-length mirror. A man in a business suit is standing next to him, smiling.",
+  "uncanny": "It is unusual to see someone in a full suit of armor in a modern setting, especially with a businessman."
+ },
+ {
+  "contest": 632,
+  "scene": "an interrogation room",
+  "description": "Two detectives are in an interrogation room. One is sitting at a desk with a microphone, and the other is standing with their hands on their hips. Behind them is a lineup of Russian nesting dolls of various sizes.",
+  "uncanny": "It is unusual to see Russian nesting dolls in a police lineup."
+ },
+ {
+  "contest": 634,
+  "scene": "a pyramid site",
+  "description": "Two tourists are standing at the base of a pyramid, looking at a map. At the top of the pyramid, there is a vendor with an umbrella and a cart.",
+  "uncanny": "It's unusual to see a vendor at the top of a pyramid."
+ },
+ {
+  "contest": 649,
+  "scene": "a living room",
+  "description": "Two women are sitting on a couch in a living room, having a conversation. There is a railroad track running through the middle of the room.",
+  "uncanny": "It is highly unusual and dangerous to have a railroad track running through a living room."
+ },
+ {
+  "contest": 652,
+  "scene": "a deserted island",
+  "description": "Two people are sitting on a small deserted island with a palm tree. They are looking at a floating island made of desserts, including cupcakes, cake, and candy canes.",
+  "uncanny": "A floating island made of desserts is not something you would see in real life."
+ },
+ {
+  "contest": 655,
+  "scene": "a conference stage",
+  "description": "A person is standing at a podium giving a speech. Next to them is a massive globe of the Earth, with North and South America prominently displayed.",
+  "uncanny": "The globe is unrealistically large compared to the person and the podium."
+ },
+ {
+  "contest": 662,
+  "scene": "a wedding venue",
+  "description": "A wedding ceremony is taking place with the bride and groom dressed as Vikings. The bridesmaids and groomsmen are dressed in traditional wedding attire, and the officiant is reading from a book.",
+  "uncanny": "It is unusual for a bride and groom to dress as Vikings at a wedding ceremony."
+ },
+ {
+  "contest": 666,
+  "scene": "therapist's office",
+  "description": "A man is lying on a red couch shaped like lips, talking to a therapist who is sitting in a chair and taking notes.",
+  "uncanny": "The couch is unusually shaped like a pair of lips, which is not typical for a therapist's office."
+ },
+ {
+  "contest": 671,
+  "scene": "prehistoric landscape",
+  "description": "Two woolly mammoths are standing next to each other. One mammoth has several cavemen on its back, who appear to be attacking it with spears.",
+  "uncanny": "Cavemen did not typically ride or attack mammoths in this manner."
+ },
+ {
+  "contest": 672,
+  "scene": "a doctor's office",
+  "description": "A man is sitting in a doctor's office. The doctor, who has the head of a rat, is handing the man a prescription.",
+  "uncanny": "The doctor has the head of a rat, which is not possible in real life."
+ },
+ {
+  "contest": 676,
+  "scene": "outside a cave",
+  "description": "A caveman is grilling an enormous piece of meat on a small barbecue grill outside a cave. A cavewoman and three children are watching him from the entrance of the cave.",
+  "uncanny": "The size of the meat is disproportionately large compared to the grill and the caveman."
+ },
+ {
+  "contest": 682,
+  "scene": "a tree-lined street",
+  "description": "Two autumn leaves with faces are hanging from a tree branch, looking down at the ground covered with fallen leaves. One leaf looks surprised while the other looks sad.",
+  "uncanny": "Leaves don't have faces or emotions."
+ },
+ {
+  "contest": 690,
+  "scene": "an elevator lobby",
+  "description": "An astronaut is standing inside an elevator, and a doorman is looking at him with surprise as the elevator doors open.",
+  "uncanny": "It is unusual to see an astronaut in full gear inside an elevator."
+ },
+ {
+  "contest": 694,
+  "scene": "outside a house in winter",
+  "description": "A person is shoveling snow while another person stands behind them playing a guitar. They are both dressed warmly for winter.",
+  "uncanny": "It is unusual for someone to play a guitar while another person shovels snow."
+ },
+ {
+  "contest": 713,
+  "scene": "an auto repair shop",
+  "description": "A mechanic is talking to a clown while several clowns are packed tightly inside the car's engine compartment. The car is in a garage with another car on a lift in the background.",
+  "uncanny": "Clowns should not be inside the engine compartment of a car."
+ },
+ {
+  "contest": 731,
+  "scene": "a therapy room",
+  "description": "A person is sitting in a chair taking notes while another person is digging a hole in the floor with a shovel. The room has a bed and a window with plants on the sill.",
+  "uncanny": "It is unusual for someone to dig a hole in the floor during a therapy session."
+ },
+ {
+  "contest": 747,
+  "scene": "backyard",
+  "description": "Two people are sitting outside on chairs, looking up at a man who is hanging upside down from a fence.",
+  "uncanny": "It is unusual for someone to be hanging upside down from a fence in a backyard."
+ },
+ {
+  "contest": 751,
+  "scene": "a city street",
+  "description": "People are walking around a city, each enclosed in their own transparent bubble. Even a dog is in its own bubble.",
+  "uncanny": "People and animals don't walk around in individual bubbles."
+ },
+ {
+  "contest": 752,
+  "scene": "a street or sidewalk",
+  "description": "Two people are walking while surrounded by anthropomorphic books. The books have faces and limbs, and they appear to be interacting with the people.",
+  "uncanny": "Books don't have faces and limbs, and they don't interact with people like this."
+ },
+ {
+  "contest": 758,
+  "scene": "a city sidewalk",
+  "description": "People are walking down a sidewalk in front of a building. One person is sitting at a desk on the sidewalk, conducting business as if they were in an office. A person in a bathrobe is standing in the doorway of the building, observing the scene.",
+  "uncanny": "It is unusual to see someone conducting business at a desk on a sidewalk."
+ }
+]
