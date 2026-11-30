@@ -1,0 +1,23 @@
+"""유머 유형 테스트 빌드: web/type_test.html + data/htype_pool.json + htype_labels.json -> docs/type/index.html
+사용: python tools/build_type.py <exec URL> [--preview 폴더]  (preview는 사진을 같은 폴더 img/에 둠, 저장 안 함)"""
+import json, os, re, sys, shutil, glob
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = open(os.path.join(ROOT, "web/type_test.html"), encoding="utf-8").read()
+pool = json.load(open(os.path.join(ROOT, "data/htype_pool.json"), encoding="utf-8"))
+lab = {}
+lp = os.path.join(ROOT, "data/htype_labels.json")
+if os.path.exists(lp):  # {img: {cond: type}}
+    lab = json.load(open(lp, encoding="utf-8"))
+items = [{"img": img, "caps": [{"c": c, "cap": cap, "t": int(lab.get(img, {}).get(c, 0))} for c, cap in v.items()]} for img, v in sorted(pool.items())]
+src = src.replace("const POOL=[];", "const POOL=" + json.dumps(items, ensure_ascii=False).replace("<", "\\u003c") + ";", 1)
+if "--preview" in sys.argv:
+    out = sys.argv[sys.argv.index("--preview") + 1]; os.makedirs(out + "/img", exist_ok=True)
+    src = src.replace('const IMG="../img/";', 'const IMG="img/";', 1)
+    for x in items: shutil.copy(os.path.join(ROOT, "web/img", x["img"] + ".jpg"), out + "/img/")
+else:
+    out = os.path.join(ROOT, "docs/type"); os.makedirs(out, exist_ok=True)
+    src = src.replace('const ENDPOINT="";', f'const ENDPOINT="{sys.argv[1]}";', 1)
+os.makedirs(out + "/types", exist_ok=True)
+for p in glob.glob(os.path.join(ROOT, "promo/types/type*.png")): shutil.copy(p, out + "/types/")
+open(out + "/index.html", "w", encoding="utf-8").write(src)
+print("wrote", out + "/index.html", len(items), "items")

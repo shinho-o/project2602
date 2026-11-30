@@ -14,19 +14,22 @@ ALLOW = {"괜찮음", "웃김", "다음", "처음", "닉네임", "마음", "이�
 
 def check():
     errs = []
-    html = open(os.path.join(ROOT, "docs", "index.html"), encoding="utf-8").read()
-    m = re.search(r"<script>(.*)</script>", html, re.S)
-    if not m:
-        errs.append("docs/index.html 에 <script>가 없습니다")
-    else:
+    for page in ["docs/index.html", "docs/type/index.html"]:
+        fp = os.path.join(ROOT, page)
+        if not os.path.exists(fp):
+            continue
+        html = open(fp, encoding="utf-8").read()
+        m = re.search(r"<script>(.*)</script>", html, re.S)
+        if not m:
+            errs.append(page + " 에 <script>가 없습니다"); continue
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
             f.write(m.group(1))
         r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True)
         os.unlink(f.name)
         if r.returncode != 0:
-            errs.append("JS 문법 오류: " + (r.stderr.strip().splitlines() or ["?"])[-1])
-    src = open(os.path.join(ROOT, "web", "review_v5.html"), encoding="utf-8").read()
-    lines = [l for l in src.splitlines() if not l.lstrip().startswith("const ITEMS=")]
+            errs.append(page + " JS 문법 오류: " + (r.stderr.strip().splitlines() or ["?"])[-1])
+    src = "\n".join(open(os.path.join(ROOT, "web", f), encoding="utf-8").read() for f in ["review_v5.html", "type_test.html"] if os.path.exists(os.path.join(ROOT, "web", f)))
+    lines = [l for l in src.splitlines() if not l.lstrip().startswith(("const ITEMS=", "const POOL="))]
     text = "\n".join(lines)
     # 화면에 보이는 글: 태그 사이 텍스트, placeholder, 따옴표 안 한글 문자열
     chunks = re.findall(r">([^<>]*[가-힣][^<>]*)<", text) + re.findall(r'placeholder="([^"]*)"', text) + re.findall(r'"([^"]*[가-힣][^"]*)"', text)
