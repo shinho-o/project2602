@@ -4,7 +4,7 @@ import numpy as np, pandas as pd
 from sklearn.linear_model import Ridge
 from scipy.stats import spearmanr
 sys.stdout.reconfigure(encoding="utf-8")
-D = "C:/project2602/data/transfer_nycc/"
+D = os.environ.get("NYCC_DIR", "C:/project2602/data/transfer_nycc/")
 RAW = D + "raw/big/"
 SEED = 2602
 rng = random.Random(SEED)
@@ -138,5 +138,6 @@ for name, lab in [("obv", "obviousness_only"), ("len", "length_only")]:
 out["obviousness_coef"] = [round(float(x), 3) for x in obvm.coef_]
 out["E_usable_as_scorer"] = bool(out["E"]["ci"][0] > 0.60)
 print("채점기 사용 조건(하한 > 0.60):", out["E_usable_as_scorer"])
+print("RESULT_JSON", json.dumps(out, ensure_ascii=False))
 json.dump(out, open(D + "taste_result_v2.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 pickle.dump({"S": best["S"][1], "E": best["E"][1]}, open(D + "raw/taste_models_v2.pkl", "wb"))
