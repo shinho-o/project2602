@@ -15,3 +15,8 @@ f43d5aea1b70e4691043cbd2fb002b890991bbb172b65608fe9128d705dc0b16 *data/joker_J/s
 e02b8efb8c3dbc7fa478df75f2a1acd02ede30bedf82c6e169fb3371c830a1da *tools/joker_J3.py
 061455f286b2f438fd03b35b4510a5e9d60deba95772eacea919f4b5622e0eb8 *tools/joker_J3.py
 # 위 joker_J3.py 첫 해시는 문법 오류 판(줄바꿈 이스케이프 실수), 이 줄 바로 위가 실행본 (생성 전 수정)
+37ecb0bafa9388cdd9c499c4f4b2b0fd38a57457fadc8c32fd66bce2372330c2 *data/joker_J/J3_keep.json
+ff5522394c2bb5894bd3f1661c7c4cffed445ab7ca102b1ac7743577601c3002 *data/joker_J/J3_memo.json
+b52b595f830c45853394d4f49d26853803a6006eeb414de76a8447131f87c861 *data/joker_J/J3_pick.json
+c384813e23a8bb636827d9771e0999f99dc41c24bd1af327d3e4eb9277b59544 *data/joker_J/J3_s5.json
+6547bf0cd639ac91a7a4b16b8a622f12a8e3c67e55e5f0c46138e07daab92c69 *data/joker_J/J3_tonelens.json
