@@ -45,7 +45,14 @@ const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let order=[],i=0,picks=[],t0=0,age="",gender="";
-function send(o){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({type:"htype",sid,age,gender,from:FROM},o))}).catch(()=>{})}catch(e){}}
+// 저장: 실패하면 1·3·7초 뒤 다시, 그래도 안 되면 이 브라우저에 남겨 두었다가 다음 접속 때 다시 보낸다
+const QKEY="htype_pending";
+function qget(){try{return JSON.parse(localStorage.getItem(QKEY)||"[]")}catch(e){return []}}
+function qset(a){try{localStorage.setItem(QKEY,JSON.stringify(a.slice(-200)))}catch(e){}}
+async function post(body,tries){for(let t=0;t<tries;t++){try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body});const j=await r.json();if(j&&j.ok)return true}catch(e){}await new Promise(z=>setTimeout(z,[1000,3000,7000][t]||7000))}return false}
+function send(o){if(!ENDPOINT)return;const body=JSON.stringify(Object.assign({type:"htype",sid,age,gender,from:FROM},o));
+  post(body,4).then(ok=>{if(!ok){const a=qget();a.push(body);qset(a)}})}
+(function flush(){if(!ENDPOINT)return;const a=qget();if(!a.length)return;qset([]);a.forEach(b=>post(b,3).then(ok=>{if(!ok){const x=qget();x.push(b);qset(x)}}))})();
 function start(){
   app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 제목 세 개가 나옵니다. 가장 재밌는 것을 고르면 됩니다. 빵 터지지 않아도 피식했으면 충분합니다. '+N+'문항, '+Math.ceil(N*16/60)+'분 정도 걸립니다.</p><p class="mut">제목은 모두 AI가 썼습니다. 사람마다 나오는 사진과 제목이 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이 (선택)<select id="age"><option value="">고르지 않음</option><option value="18">19세 이하</option><option value="21">20~22세</option><option value="24">23~25세</option><option value="27">26~29세</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
   document.getElementById("go").onclick=()=>{age=document.getElementById("age").value;gender=document.getElementById("gender").value;
