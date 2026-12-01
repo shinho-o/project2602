@@ -18,6 +18,7 @@ img.ph{width:100%;max-height:52vh;object-fit:contain;border-radius:12px;display:
 button{font:inherit;cursor:pointer}
 button.o{font-size:1.05rem;text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
 button.o:hover,button.o:focus-visible{border-color:var(--acc);outline:none}
+.orow{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:stretch}.chip{font:inherit;font-size:.8rem;padding:0 10px;border-radius:10px;border:1.5px dashed var(--line);background:none;color:var(--mut);cursor:pointer}.chip.on{border-style:solid;border-color:#c0392b;color:#c0392b}button.o.best{border-color:var(--acc);background:var(--acc);color:#fff}
 button.none{justify-self:center;background:none;border:0;color:var(--mut);text-decoration:underline;padding:6px}
 .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
 .res img{width:min(260px,100%);height:auto;max-height:260px;object-fit:contain;justify-self:center;border-radius:12px;background:#fff}
@@ -54,18 +55,33 @@ function send(o){if(!ENDPOINT)return;const body=JSON.stringify(Object.assign({ty
   post(body,4).then(ok=>{if(!ok){const a=qget();a.push(body);qset(a)}})}
 (function flush(){if(!ENDPOINT)return;const a=qget();if(!a.length)return;qset([]);a.forEach(b=>post(b,3).then(ok=>{if(!ok){const x=qget();x.push(b);qset(x)}}))})();
 function start(){
-  app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 제목 세 개가 나옵니다. 가장 재밌는 것을 고르면 됩니다. 빵 터지지 않아도 피식했으면 충분합니다. '+N+'문항, '+Math.ceil(N*16/60)+'분 정도 걸립니다.</p><p class="mut">제목은 모두 AI가 썼습니다. 사람마다 나오는 사진과 제목이 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이 (선택)<select id="age"><option value="">고르지 않음</option><option value="18">19세 이하</option><option value="21">20~22세</option><option value="24">23~25세</option><option value="27">26~29세</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
+  app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 제목 세 개가 나옵니다. 가장 재밌는 것을 고르고, 이어서 가장 별로인 것을 고르면 됩니다. 말투가 어색한 제목에는 옆의 "말투 어색"을 눌러 주세요. 빵 터지지 않아도 피식했으면 충분합니다. '+N+'문항, '+Math.ceil(N*20/60)+'분 정도 걸립니다.</p><p class="mut">제목은 모두 AI가 썼습니다. 사람마다 나오는 사진과 제목이 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이 (선택)<select id="age"><option value="">고르지 않음</option><option value="18">19세 이하</option><option value="21">20~22세</option><option value="24">23~25세</option><option value="27">26~29세</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
   document.getElementById("go").onclick=()=>{age=document.getElementById("age").value;gender=document.getElementById("gender").value;
     const nm=x=>x.cap.replace(/[\s.,!?…~'"]/g,"");
-    order=shuffle(POOL.slice()).slice(0,N).map(p=>{const c=shuffle(p.caps.slice());const a=c[0],b=c.find(x=>nm(x)!==nm(a)),d=c.find(x=>nm(x)!==nm(a)&&nm(x)!==nm(b));return {img:p.img,a,b,d}});i=0;picks=[];q()};  // 조건이 달라도 같은 제목이면 짝으로 안 씀
+    const CS=["P","K","J","J2","J3"],TRI=[];for(let x=0;x<5;x++)for(let y=x+1;y<5;y++)for(let z=y+1;z<5;z++)TRI.push([CS[x],CS[y],CS[z]]);
+    let deck=[];const nextTri=()=>{if(!deck.length)deck=shuffle(TRI.slice());return deck.pop()};  // 셋 묶음 10개를 돌아가며 써서 짝이 고르게 나옴
+    order=shuffle(POOL.slice()).slice(0,N).map(p=>{const by={};p.caps.forEach(c=>by[c.c]=c);let t=null;
+      for(let tr=0;tr<10&&!t;tr++){const c3=nextTri();const cc=c3.map(k=>by[k]);if(cc.every(Boolean)&&new Set(cc.map(nm)).size===3)t=cc}
+      if(!t){const c=shuffle(p.caps.slice());const a=c[0],b=c.find(x=>nm(x)!==nm(a)),d=c.find(x=>nm(x)!==nm(a)&&nm(x)!==nm(b));t=[a,b,d]}
+      t=shuffle(t);return {img:p.img,a:t[0],b:t[1],d:t[2]}}).filter(x=>x.a&&x.b&&x.d);i=0;picks=[];q()};  // 조건이 달라도 같은 제목이면 짝으로 안 씀
 }
 function q(){
-  const it=order[i],o=[it.a,it.b,it.d];t0=Date.now();
-  app.innerHTML='<h1>가장 재밌는 제목은?</h1><div class="prog"><i style="width:'+(i/order.length*100)+'%"></i></div><p class="mut">'+(i+1)+' / '+order.length+' · 빵 터지지 않아도 피식했으면 충분합니다</p><img class="ph" src="'+IMG+esc(it.img)+'.jpg" alt="문제 사진"><div class="opts">'+o.map((c,k)=>'<button class="o" data-k="'+(k+1)+'">'+esc(c.cap)+'</button>').join("")+'<button class="none" data-k="0">셋 다 재미없습니다</button></div>';
+  const it=order[i],o=[it.a,it.b,it.d];t0=Date.now();const awk=new Set();let best=null;
+  const opt=(c,k)=>'<div class="orow"><button class="o" data-k="'+(k+1)+'">'+esc(c.cap)+'</button><button class="chip" data-a="'+k+'">말투 어색</button></div>';
+  app.innerHTML='<h1 id="qh">가장 재밌는 제목은?</h1><div class="prog"><i style="width:'+(i/order.length*100)+'%"></i></div><p class="mut" id="qs">'+(i+1)+' / '+order.length+' · 빵 터지지 않아도 피식했으면 충분합니다</p><img class="ph" src="'+IMG+esc(it.img)+'.jpg" alt="문제 사진"><div class="opts">'+o.map(opt).join("")+'<button class="none" data-k="0">셋 다 재미없습니다</button></div>';
+  app.querySelectorAll("button.chip").forEach(b=>b.onclick=()=>{const k=Number(b.dataset.a);awk.has(k)?awk.delete(k):awk.add(k);b.classList.toggle("on",awk.has(k))});
+  const finish=(worst)=>{const ch=best?o[best-1]:null;picks.push({it,ch});
+    send({type:"hfive",img:it.img,lc:o[0].c,mc:o[1].c,rc:o[2].c,best:ch?ch.c:"0",worst:worst?o[worst-1].c:"",awk:[...awk].map(k=>o[k].c).join(","),lt:o[0].t,mt:o[1].t,rt:o[2].t,pos:i+1,sec:Math.round((Date.now()-t0)/1000)});
+    i++;i<order.length?q():result()};
   app.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{
-    const k=Number(b.dataset.k),ch=k?o[k-1]:null;picks.push({it,ch});
-    send({img:it.img,lc:o[0].c,mc:o[1].c,rc:o[2].c,pick:ch?ch.c:"0",lt:o[0].t,mt:o[1].t,rt:o[2].t,pos:i+1,sec:Math.round((Date.now()-t0)/1000)});
-    i++;i<order.length?q():result()});
+    const k=Number(b.dataset.k);
+    if(best===null){
+      if(!k){best=0;finish(0);return}
+      best=k;b.classList.add("best");b.disabled=true;
+      document.getElementById("qh").textContent="그럼 가장 별로인 건?";document.getElementById("qs").textContent=(i+1)+" / "+order.length+" · 남은 두 개 중에서 골라 주세요";
+      const nb=app.querySelector("button.none");nb.textContent="둘 다 비슷합니다";nb.dataset.k="9";
+    }else{finish(k===9?0:k)}
+  });
 }
 function result(){
   const seen={},got={};picks.forEach(({it,ch})=>{[it.a.t,it.b.t,it.d.t].forEach(k=>{if(k)seen[k]=(seen[k]||0)+1});if(ch&&ch.t)got[ch.t]=(got[ch.t]||0)+1});
