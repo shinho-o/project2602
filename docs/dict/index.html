@@ -18,10 +18,10 @@ a{color:var(--q);word-break:break-all}
 .t{display:inline-block;font-size:.75rem;font-weight:700;border-radius:5px;padding:0 6px;border:1px solid currentColor;white-space:nowrap}
 .ok{color:var(--ok)}.old{color:var(--old)}.no{color:var(--no)}.q{color:var(--q)}
 </style>
-</head><body><main><p class="note">AI가 한국 20대 유머를 배우게 하려고 만든 어휘·밈 사전입니다(대학 수업 연구). 초록은 지금 쓰는 말, 노랑은 저무는 말입니다. 빠진 것이나 틀린 뜻이 있으면 알려 주세요.</p><h1>L3w 20대 어휘·밈 사전 (초안, 2026-12-01)</h1>
+</head><body><main><p class="note">AI가 한국 20대 유머를 배우게 하려고 만든 어휘·밈 사전입니다(대학 수업 연구). 각 항목 앞의 [전반], [남성 다수], [게이머] 같은 표시는 누가 아는 말인지입니다. 초록은 지금 쓰는 말, 노랑은 저무는 말입니다. 맨 아래에 <a href="#avoid">쓰면 안 되는 말과 그 분석</a>이 있습니다. 빠진 것이나 틀린 뜻이 있으면 알려 주세요.</p><h1>L3w 20대 어휘·밈 사전 (초안, 2026-12-01)</h1>
 <blockquote>
 <p>본인 지적: 이 프로젝트는 "증바람", 롤, 치이카와(먼작귀)처럼 20대라면 그냥 아는 말을 모른다. 이 어휘가 20대 공통 지식의 핵심이다.
-항목 수: 게임 34, 캐릭터·서브컬처 24, 아이돌·연예·예능 30, 스트리머·유튜버 10, 신조어·줄임말 41, 커뮤니티 표지 22(피할 것 11 포함), 요즘 상황 밈 23. 합계 184 (교차 참조 줄 제외).
+항목 수: 게임 34, 캐릭터·서브컬처 24, 아이돌·연예·예능 30, 스트리머·유튜버 10, 신조어·줄임말 42, 커뮤니티 표지 22(피할 것 11 포함), 요즘 상황 밈 23, 스포츠 54, 브레인랏 16. 합계 255 (교차 참조 줄 제외). 모든 항목에 "누가 아는가" 표시(0-1 참조).
 이 문서는 Claude 초안입니다. 본인이 고치고 지우고 더한 것이 정본이 됩니다.
 작성일 기준 2026-12-01. 밈은 수명이 짧아서 석 달만 지나도 이 표의 "현재성" 표시가 틀릴 수 있습니다.</p>
 </blockquote>
@@ -37,6 +37,20 @@ a{color:var(--q);word-break:break-all}
 <li><strong>[피함]</strong> 혐오·정치·일베 계열. 생성기는 쓰지 않습니다</li>
 <li>출처 표시: URL이 있는 것은 웹에서 확인한 것입니다. <strong><span class="t q">기억</span></strong>은 Claude가 원래 알던 지식이고 이번에 따로 확인하지 못한 것, ****는 <code>data/yt_comments.csv</code>, <code>data/register_corpus/*.jsonl</code>에서 실제로 나온 말입니다. <strong>[미확인]</strong>은 뜻이나 유래가 확실하지 않은 것입니다.</li>
 <li>나무위키는 이번 작업에서 직접 열람이 막혀서(403) 검색 결과 요약으로만 확인했습니다.</li>
+</ul>
+<h2>0-1. 누가 아는가 (공통 지식은 집단마다 다릅니다)</h2>
+<ul>
+<li>본인 관찰: "특정 밈은 특정 팬덤·그룹에서만 쓰이고, 호날두처럼 남자 집단에선 넓게 쓰이는 게 있다." 같은 농담이 한 집단에서는 터지고 다른 집단에서는 아무 반응이 없습니다. "20대 공통 지식"은 하나가 아니라 겹치는 여러 원입니다.</li>
+<li>그래서 모든 항목의 "어디서/누가" 칸 맨 앞에 누가 아는지 표시를 붙였습니다(피할 표지 표는 "왜 피하나" 칸 앞). 한 항목에 한두 개입니다.</li>
+<li><strong>[전반]</strong> 한국 20대 대부분이 앎</li>
+<li><strong>[남성 다수]</strong> / <strong>[여성 다수]</strong> 한쪽 성별 집단에서 주로 돎</li>
+<li><strong>[게이머]</strong> 게임을 하는 사람</li>
+<li><strong>[해축/스포츠팬]</strong> 해외축구·야구 등 스포츠를 보는 사람</li>
+<li><strong>[10대~20대 초]</strong> 숏폼 중심의 어린 쪽</li>
+<li><strong>[팬덤:이름]</strong> 특정 팬덤 안에서만 / <strong>[커뮤:이름]</strong> 특정 커뮤니티 안에서만</li>
+<li><strong>[범위 미확인]</strong> 근거가 부족함</li>
+<li>표시 개수(겹침 포함): [전반] 99, [남성 다수] 31, [여성 다수] 14, [게이머] 28, [해축/스포츠팬] 16, [10대~20대 초] 35, [팬덤:<em>] 13, [커뮤:</em>] 23, [범위 미확인] 29.</li>
+<li>이 표시는 Claude가 출처와 기억으로 추정한 것이고 측정한 값이 아닙니다. 심사 응답의 성별·나이·관심사와 맞춰 보면 고칠 수 있습니다. 심사자 집단이 정해져 있으므로, 생성기는 [전반]을 기본으로 쓰고 좁은 범위 표시가 붙은 말은 "모르는 사람도 웃을 수 있는 장면"일 때만 꺼냅니다.</li>
 </ul>
 <h2>1. 우리 데이터에서 캔 어휘 (방법과 발견)</h2>
 <ul>
@@ -63,7 +77,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>롤</td>
 <td>리그 오브 레전드. 20대 남성 공통 교양에 가까운 게임</td>
-<td>라이엇 게임즈, 2011 한국 출시</td>
+<td>[남성 다수] [게이머] 라이엇 게임즈, 2011 한국 출시</td>
 <td>"인생은 롤이다"류 비유의 토대. 팀 탓, 남 탓, 한타 같은 틀을 빌려옴</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -71,7 +85,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>칼바람 / 칼바람 나락</td>
 <td>무작위 총력전(ARAM). 칼바람 나락 맵에서 한 줄 길로 5:5 무작위 챔피언 싸움</td>
-<td>롤 상시 모드</td>
+<td>[게이머] 롤 상시 모드</td>
 <td>"생각 없이 싸움만 하는 판" 비유. 퇴근 후 칼바람 한 판 = 가벼운 도피</td>
 <td><span class="t ok">스테디</span></td>
 <td>https://support.riotgames.com/ko/league-of-legends/gameplay/aram-game-mode</td>
@@ -79,7 +93,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>증바람</td>
 <td>증강+칼바람. 공식 이름 "무작위 총력전: 아수라장". 레벨마다 증강(특수 능력)을 골라 밸런스가 망가지는 재미</td>
-<td>2025년 10월 도입, 기간 연장 반복 후 상시화 논의</td>
+<td>[게이머] 2025년 10월 도입, 기간 연장 반복 후 상시화 논의</td>
 <td>말도 안 되는 능력 조합 = 증바람 같다. "증강 골랐다"를 인생 선택에 빗댐("월요일 증강: 커피 2배")</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>https://www.leagueoflegends.com/ko-kr/news/dev/dev-bringing-mayhem-to-aram/ , https://www.thisisgame.com/articles/411179</td>
@@ -87,7 +101,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>아수라장</td>
 <td>위 모드의 공식 이름. 원래 뜻(난장판)과 겹쳐 말장난 재료</td>
-<td>라이엇 공식</td>
+<td>[게이머] 라이엇 공식</td>
 <td>"회식 2차 = 무작위 총력전: 아수라장"</td>
 <td><span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -95,7 +109,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>증강</td>
 <td>판 중간에 고르는 특수 능력 카드(아레나, 롤체, 증바람)</td>
-<td>롤 아레나·증바람</td>
+<td>[게이머] 롤 아레나·증바람</td>
 <td>사람이나 동물이 갑자기 이상한 능력을 보일 때 "증강 뭐 골랐냐"</td>
 <td><span class="t ok">현역</span></td>
 <td>https://leagueoflegends.com/ko-kr/news/dev/dev-augmentmaxxing-aram-mayhem/</td>
@@ -103,7 +117,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>롤체(롤토체스)</td>
 <td>전략적 팀 전투(TFT). 유닛을 모아 자동 전투</td>
-<td>라이엇</td>
+<td>[게이머] 라이엇</td>
 <td>줄 세우기·조합 짜기 비유("3성 완성")</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -111,7 +125,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>한타</td>
 <td>다수 대 다수 교전</td>
-<td>롤 일반 용어</td>
+<td>[게이머] [남성 다수] 롤 일반 용어</td>
 <td>가족 싸움, 단톡방 싸움을 "한타 열렸다"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -119,7 +133,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>갱 / 갱킹</td>
 <td>다른 라인을 기습</td>
-<td>롤</td>
+<td>[게이머] 롤</td>
 <td>엄마가 방문 열고 들어옴 = 갱 왔다</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -127,7 +141,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>정글 차이 / ~차이</td>
 <td>이긴 이유를 "그 포지션 실력 차"로 돌리는 말</td>
-<td>롤 채팅, 커뮤니티</td>
+<td>[게이머] [남성 다수] 롤 채팅, 커뮤니티</td>
 <td>무엇이든 "~차이"로 판정("견주 차이", "부모님 차이")</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -135,7 +149,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>트롤 / 던지다</td>
 <td>일부러 또는 바보같이 판을 망침 / 이기던 판을 놓침</td>
-<td>롤</td>
+<td>[게이머] [남성 다수] 롤</td>
 <td>다 된 일 망칠 때 "던졌다". 동물이 일 망치는 장면에 잘 붙음</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -143,7 +157,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>캐리 / 버스</td>
 <td>혼자 팀을 이기게 함 / 남에게 실려 감</td>
-<td>게임 일반</td>
+<td>[전반] 게임 일반</td>
 <td>조별과제 "버스 탔다", 강아지가 주인 캐리</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -151,7 +165,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>탑신병자</td>
 <td>탑 라이너가 자기 라인만 신경 씀을 비꼬는 말</td>
-<td>롤 커뮤니티</td>
+<td>[게이머] 롤 커뮤니티</td>
 <td>혼자 딴 세상인 사람</td>
 <td>약한 비하. <span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -159,7 +173,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>페이커</td>
 <td>T1 미드 이상혁. 롤드컵 6회 우승, 2023~2025 3연속 우승(쓰리핏)</td>
-<td>LCK, T1</td>
+<td>[전반] LCK, T1</td>
 <td>"~계의 페이커"(한 분야 장기 1인자). 나이 들어도 현역인 사람 비유</td>
 <td>실존 인물. 칭찬 방향만. <span class="t ok">현역</span></td>
 <td>https://www.newsis.com/view/NISX20251109_0003395774</td>
@@ -167,7 +181,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>쓰리핏</td>
 <td>3연속 우승. 2025 롤드컵에서 T1이 KT를 3:2로 꺾고 달성</td>
-<td>2025-11-09 결승</td>
+<td>[게이머] [팬덤:T1] 2025-11-09 결승</td>
 <td>세 번 연속 무언가 해낸 것("지각 쓰리핏")</td>
 <td><span class="t ok">현역</span></td>
 <td>https://v.daum.net/v/20251226091304980</td>
@@ -175,7 +189,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>티~원</td>
 <td>캐스터가 팀 이름을 길게 늘여 부르는 말투를 따라 한 네임콜. 잘해도 못해도 씀</td>
-<td>스트리머 랄로가 유행시킴. "랄~로" 같은 "X~X" 변형</td>
+<td>[게이머] [팬덤:T1] 스트리머 랄로가 유행시킴. "랄~로" 같은 "X~X" 변형</td>
 <td>두 글자 이름을 늘여 부르며 응원 또는 놀림</td>
 <td>2026년 7월 T1 비하로 쓰여 논란, 나무위키도 사용 자제 공지. 조롱 맥락이면 피함, 중립 네임콜로만. <span class="t ok">현역</span></td>
 <td>https://namu.wiki/w/%ED%8B%B0~%EC%9B%90 (검색 요약), https://arca.live/b/namuhotnow/178472473</td>
@@ -183,7 +197,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>대상혁</td>
 <td>페이커를 신격화하는 호칭(대(大)+상혁)</td>
-<td>롤 커뮤니티</td>
+<td>[팬덤:T1] 롤 커뮤니티</td>
 <td>과한 숭배를 반어로 쓸 때</td>
 <td>팬덤 싸움 재료가 되기 쉬움. <span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -191,7 +205,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>즙</td>
 <td>페이커가 2017 결승 뒤 운 장면에서 나온 조롱어</td>
-<td>롤갤</td>
+<td>[커뮤:롤갤] 롤갤</td>
 <td>생성기는 쓰지 않음</td>
 <td>조롱. [피함 권장]</td>
 <td>https://namu.wiki/w/%EB%A6%AC%EA%B7%B8%20%EC%98%A4%EB%B8%8C%20%EB%A0%88%EC%A0%84%EB%93%9C%20%EA%B0%A4%EB%9F%AC%EB%A6%AC/%EB%B0%88%EA%B3%BC%20%EC%9C%A0%ED%96%89%EC%96%B4 (검색 요약)</td>
@@ -199,7 +213,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>롤드컵 / 월즈</td>
 <td>롤 월드 챔피언십. 매년 가을</td>
-<td>라이엇</td>
+<td>[남성 다수] [게이머] 라이엇</td>
 <td>가을 = 롤드컵 시즌. 사소한 대결을 "결승전"으로 부풀림</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -207,7 +221,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>LCK</td>
 <td>한국 롤 리그. T1·젠지·한화생명·KT 등</td>
-<td>라이엇 코리아</td>
+<td>[게이머] 라이엇 코리아</td>
 <td>"젠지 vs T1" 같은 라이벌 구도를 빌림</td>
 <td>팬덤 갈등 주의. <span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -215,7 +229,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>딸깍</td>
 <td>버튼 한 번에 쉽게 해결됨. 2026 SNS 언급량 1위 밈(33만 건 이상)</td>
-<td>게임·e스포츠에서 나와 AI 대중화로 재유행</td>
+<td>[전반] 게임·e스포츠에서 나와 AI 대중화로 재유행</td>
 <td>"AI로 과제 딸깍", 고양이가 앞발로 일 끝냄 = 딸깍</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>https://www.careet.net/2017</td>
@@ -238,7 +252,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>발로란트(발로)</td>
 <td>라이엇의 5:5 FPS. 롤 다음으로 20대가 많이 하는 PC 게임 중 하나</td>
-<td>라이엇</td>
+<td>[게이머] 라이엇</td>
 <td>에임, 헤드샷, 연막 같은 용어를 빌림</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -246,7 +260,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>에임</td>
 <td>조준 실력</td>
-<td>FPS 일반</td>
+<td>[게이머] [남성 다수] FPS 일반</td>
 <td>과녁 못 맞히는 장면에 "에임 이슈"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -254,7 +268,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>메이플(메이플스토리)</td>
 <td>넥슨 장수 MMORPG. 20대 다수가 초등학생 때 해 본 게임</td>
-<td>넥슨</td>
+<td>[게이머] [남성 다수] 넥슨</td>
 <td>추억 소환, "현질", "강화 실패" 비유</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span>; 숏박스 조진세 메이플 콜라보 영상</td>
@@ -262,7 +276,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>스타포스 / 강화 실패</td>
 <td>장비 강화가 확률로 터짐</td>
-<td>메이플 등</td>
+<td>[게이머] 메이플 등</td>
 <td>큰 도전이 한순간에 날아감("파괴됨")</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -270,7 +284,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>검키우기</td>
 <td>카카오톡 플레이봇 검 강화·배틀 게임. 단톡방에서 크게 유행</td>
-<td>카카오톡, 2026</td>
+<td>[범위 미확인] 카카오톡, 2026</td>
 <td>단톡방 문화 비유("단톡방이 검키우기장이 됨")</td>
 <td>무해. <span class="t ok">현역</span> [미확인 세부]</td>
 <td>https://www.jobplanet.co.kr/contents/news-7958 (검색 요약)</td>
@@ -278,7 +292,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>로스트아크(로아)</td>
 <td>스마일게이트 MMORPG</td>
-<td>스마일게이트</td>
+<td>[게이머] 스마일게이트</td>
 <td>레이드, 군단장 같은 "고난도 협동" 비유</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -286,7 +300,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>블루아카(블루 아카이브)</td>
 <td>넥슨 서브컬처 수집형 RPG. 학원 미소녀</td>
-<td>넥슨</td>
+<td>[게이머] [커뮤:서브컬처] 넥슨</td>
 <td>오타쿠 취향 표지</td>
 <td>2차 창작 수위 높음. <span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -294,7 +308,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>원신 / 스타레일</td>
 <td>호요버스 서브컬처 게임</td>
-<td>호요버스</td>
+<td>[게이머] [커뮤:서브컬처] 호요버스</td>
 <td>가챠 비유</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -302,7 +316,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>가챠 / 천장</td>
 <td>뽑기 / 일정 횟수 뽑으면 보장되는 지점</td>
-<td>수집형 게임</td>
+<td>[게이머] 수집형 게임</td>
 <td>소개팅·취업을 "가챠"로, 끝까지 가면 "천장 쳤다"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -310,7 +324,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>마크(마인크래프트)</td>
 <td>샌드박스 게임. 영화(2025)로 재화제</td>
-<td>모장</td>
+<td>[전반] 모장</td>
 <td>네모난 것, 무엇이든 짓는 장면</td>
 <td><span class="t ok">스테디</span></td>
 <td>"역대급 웃긴 마인크래프트"</td>
@@ -318,7 +332,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>백룸</td>
 <td>끝없이 이어진 노란 사무실 공간 괴담. 2026년 5월 영화 개봉 뒤 "백룸 코어" 유행</td>
-<td>해외 괴담→게임→영화</td>
+<td>[10대~20대 초] [게이머] 해외 괴담→게임→영화</td>
 <td>텅 빈 이상한 공간 사진에 "백룸 입구"</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q ;</td>
@@ -326,7 +340,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>현질 / 과금</td>
 <td>게임에 돈 씀</td>
-<td>게임 일반</td>
+<td>[전반] 게임 일반</td>
 <td>덕질·취미 지출 전반에 확장</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -334,7 +348,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>뉴비 / 고인물</td>
 <td>초보 / 오래 해서 고수가 된 사람</td>
-<td>게임 일반</td>
+<td>[전반] 게임 일반</td>
 <td>회사 신입 vs 고인물</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -342,7 +356,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>너프 / 버프</td>
 <td>약화 / 강화 패치</td>
-<td>게임 일반</td>
+<td>[게이머] [남성 다수] 게임 일반</td>
 <td>"월요일 너프 좀", "주말 버프"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -366,7 +380,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>치이카와 / 먼작귀</td>
 <td>일본 나가노 작가의 만화 "먼가 작고 귀여운 녀석". 귀엽지만 노동·시험·실패가 있는 세계관</td>
-<td>일본, 국내 2030 오픈런·직구, 극장판·롯데시네마 굿즈</td>
+<td>[여성 다수] 일본, 국내 2030 오픈런·직구, 극장판·롯데시네마 굿즈</td>
 <td>작고 서러운 존재, 시험 떨어지는 장면, 울면서도 일하는 사람 비유</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>https://www.openads.co.kr/content/contentDetail?contsId=20721 , https://foxcg.com/meonjaggwi-guide/</td>
@@ -374,7 +388,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>하치와레</td>
 <td>먼작귀의 말 잘하는 흰 고양이(머리 무늬)</td>
-<td>먼작귀</td>
+<td>[여성 다수] [팬덤:먼작귀] 먼작귀</td>
 <td>긍정적·씩씩한 캐릭터 비유. "하치와레가 군대에 간다면" 쇼츠</td>
 <td><span class="t ok">현역</span></td>
 <td>쇼츠 제목</td>
@@ -382,7 +396,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>우사기</td>
 <td>먼작귀의 소리 지르는 토끼("우라!", "야하!")</td>
-<td>먼작귀</td>
+<td>[여성 다수] [팬덤:먼작귀] 먼작귀</td>
 <td>맥락 없이 소리 지르는 사람·동물</td>
 <td><span class="t ok">현역</span></td>
 <td><span class="t q">기억</span></td>
@@ -390,7 +404,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>모몽가</td>
 <td>먼작귀의 떼쓰는 날다람쥐</td>
-<td>먼작귀</td>
+<td>[여성 다수] [팬덤:먼작귀] 먼작귀</td>
 <td>떼쓰는 아이·애교 많은 사람. 팬더빙 쇼츠 다수</td>
 <td><span class="t ok">현역</span></td>
 <td>"모몬가 팬더빙 비교"</td>
@@ -398,7 +412,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>망그러진 곰(망곰)</td>
 <td>국내 작가 캐릭터. 늘 조금 망가진 곰</td>
-<td>인스타·굿즈</td>
+<td>[여성 다수] 인스타·굿즈</td>
 <td>대충 사는 하루, 지친 자취생</td>
 <td>무해. <span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -406,7 +420,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>잔망루피</td>
 <td>뽀로로의 루피를 잔망스러운 표정 짤로 만든 2차 밈</td>
-<td>아이코닉스 공식화</td>
+<td>[전반] 아이코닉스 공식화</td>
 <td>얄미운 표정에 "잔망루피 표정"</td>
 <td>무해. <span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -414,7 +428,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>산리오</td>
 <td>쿠로미·시나모롤·폼폼푸린·마이멜로디·한교동</td>
-<td>일본 산리오, 콜라보 굿즈</td>
+<td>[여성 다수] 일본 산리오, 콜라보 굿즈</td>
 <td>캐릭터 성격(쿠로미=시크한 반항) 빌리기</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -422,7 +436,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>라부부</td>
 <td>팝마트의 이빨 드러낸 요정 인형. 2025 세계적 품귀</td>
-<td>블랙핑크 리사 등</td>
+<td>[여성 다수] 블랙핑크 리사 등</td>
 <td>품귀·오픈런 비유, 이빨 드러낸 표정</td>
 <td><span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span></td>
@@ -430,7 +444,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>칠 가이</td>
 <td>주머니에 손 넣고 웃는 강아지 캐릭터. 아무것도 신경 안 씀</td>
-<td>X(트위터) 작가 캐릭터, 2025 초</td>
+<td>[10대~20대 초] X(트위터) 작가 캐릭터, 2025 초</td>
 <td>태평한 동물·사람에 "칠가이", "칠(chill)하다" 말장난</td>
 <td>무해. <span class="t old">저무는 중</span></td>
 <td>https://gogumafarm.kr/2025년엔-아주-많은-밈이-잇엇슨-올해를-뒤흔든-밈-총/</td>
@@ -438,7 +452,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>이탈리안 브레인롯</td>
 <td>AI가 만든 기괴한 합성 생물 + 이탈리아 억양 TTS 반복</td>
-<td>2025 상반기 틱톡</td>
+<td>[10대~20대 초] 2025 상반기 틱톡</td>
 <td>이상한 조합 생물 사진에 이탈리아식 가짜 이름 붙이기</td>
 <td>무해. <span class="t old">저무는 중</span></td>
 <td>https://boantoktok.kr/2025%EB%85%84-%EC%98%AC%ED%95%B4%EC%9D%98-%EB%B0%88%EC%9C%A0%ED%96%89-%EC%B4%9D%EA%B2%B0%EC%82%B0/</td>
@@ -446,7 +460,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>퉁퉁퉁 사후르</td>
 <td>브레인롯의 방망이 든 나무 괴물</td>
-<td>위와 같음</td>
+<td>[10대~20대 초] 위와 같음</td>
 <td>막대기 든 존재, 새벽 깨우는 소리</td>
 <td><span class="t old">저무는 중</span></td>
 <td>위와 같음</td>
@@ -454,7 +468,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>트랄랄레로 트랄랄라</td>
 <td>브레인롯의 운동화 신은 상어</td>
-<td>위와 같음</td>
+<td>[10대~20대 초] 위와 같음</td>
 <td>신발 신은 동물</td>
 <td><span class="t old">저무는 중</span></td>
 <td>위와 같음</td>
@@ -462,15 +476,15 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>케데헌(케이팝 데몬 헌터스)</td>
 <td>넷플릭스 애니(2025). 헌트릭스 vs 사자보이즈. OST "Golden" 빌보드 상위</td>
-<td>넷플릭스</td>
+<td>[전반] 넷플릭스</td>
 <td>"현실 사자보이즈", 저승사자 설정 말장난, 골든 고음</td>
-<td>무해. [현역~스테디]</td>
+<td>무해. <span class="t ok">현역~스테디</span></td>
 <td>https://www.clien.net/service/board/park/19015838 ;  "현실 사자보이즈"</td>
 </tr>
 <tr>
 <td>고양이 밈</td>
 <td>고양이 영상 조각에 상황극 더빙·자막을 붙이는 형식</td>
-<td>2024년쯤부터 쇼츠</td>
+<td>[전반] 2024년쯤부터 쇼츠</td>
 <td>동물 사진을 "고양이 밈 스타일 상황극"으로</td>
 <td><span class="t ok">스테디</span></td>
 <td>https://www.careet.net/1704 ;</td>
@@ -478,7 +492,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>왓더독 두잉</td>
 <td>"What the dog doin" 영어 밈을 고양이 밈 더빙에 섞어 쓰는 말</td>
-<td>2014 Vine 원조, 국내 쇼츠 더빙</td>
+<td>[범위 미확인] 2014 Vine 원조, 국내 쇼츠 더빙</td>
 <td>이해 안 가는 동물 행동에</td>
 <td>[미확인: 국내 쓰임]</td>
 <td>https://meme.com/memes/what-the-dog-doin ;</td>
@@ -486,7 +500,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>펀치(아기원숭이 펀치)</td>
 <td>일본 이치카와시 동물원, 인형 안고 지내는 버려진 아기원숭이. 2026년 2월 세계적 화제</td>
-<td>일본 동물원, AI 복수극 영상 파생</td>
+<td>[범위 미확인] 일본 동물원, AI 복수극 영상 파생</td>
 <td>인형 끌어안은 동물, 외로운데 버티는 존재</td>
 <td>슬픈 사연, 조롱 금지. <span class="t ok">현역</span></td>
 <td>https://knowyourmeme.com/memes/punch-the-monkey-ichikawa-city-zoo</td>
@@ -494,7 +508,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>꺼먹살이</td>
 <td>드라마 "동궁"의 귀여운 귀신 캐릭터</td>
-<td>2026 드라마</td>
+<td>[범위 미확인] 2026 드라마</td>
 <td>검고 작은 귀여운 존재</td>
 <td><span class="t ok">현역</span> [미확인 세부]</td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q</td>
@@ -502,7 +516,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>짱구</td>
 <td>짱구는 못말려. 엉덩이춤, 흰둥이</td>
-<td>일본 애니</td>
+<td>[전반] 일본 애니</td>
 <td>장난꾸러기 아이</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span>;</td>
@@ -510,7 +524,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>포켓몬</td>
 <td>피카츄, 잠만보, 고라파덕 등</td>
-<td>닌텐도</td>
+<td>[전반] 닌텐도</td>
 <td>"야생의 ~이(가) 나타났다!" 틀</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -518,7 +532,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>슬램덩크 / 원피스 / 귀멸 / 주술</td>
 <td>20대 남녀 공통 애니 교양</td>
-<td>일본 만화</td>
+<td>[남성 다수] 일본 만화</td>
 <td>명대사 틀("왼손은 거들 뿐", "영역전개")</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -526,7 +540,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>영역전개</td>
 <td>주술회전 필살기. 자기 공간을 펼침</td>
-<td>주술회전</td>
+<td>[남성 다수] [커뮤:서브컬처] 주술회전</td>
 <td>자기 방·자리 점령하는 고양이</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -534,7 +548,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>하츄핑</td>
 <td>티니핑 극장판 주인공</td>
-<td>SAMG</td>
+<td>[범위 미확인] SAMG</td>
 <td>핑크 + 동화풍</td>
 <td><span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span></td>
@@ -542,7 +556,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>푸바오</td>
 <td>2024년 중국으로 간 판다</td>
-<td>에버랜드</td>
+<td>[전반] 에버랜드</td>
 <td>판다 사진이면 거의 무조건 떠올림</td>
 <td>이별 감정 강함. <span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -566,7 +580,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>장원영 OO / 너도 나도 장원영</td>
 <td>좋은 것 앞에 "장원영"을 붙임("장원영 퇴근", "장원영 콩국수"). 밤티의 반대말 역할</td>
-<td>아이브 장원영 이미지, 비비가 냉부에서 언급. 2026 재유행</td>
+<td>[여성 다수] 아이브 장원영 이미지, 비비가 냉부에서 언급. 2026 재유행</td>
 <td>좋은 것을 최상급으로 띄울 때</td>
 <td>실존 인물이지만 긍정 방향. <span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts/wdr9qx0lolx</td>
@@ -574,7 +588,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>원영적 사고 / 럭키비키</td>
 <td>나쁜 일도 "오히려 좋아"로 뒤집는 초긍정</td>
-<td>장원영, 2024</td>
+<td>[전반] 장원영, 2024</td>
 <td>망한 상황을 억지 긍정으로</td>
 <td><span class="t old">저무는 중</span></td>
 <td>https://maily.so/trendaword/posts/wdr9qx0lolx</td>
@@ -582,7 +596,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>엔믹스하다</td>
 <td>노래 중 갑자기 분위기가 확 바뀌는 것(엔믹스 곡 구성에서)</td>
-<td>엔믹스</td>
+<td>[팬덤:엔믹스] 엔믹스</td>
 <td>태도가 갑자기 바뀌는 동물·사람</td>
 <td><span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q</td>
@@ -590,7 +604,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>리센느 / 거제 야호</td>
 <td>2026년 가장 화제였던 걸그룹 중 하나. 멤버 고향(경주·수원·고양·거제) 밈, 원이의 경상도 사투리</td>
-<td>리센느</td>
+<td>[팬덤:리센느] 리센느</td>
 <td>지역 드립, 사투리</td>
 <td><span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q ;  리센느 원이·제나 쇼츠</td>
@@ -598,7 +612,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>에이티즈 최산 / 북부대공</td>
 <td>최산의 강한 이미지 별명. BAD 챌린지</td>
-<td>에이티즈</td>
+<td>[팬덤:에이티즈] [여성 다수] 에이티즈</td>
 <td>"북부대공 포스" 가진 동물</td>
 <td><span class="t ok">현역</span> [미확인 세부]</td>
 <td></td>
@@ -606,7 +620,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>CORTIS / 영크크</td>
 <td>2025 데뷔 보이그룹 코르티스, "영 크리에이터 크루"를 줄인 말. 곡 가사가 "모르면 그냥 느끼는 거야" 밈</td>
-<td>빅히트</td>
+<td>[팬덤:코르티스] 빅히트</td>
 <td>이해 안 되는 장면에 "모르면 그냥 느끼는 거야"</td>
 <td><span class="t ok">현역</span> [미확인 세부]</td>
 <td>쇼츠 제목</td>
@@ -614,7 +628,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>APT.(아파트)</td>
 <td>로제·브루노 마스 곡(2024). "아파트 아파트" 술게임</td>
-<td>로제</td>
+<td>[전반] 로제</td>
 <td>아파트 단지 사진, 반복 리듬</td>
 <td><span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span></td>
@@ -622,7 +636,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>Golden</td>
 <td>케데헌 OST. 고음 커버 유행</td>
-<td>헌트릭스</td>
+<td>[전반] 헌트릭스</td>
 <td>고음 지르는 동물</td>
 <td><span class="t ok">스테디</span></td>
 <td>https://www.allurekorea.com/?p=302111</td>
@@ -630,7 +644,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>매끈매끈하다 매끈매끈한</td>
 <td>형용사를 리듬으로 반복하는 암기송. "OO하다 OO한" 변형</td>
-<td>프랑스 출신 안무가 카니, 2025년 11월(수능 금지곡)</td>
+<td>[10대~20대 초] 프랑스 출신 안무가 카니, 2025년 11월(수능 금지곡)</td>
 <td>사진 속 성질을 노래처럼 반복</td>
 <td><span class="t ok">현역</span></td>
 <td>https://gogumafarm.kr/2025년엔-아주-많은-밈이-잇엇슨-올해를-뒤흔든-밈-총/</td>
@@ -638,7 +652,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>골반통신 / 골반이 안 멈춰</td>
 <td>슬퍼도 골반 춤이 안 멈추는 설정극. AOA "짧은 치마" 역주행</td>
-<td>크리에이터 퐁귀, 2025 4분기</td>
+<td>[10대~20대 초] 크리에이터 퐁귀, 2025 4분기</td>
 <td>몸이 맘대로 움직이는 동물, 상황과 안 맞는 신남</td>
 <td>약간 선정적 뉘앙스. <span class="t old">저무는 중</span></td>
 <td>https://boantoktok.kr/2025%EB%85%84-%EC%98%AC%ED%95%B4%EC%9D%98-%EB%B0%88%EC%9C%A0%ED%96%89-%EC%B4%9D%EA%B2%B0%EC%82%B0/</td>
@@ -646,7 +660,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>이건 첫 번째 레슨</td>
 <td>유노윤호 "Thank U" 역주행. 진지한 인생 레슨 패러디</td>
-<td>룩삼 영상에서 재조명, 2025</td>
+<td>[범위 미확인] 룩삼 영상에서 재조명, 2025</td>
 <td>동물이 다른 동물을 훈계하는 장면</td>
 <td><span class="t old">저무는 중</span></td>
 <td>https://gogumafarm.kr/2025년엔-아주-많은-밈이-잇엇슨-올해를-뒤흔든-밈-총/</td>
@@ -654,7 +668,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>나니가스키</td>
 <td>러브라이브 유닛 곡. "뭐가 좋아?" 묻고 "너"라고 답함</td>
-<td>틱톡 챌린지, 2025</td>
+<td>[10대~20대 초] 틱톡 챌린지, 2025</td>
 <td>간식보다 주인을 고르는 강아지</td>
 <td><span class="t old">저무는 중</span></td>
 <td>위와 같음</td>
@@ -662,7 +676,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>괜찮아 딩딩딩</td>
 <td>"괜찮아"에 멜로디 붙인 긍정 밈</td>
-<td>인도네시아 방송 멘트→베트남 곡, 2025</td>
+<td>[10대~20대 초] 인도네시아 방송 멘트→베트남 곡, 2025</td>
 <td>망했는데 괜찮은 척</td>
 <td><span class="t old">저무는 중</span></td>
 <td>위와 같음</td>
@@ -670,7 +684,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>흑백요리사</td>
 <td>넷플릭스 요리 서바이벌. 시즌1(2024), 시즌2(2025년 12월~2026년 1월, 최강록 우승)</td>
-<td>넷플릭스</td>
+<td>[전반] 넷플릭스</td>
 <td>셰프 심사 말투 틀</td>
 <td><span class="t ok">현역</span></td>
 <td>https://www.mt.co.kr/entertainment/2026/01/16/2026011617257289154</td>
@@ -678,7 +692,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>이븐하게 / 익힘 정도</td>
 <td>안성재 심사위원의 "이븐하게 익지 않았어요"</td>
-<td>흑백요리사 1</td>
+<td>[전반] 흑백요리사 1</td>
 <td>무엇이든 심사("잠이 이븐하게 안 들었어요")</td>
 <td><span class="t ok">스테디</span></td>
 <td>https://www.gqkorea.co.kr/?p=303055</td>
@@ -686,7 +700,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>나야, 들기름 / 나야 재도전</td>
 <td>최강록 셰프의 담담한 자기소개. 시즌2에서 "나야 재도전"으로 변주</td>
-<td>흑백요리사 1·2</td>
+<td>[전반] 흑백요리사 1·2</td>
 <td>"나야, OO" 틀로 주인공 소개</td>
 <td><span class="t ok">현역</span></td>
 <td>https://v.daum.net/v/04G2dpUloL</td>
@@ -694,7 +708,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>냉부(냉장고를 부탁해)</td>
 <td>셰프 대결 예능 재개. 손종원·김풍·윤남노 등</td>
-<td>JTBC</td>
+<td>[전반] JTBC</td>
 <td>셰프 캐릭터 빌림(김풍 = 뇌절 요리, 손종원 = 계획형)</td>
 <td><span class="t ok">현역</span></td>
 <td></td>
@@ -702,7 +716,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>제이미맘 / 돈두댓</td>
 <td>이수지의 대치동 극성 엄마 패러디. 반존대 + 영어 발음</td>
-<td>유튜브 "핫이슈지", 2025</td>
+<td>[전반] 유튜브 "핫이슈지", 2025</td>
 <td>극성 교육, 명품 패딩, "제이미야~" 말투</td>
 <td>실제 인물 조롱으로 번진 적 있음. 캐릭터만 쓰기. <span class="t old">저무는 중</span></td>
 <td>https://www.allurekorea.com/?p=283900</td>
@@ -710,7 +724,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>숏박스</td>
 <td>김원훈·조진세·엄지윤 스케치코미디. 구독자 수백만</td>
-<td>유튜브</td>
+<td>[전반] 유튜브</td>
 <td>현실 고증 콩트 틀("숏박스에 나올 법한")</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -718,7 +732,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>폐급 / 조진세 폐급 연기</td>
 <td>군대에서 쓸모없는 병사. 조진세 캐릭터</td>
-<td>숏박스</td>
+<td>[전반] 숏박스</td>
 <td>일 못하면서 당당한 동물</td>
 <td>군대 비하 약간. <span class="t ok">스테디</span></td>
 <td></td>
@@ -726,7 +740,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>메코클</td>
 <td>메타코미디 클럽. 스탠드업·코미디 공연</td>
-<td>메타코미디</td>
+<td>[범위 미확인] 메타코미디</td>
 <td>공연장 무대 틀</td>
 <td><span class="t ok">현역</span></td>
 <td></td>
@@ -734,7 +748,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>피식대학</td>
 <td>코미디 유튜브. 2024 논란 뒤 영향력 약해짐</td>
-<td>유튜브</td>
+<td>[전반] 유튜브</td>
 <td>옛 캐릭터 회상</td>
 <td><span class="t old">저무는 중</span></td>
 <td>"근본이었는데"</td>
@@ -742,7 +756,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>솔로지옥 / 나 최미나수예요</td>
 <td>"내가 누군데, 나 최미나수예요". 자기 이름 넣어 당당함 표현</td>
-<td>넷플릭스 솔로지옥5, 2026 초</td>
+<td>[여성 다수] 넷플릭스 솔로지옥5, 2026 초</td>
 <td>"내가 누군데, 나 OO예요" 틀</td>
 <td>실존 출연자, 비꼬지 않기. <span class="t ok">현역</span></td>
 <td>https://brunch.co.kr/@mobiinside/7117</td>
@@ -750,7 +764,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>위아원 처하자</td>
 <td>"OO 처하자" = 몰입하자. 엑소 카이 발언으로 2차 확산</td>
-<td>X, 집대성, 2026 초</td>
+<td>[팬덤:빅뱅] X, 집대성, 2026 초</td>
 <td>"두쫀쿠 오픈런 처하자"</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -758,7 +772,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>좋~다!</td>
 <td>리듬 넣은 손동작 감탄</td>
-<td>김해준 "낭만부부" 모란시장 편 회장님, 2026 첫 밈</td>
+<td>[범위 미확인] 김해준 "낭만부부" 모란시장 편 회장님, 2026 첫 밈</td>
 <td>만족한 동물 표정</td>
 <td><span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -766,15 +780,15 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>운동 많이 된다 / 스트레스 많이 받을 거야</td>
 <td>김동현의 담담한 말투</td>
-<td>유튜브 "매미킴"</td>
+<td>[범위 미확인] 유튜브 "매미킴"</td>
 <td>"OO 많이 된다"</td>
-<td>[현역 초입]</td>
+<td><span class="t ok">현역 초입</span></td>
 <td>위와 같음</td>
 </tr>
 <tr>
 <td>윤정아 윤정아 / 왜요쌤</td>
 <td>이름 부르고 꾸짖음에 대답하는 노래 챌린지</td>
-<td>정이랑 채널 피아노학원 설정→초등학생 릴스, 2026</td>
+<td>[10대~20대 초] 정이랑 채널 피아노학원 설정→초등학생 릴스, 2026</td>
 <td>이름 바꿔 혼나는 장면</td>
 <td><span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -782,7 +796,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>대유쾌마운틴</td>
 <td>"불쾌한 골짜기"를 뒤집은 말. 너무 어이없어서 웃긴 상태</td>
-<td>커뮤니티·쇼츠 댓글</td>
+<td>[커뮤:쇼츠 댓글] 커뮤니티·쇼츠 댓글</td>
 <td>이상한데 웃긴 합성·동물</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td></td>
@@ -790,7 +804,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>웃참</td>
 <td>웃음 참기 (챌린지)</td>
-<td>쇼츠·인방</td>
+<td>[전반] 쇼츠·인방</td>
 <td>"웃참 실패"</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -798,7 +812,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>하찮다 / 하찮음</td>
 <td>작고 별것 아닌데 귀여움</td>
-<td>동물 쇼츠 댓글</td>
+<td>[전반] 동물 쇼츠 댓글</td>
 <td>작은 동물이 위협하는 장면</td>
 <td>무해. <span class="t ok">스테디</span></td>
 <td>16회</td>
@@ -823,7 +837,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>침착맨</td>
 <td>이말년. 인방·유튜브 대표 인물</td>
-<td>유튜브</td>
+<td>[남성 다수] 유튜브</td>
 <td>무기력한 표정 짤</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -831,7 +845,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>랄로</td>
 <td>롤 스트리머. "티~원" 네임콜 원조</td>
-<td>치지직</td>
+<td>[남성 다수] [게이머] 치지직</td>
 <td>네임콜 말투</td>
 <td><span class="t ok">현역</span></td>
 <td>2-1 "티~원" 출처</td>
@@ -839,7 +853,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>치지직 / 숲(SOOP)</td>
 <td>국내 인방 플랫폼 (트위치 철수 뒤)</td>
-<td>네이버 / 옛 아프리카TV</td>
+<td>[남성 다수] 네이버 / 옛 아프리카TV</td>
 <td>"방송 켰다", "도네"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -847,7 +861,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>도네</td>
 <td>후원 메시지</td>
-<td>인방</td>
+<td>[남성 다수] 인방</td>
 <td>"도네 받은 리액션"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -855,7 +869,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>클립 / 킹받는 클립</td>
 <td>방송 하이라이트 조각</td>
-<td>인방</td>
+<td>[남성 다수] 인방</td>
 <td>"이 장면 클립 따야 함"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -863,7 +877,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>샤갈 / 쌰갈</td>
 <td>어이없고 당황스러울 때. 기분 나쁠 때 "샤갈", 좋을 때 "야르"</td>
-<td>유튜브 "여단오" 채널 말버릇, 2026</td>
+<td>[범위 미확인] 유튜브 "여단오" 채널 말버릇, 2026</td>
 <td>황당한 표정에 한 단어로</td>
 <td>욕설 연상 소리. 수위 중간. <span class="t ok">현역</span></td>
 <td>https://v.daum.net/v/20260502160116660</td>
@@ -871,7 +885,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>야르</td>
 <td>좋다·신난다·나이스. 2026 언급량 상위</td>
-<td>유래 여러 설(오래된 말)</td>
+<td>[남성 다수] 유래 여러 설(오래된 말)</td>
 <td>신난 동물에 "야르~"</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>https://www.wikitree.co.kr/articles/1162963 , https://www.careet.net/2017</td>
@@ -879,7 +893,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>알고리즘에 나타나기로 마음먹음</td>
 <td>"이제 나 좀 봐 줘" 절실함</td>
-<td>유튜버 차시아 영상, 2025</td>
+<td>[범위 미확인] 유튜버 차시아 영상, 2025</td>
 <td>카메라 앞에 들이미는 동물</td>
 <td><span class="t old">저무는 중</span></td>
 <td>https://gogumafarm.kr/2025년엔-아주-많은-밈이-잇엇슨-올해를-뒤흔든-밈-총/</td>
@@ -887,7 +901,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>허거덩거덩스</td>
 <td>"허거덩"보다 과장된 놀람</td>
-<td>인스타 계정 짤</td>
+<td>[10대~20대 초] 인스타 계정 짤</td>
 <td>놀란 표정</td>
 <td><span class="t old">저무는 중</span></td>
 <td>위와 같음</td>
@@ -895,7 +909,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>장투교 / 최병욱 전도사</td>
 <td>주식 장기투자를 종교처럼 설교하는 부캐</td>
-<td>개그맨 정승우 부캐, 2026</td>
+<td>[범위 미확인] 개그맨 정승우 부캐, 2026</td>
 <td>버티는 것을 신앙처럼</td>
 <td><span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q</td>
@@ -903,7 +917,7 @@ a{color:var(--q);word-break:break-all}
 </tbody>
 </table>
 <hr />
-<h2>6. 신조어·줄임말 (41)</h2>
+<h2>6. 신조어·줄임말 (44)</h2>
 <h3>6-1. 2025~2026 신조어</h3>
 <table>
 <thead>
@@ -920,15 +934,31 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>밤티</td>
 <td>못생김·별로임. 지금은 "못생겼다"보다 부드럽고 자조적</td>
-<td>게임 라인플레이 아바타 "밤티" 캡처, 고무짜기 밈 용어</td>
+<td>[10대~20대 초] 게임 라인플레이 아바타 "밤티" 캡처, 고무짜기 밈 용어</td>
 <td>망한 결과물("밤티 케이크"). 남 외모보다 사물·자기에게</td>
 <td>사람 외모에 쓰면 무례. <span class="t ok">현역</span></td>
 <td>https://v.daum.net/v/20260502160116660 , https://boantoktok.kr/2025%EB%85%84-%EC%98%AC%ED%95%B4%EC%9D%98-%EB%B0%88%EC%9C%A0%ED%96%89-%EC%B4%9D%EA%B2%B0%EC%82%B0/</td>
 </tr>
 <tr>
+<td>영크크</td>
+<td>요즘 감성을 잘 따라가는 사람·문화 ("Young Creator Crew" 줄임)</td>
+<td>[전반][10대~20대 초] 보이그룹 코르티스(CORTIS) 곡 'YOUNGCREATORCREW'에서 2026년 퍼짐</td>
+<td>"이 편집 감성 완전 영크크네"</td>
+<td><span class="t ok">현역</span></td>
+<td>https://jab-guyver.co.kr/7461?category=814710 , https://v.daum.net/v/XD5dikOcGZ</td>
+</tr>
+<tr>
+<td>늙크크 (늘크크, 올크크)</td>
+<td>유행에 뒤처지거나 옛 감성인 사람. 나이와 무관, 주로 자조. 올크크·늘크크는 순화형</td>
+<td>[전반] 영크크의 반대말로 2026년 9월 무렵 퍼짐. "늙크크 말투" 체크 목록(몇 개 쓰면 늙크크) 놀이</td>
+<td>자기 비하 ("릴스 너무 빨라서 정신없다, 역시 늙크크"). 남에게 쓰면 놀림</td>
+<td><span class="t ok">현역</span>. 원래 어감이 세서 가수 측이 "올크크"로 고쳐 불렀다는 말도 있음</td>
+<td>https://maily.so/trendaword/posts/8mo56y77r9p , https://www.instiz.net/pt/7902029?page=-6 , https://www.yugacrew.com/yugawiki/%EB%8A%99%ED%81%AC%ED%81%AC</td>
+</tr>
+<tr>
 <td>아자스</td>
 <td>고마워 (아리가토 고자이마스 줄임)</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td>받았을 때 짧게</td>
 <td><span class="t ok">현역</span></td>
 <td>https://v.daum.net/v/20260502160116660</td>
@@ -936,7 +966,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>난리자베스 / 할렐야루</td>
 <td>"난리 났다"를 늘인 말 / 신날 때 감탄</td>
-<td>2026년 1월 유행어</td>
+<td>[범위 미확인] 2026년 1월 유행어</td>
 <td>소동 장면</td>
 <td><span class="t ok">현역</span></td>
 <td>https://www.jobplanet.co.kr/contents/news-7958</td>
@@ -944,7 +974,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>늙크크</td>
 <td>나이 든 사람이 쓰는 웃음 표현을 가리키는 말</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td>자조("내 ㅋㅋ가 늙크크임")</td>
 <td><span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -952,7 +982,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>놀기신청</td>
 <td>귀여운 동물·최애가 동그란 눈으로 볼 때</td>
-<td>X 게시물, 2026</td>
+<td>[범위 미확인] X 게시물, 2026</td>
 <td>동그란 눈 동물 사진에 딱 맞음</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -960,7 +990,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>라을라</td>
 <td>졸릴 때. 하품하다 나온 소리</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td>졸린 동물</td>
 <td><span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q</td>
@@ -968,7 +998,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>책없쾌</td>
 <td>책임 없는 쾌락. 조카·남의 강아지 귀여움을 누릴 때</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td>남의 집 동물 사진</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -976,7 +1006,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>동결건조</td>
 <td>엄마를 그대로 보존하고 싶다는 애정 표현</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td>가족 사진</td>
 <td><span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -984,7 +1014,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>67(식스세븐)</td>
 <td>손을 위아래로 흔드는 동작 밈. 의미 없음이 핵심</td>
-<td>미국 10대발, 2025~2026</td>
+<td>[10대~20대 초] 미국 10대발, 2025~2026</td>
 <td>양손 저울질하는 포즈</td>
 <td><span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -992,7 +1022,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>닌자 하이야</td>
 <td>끝없는 생각을 끊는 "마법의 단어"</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td>고민 많은 표정</td>
 <td><span class="t ok">현역</span> [미확인 세부]</td>
 <td>위와 같음</td>
@@ -1000,7 +1030,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>부라</td>
 <td>귀여움을 숨길 수 없음</td>
-<td>Trend A Word #632, 2026년 10월</td>
+<td>[범위 미확인] Trend A Word #632, 2026년 10월</td>
 <td>[미확인 세부]</td>
 <td><span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts</td>
@@ -1008,9 +1038,9 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>빼난지원금</td>
 <td>빼빼로 못 받은 사람에게 주는 가상 지원금</td>
-<td>초등학생 영상, 2026년 11월</td>
+<td>[10대~20대 초] 초등학생 영상, 2026년 11월</td>
 <td>시즌 한정(11월)</td>
-<td>[현역, 계절]</td>
+<td><span class="t ok">현역, 계절</span></td>
 <td>위와 같음</td>
 </tr>
 <tr>
@@ -1024,7 +1054,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>맥싱 / 모깅 / 낫싱맥싱</td>
 <td>~를 극대화함 / 외모로 눌러버림 / 아무것도 안 하기 극대화</td>
-<td>영미권 2026 올해의 단어</td>
+<td>[범위 미확인] 영미권 2026 올해의 단어</td>
 <td>"잠맥싱", "낫싱맥싱 중인 고양이"</td>
 <td>모깅은 외모 서열 커뮤니티 출신, 조심. <span class="t ok">현역</span></td>
 <td>https://www.jobplanet.co.kr/contents/news-7958 (검색 요약)</td>
@@ -1032,7 +1062,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>전업자녀</td>
 <td>부모와 살며 가사를 맡는 무직 자녀</td>
-<td>중국발, 2026 국내 밈화</td>
+<td>[전반] 중국발, 2026 국내 밈화</td>
 <td>집안일하는 반려동물</td>
 <td>취업난 자조. 남 조롱 금지. <span class="t ok">현역</span></td>
 <td>https://www.careet.net/2017</td>
@@ -1040,7 +1070,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>쉬었음 청년 / OO했음 청년</td>
 <td>통계 용어가 밈화. "놀았음 청년", "먹았음 청년"</td>
-<td>2026</td>
+<td>[전반] 2026</td>
 <td>누워 있는 동물 = 쉬었음</td>
 <td>자조만. <span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -1048,7 +1078,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>캥 / 유료캥 / 블루투스캥</td>
 <td>캥거루족 / 생활비 내는 캥 / 독립했지만 지원받는 캥</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td>엄마 품 동물</td>
 <td>자조. <span class="t ok">현역</span></td>
 <td>위와 같음</td>
@@ -1056,7 +1086,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>에겐 / 테토 (에겐남·테토녀 등)</td>
 <td>에스트로겐형(섬세)·테스토스테론형(직진) 성격 분류 밈</td>
-<td>2021 블로그 발, 2025 대유행</td>
+<td>[전반] 2021 블로그 발, 2025 대유행</td>
 <td>동물 성격 판정("테토 고양이")</td>
 <td>성별 고정관념 논쟁. 가볍게만. <span class="t old">저무는 중</span></td>
 <td>https://v.daum.net/v/20250520054802033</td>
@@ -1064,7 +1094,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>영포티</td>
 <td>원래 젊게 사는 40대. 2025엔 "젊은 척하는 중년" 조롱어</td>
-<td>2025 AI 캐리커처 밈</td>
+<td>[전반] 2025 AI 캐리커처 밈</td>
 <td>생성기는 쓰지 않음</td>
 <td>세대 혐오 논란. [피함 권장]</td>
 <td>https://weekly.khan.co.kr/article/202511030600011</td>
@@ -1072,7 +1102,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>추구미</td>
 <td>추구하는 미(이미지)</td>
-<td>2024~</td>
+<td>[여성 다수] 2024~</td>
 <td>"내 추구미 vs 현실"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span>;  1회</td>
@@ -1080,7 +1110,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>아보하</td>
 <td>아주 보통의 하루</td>
-<td>트렌드 코리아 2025 키워드</td>
+<td>[전반] 트렌드 코리아 2025 키워드</td>
 <td>평범한 일상 사진</td>
 <td><span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span></td>
@@ -1088,18 +1118,18 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>WOW 섹시 푸드</td>
 <td>맛있어 보이는 음식 감탄. 성적 의미 없음</td>
-<td>엔믹스 해원 발언, 2025</td>
+<td>[팬덤:엔믹스] 엔믹스 해원 발언, 2025</td>
 <td>음식 사진</td>
 <td><span class="t old">저무는 중</span></td>
 <td>https://gogumafarm.kr/2025년엔-아주-많은-밈이-잇엇슨-올해를-뒤흔든-밈-총/</td>
 </tr>
 <tr>
 <td>L을 가져가</td>
-<td>챌린지 참여자 찾기 표현</td>
-<td>2026년 10월</td>
-<td>[미확인 세부]</td>
-<td><span class="t ok">현역</span></td>
-<td>https://maily.so/trendaword/posts</td>
+<td>영어 슬랭 "Take the L"(L = Loss, 패배 인정해)을 그대로 직역한 말. 지고도 우기는 상대에게 "졌으면 인정해". 이마에 손으로 L자를 대고 뛰는 동작이 붙음. 반대는 "W를 가져가"</td>
+<td>[10대~20대 초] [전반] 영어권 포트나이트 이모트(그리즈만 골 세리머니로도 유명) → 2026년 8월쯤 국내 숏폼·커뮤니티</td>
+<td>어색한 번역투가 재미의 핵심. 진 쪽 동물(간식 뺏긴 개) = "L을 가져가", 이긴 쪽 = "W 가져감"</td>
+<td>무해. 본인 확인 "유행했음". <span class="t ok">현역</span></td>
+<td>https://www.careet.net/2008 , https://www.instablank.com/meme/223 , https://www.jjalbang.today/jjalstoryview/179</td>
 </tr>
 </tbody>
 </table>
@@ -1119,7 +1149,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>킹받네</td>
 <td>열받네 (킹=강조)</td>
-<td>2021~</td>
+<td>[전반] 2021~</td>
 <td>얄미운 동물 표정</td>
 <td><span class="t ok">스테디</span></td>
 <td>14회</td>
@@ -1127,7 +1157,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>레전드</td>
 <td>전설급</td>
-<td>오래됨</td>
+<td>[전반] 오래됨</td>
 <td>범용</td>
 <td><span class="t ok">스테디</span></td>
 <td>42회</td>
@@ -1135,7 +1165,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>찐</td>
 <td>진짜</td>
-<td>오래됨</td>
+<td>[전반] 오래됨</td>
 <td>"찐 연기자 앵무새"</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1143,7 +1173,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>ㄹㅇ / ㅇㅈ / ㅇㅈㄹ</td>
 <td>리얼 / 인정 / 이 지랄</td>
-<td>커뮤니티</td>
+<td>[전반] 커뮤니티</td>
 <td>ㅇㅈㄹ = 남의 행동 인용 뒤 붙임</td>
 <td>ㅇㅈㄹ은 거친 편. <span class="t ok">스테디</span></td>
 <td>ㄹㅇ 104회</td>
@@ -1151,7 +1181,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>개~ (개웃김, 개추)</td>
 <td>강조 접두사</td>
-<td>커뮤니티</td>
+<td>[전반] 커뮤니티</td>
 <td>"개추" = 동의</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1159,7 +1189,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>~했으면 개추</td>
 <td>"~했으면 추천 눌러" 공감 모집 틀</td>
-<td>디시</td>
+<td>[커뮤:디시·에펨] [남성 다수] 디시</td>
 <td>공감 유도</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1167,7 +1197,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>국룰</td>
 <td>국민 룰, 당연한 관습</td>
-<td>2019~</td>
+<td>[전반] 2019~</td>
 <td>"고양이 박스 국룰"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span>;  쇼츠 제목</td>
@@ -1175,7 +1205,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>갓생</td>
 <td>부지런한 삶</td>
-<td>2021~</td>
+<td>[전반] 2021~</td>
 <td>부지런한 동물</td>
 <td><span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span></td>
@@ -1183,7 +1213,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>오히려 좋아</td>
 <td>나쁜 일을 긍정</td>
-<td>2021~</td>
+<td>[전반] 2021~</td>
 <td>역전</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1191,7 +1221,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>알잘딱깔센</td>
 <td>알아서 잘 딱 깔끔하고 센스 있게</td>
-<td>2021~</td>
+<td>[전반] 2021~</td>
 <td></td>
 <td><span class="t old">아재 위험</span></td>
 <td><span class="t q">기억</span></td>
@@ -1199,7 +1229,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>중꺾마</td>
 <td>중요한 건 꺾이지 않는 마음 (2022 데프트)</td>
-<td>롤드컵 2022</td>
+<td>[전반] 롤드컵 2022</td>
 <td></td>
 <td><span class="t old">아재 위험</span></td>
 <td><span class="t q">기억</span></td>
@@ -1207,7 +1237,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>어쩔티비 / 저쩔티비</td>
 <td>어쩌라고</td>
-<td>2021 초등학생</td>
+<td>[전반] 2021 초등학생</td>
 <td>일부러 낡은 느낌일 때만</td>
 <td><span class="t old">아재 위험</span></td>
 <td><span class="t q">기억</span></td>
@@ -1215,7 +1245,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>무야호</td>
 <td>무한도전 알래스카</td>
-<td>2021 재유행</td>
+<td>[전반] 2021 재유행</td>
 <td></td>
 <td><span class="t old">아재 위험</span></td>
 <td><span class="t q">기억</span></td>
@@ -1223,7 +1253,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>너 T야? / T발</td>
 <td>MBTI 사고형 놀림</td>
-<td>2023</td>
+<td>[전반] 2023</td>
 <td>무감정 동물</td>
 <td>T발은 욕설 연상. <span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span>;  "F랑 친구 끊기는 방법"</td>
@@ -1231,7 +1261,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>회피형</td>
 <td>갈등을 피하는 애착 유형</td>
-<td>2024~</td>
+<td>[전반] 2024~</td>
 <td>숨는 동물</td>
 <td><span class="t ok">스테디</span></td>
 <td>쇼츠 제목</td>
@@ -1239,7 +1269,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>도파민 / 도파민 터진다</td>
 <td>자극</td>
-<td>2023~</td>
+<td>[전반] 2023~</td>
 <td>자극적 장면</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1247,7 +1277,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>뇌절</td>
 <td>같은 드립을 계속해 질림</td>
-<td>커뮤니티</td>
+<td>[전반] 커뮤니티</td>
 <td>자기 반성 메타("뇌절 ㅈㅅ")</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1255,7 +1285,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>저메추 / 점메추</td>
 <td>저녁·점심 메뉴 추천</td>
-<td>오래됨</td>
+<td>[전반] 오래됨</td>
 <td></td>
 <td><span class="t ok">스테디</span></td>
 <td>https://www.jobplanet.co.kr/contents/news-7958</td>
@@ -1263,7 +1293,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>내돈내산</td>
 <td>내 돈 주고 내가 산</td>
-<td>오래됨</td>
+<td>[전반] 오래됨</td>
 <td>광고 아님 강조</td>
 <td><span class="t ok">스테디</span></td>
 <td>위와 같음</td>
@@ -1288,7 +1318,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>~jpg / ~.jpg</td>
 <td>짤 제목 끝에 붙이는 표지("근황.jpg")</td>
-<td>디시·에펨·웃대</td>
+<td>[커뮤:디시·에펨] [남성 다수] 디시·에펨·웃대</td>
 <td>제목 자체를 커뮤니티 글처럼</td>
 <td><span class="t ok">스테디</span></td>
 <td>jpg 51회</td>
@@ -1296,7 +1326,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>근황</td>
 <td>"요즘 상태"를 보고하는 틀</td>
-<td>커뮤니티</td>
+<td>[전반] 커뮤니티</td>
 <td>"OO 근황.jpg"</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1304,7 +1334,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>특</td>
 <td>"OO 특: ~함" 일반화 틀</td>
-<td>커뮤니티·쇼츠</td>
+<td>[전반] 커뮤니티·쇼츠</td>
 <td>집단 특징 묶기</td>
 <td>음슴체가 따라붙음. 화면 문구에는 니다체 규칙과 충돌</td>
 <td>"독일 혼탕 특"</td>
@@ -1312,7 +1342,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>ㄷㄷ</td>
 <td>덜덜, 놀람·두려움</td>
-<td>에펨·디시</td>
+<td>[남성 다수] 에펨·디시</td>
 <td>제목 끝</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1320,7 +1350,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>싱글벙글 / 훈훈 / 처참 + 상황</td>
 <td>커뮤니티 짤 제목 앞머리 형용</td>
-<td>에펨·디시</td>
+<td>[커뮤:에펨·디시] [남성 다수] 에펨·디시</td>
 <td>"싱글벙글 OO"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1328,7 +1358,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>덬 / ~하는 덬</td>
 <td>더쿠 이용자</td>
-<td>더쿠</td>
+<td>[커뮤:더쿠] [여성 다수] 더쿠</td>
 <td>"고양이 키우는 덬"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1336,7 +1366,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>미쳤나봐 / 미친ㅋㅋ</td>
 <td>감탄</td>
-<td>더쿠·인스타</td>
+<td>[여성 다수] 더쿠·인스타</td>
 <td>범용</td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1344,7 +1374,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>@친구 태그 / 이거 완전 너임</td>
 <td>인스타 공유 문법</td>
-<td>인스타</td>
+<td>[전반] 인스타</td>
 <td>"이거 너잖아" 틀</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1352,7 +1382,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>저장각 / 박제</td>
 <td>저장해 둘 만함 / 영원히 남김</td>
-<td>인스타·커뮤니티</td>
+<td>[전반] 인스타·커뮤니티</td>
 <td></td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1360,7 +1390,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>펨창 / 디시인 / 더쿠</td>
 <td>각 커뮤니티 이용자 자칭</td>
-<td>각 커뮤니티</td>
+<td>[전반] 각 커뮤니티</td>
 <td>자조</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1368,7 +1398,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>주작</td>
 <td>조작</td>
-<td>커뮤니티</td>
+<td>[전반] 커뮤니티</td>
 <td>"주작 아님"</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1388,8 +1418,13 @@ a{color:var(--q);word-break:break-all}
 <tbody>
 <tr>
 <td>티~원 (조롱 맥락), 영포티</td>
-<td>팀 비하 논란·세대 혐오 논란</td>
+<td>[게이머] 팀 비하 논란·세대 혐오 논란</td>
 <td>[피함 권장]</td>
+</tr>
+<tr>
+<td>존나 / 시발 / ㅅㅂ</td>
+<td>[전반] 욕설. 친구끼리·댓글에서는 흔하고 웃음 강조로도 씀 (본인: "욕도 웃길 때가 있고"). 수위 1이라 맥락이 받쳐 줄 때만, 화면 안내 문구에는 쓰지 않음</td>
+<td><span class="t ok">현역</span> 수위 1</td>
 </tr>
 </tbody>
 </table>
@@ -1410,7 +1445,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>두쫀쿠</td>
 <td>두바이 쫀득 쿠키. 카다이프+피스타치오 속을 마시멜로 쫀득쿠키 반죽으로 감싸 코코아를 굴린 한국식 디저트. 개당 6천~1만 원 넘어도 오픈런·품절</td>
-<td>2025 말~2026 초 대유행, 연예인 인증</td>
+<td>[전반] 2025 말~2026 초 대유행, 연예인 인증</td>
 <td>동그랗고 초록 단면 있는 것, 오픈런 줄, 비싼 디저트 비유. 🧆(팔라펠) 이모지가 두쫀쿠로 쓰임</td>
 <td>무해. 2026년 2~3월 정점 뒤 하락. <span class="t old">저무는 중</span></td>
 <td>https://www.khan.co.kr/article/202601121003001 , https://v.daum.net/v/WHOHEiKpW9</td>
@@ -1418,7 +1453,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>두바이 OO</td>
 <td>"두바이"가 불닭처럼 메뉴 접두사가 됨(두바이 초코 붕어빵, 두바이 쫀득 김밥)</td>
-<td>2025~2026</td>
+<td>[전반] 2025~2026</td>
 <td>아무거나 앞에 "두바이" 붙여 고급화</td>
 <td><span class="t old">저무는 중</span></td>
 <td>https://www.fnnews.com/listicle/dubai_chewy_cookies?page=5</td>
@@ -1426,15 +1461,15 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>버터떡 / 상하이 버터떡</td>
 <td>겉바속쫀 떡 디저트. 두쫀쿠 다음 유행, 확산 속도 3배</td>
-<td>중국 상하이 MZ발, 2026년 3~4월</td>
+<td>[여성 다수] 중국 상하이 MZ발, 2026년 3~4월</td>
 <td>"두쫀쿠 가고 버터떡 온다" 교체 구도</td>
-<td>[현역~저무는 중]</td>
+<td><span class="t ok">현역~저무는 중</span></td>
 <td>https://v.daum.net/v/20260310183452367 , https://www.newsis.com/view/NISX20260316_0003549544</td>
 </tr>
 <tr>
 <td>얼먹젤리</td>
 <td>얼려 먹는 젤리. 버터떡 다음 후보</td>
-<td>2026</td>
+<td>[10대~20대 초] 2026</td>
 <td></td>
 <td>[미확인 정도]</td>
 <td>https://www.openads.co.kr/content/contentDetail?contsId=18895</td>
@@ -1442,7 +1477,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>창억떡 / 피자설기 / 마늘쫑 비빔밥</td>
 <td>2026 유행 메뉴</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td></td>
 <td><span class="t ok">현역</span> [미확인 세부]</td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q</td>
@@ -1450,7 +1485,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>요아정</td>
 <td>요거트 아이스크림의 정석</td>
-<td>2024</td>
+<td>[전반] 2024</td>
 <td></td>
 <td><span class="t old">저무는 중</span></td>
 <td>https://maily.so/trendaword/posts/wdr9qx0lolx</td>
@@ -1458,7 +1493,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>탕후루</td>
 <td>2023 디저트 유행</td>
-<td>2023</td>
+<td>[전반] 2023</td>
 <td>일부러 지난 유행 비교</td>
 <td><span class="t old">아재 위험</span></td>
 <td>https://www.fnnews.com/listicle/dubai_chewy_cookies?page=5</td>
@@ -1466,7 +1501,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>오픈런</td>
 <td>문 열자마자 달려가 줄 섬</td>
-<td>명품→디저트→굿즈</td>
+<td>[전반] 명품→디저트→굿즈</td>
 <td>밥그릇 앞에 대기하는 동물 = 오픈런</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1474,7 +1509,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>왁뿌볼 / 말랑이 / 꺽캡</td>
 <td>왁스 부수기 스트레스볼 / 말랑 장난감 / 꺾는 키캡(뽀각 클릭커)</td>
-<td>2025~2026 손장난감 유행</td>
+<td>[10대~20대 초] 2025~2026 손장난감 유행</td>
 <td>찌그러지는 동물 얼굴</td>
 <td><span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q</td>
@@ -1482,7 +1517,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>고무짜기 / 덜익·완익·넘익</td>
 <td>고무 라텍스 짜는 릴스를 품평하는 놀이. 한국어 댓글 문화</td>
-<td>2025 4분기</td>
+<td>[10대~20대 초] 2025 4분기</td>
 <td>말랑한 것 품평("완익")</td>
 <td><span class="t old">저무는 중</span></td>
 <td>https://boantoktok.kr/2025%EB%85%84-%EC%98%AC%ED%95%B4%EC%9D%98-%EB%B0%88%EC%9C%A0%ED%96%89-%EC%B4%9D%EA%B2%B0%EC%82%B0/</td>
@@ -1490,7 +1525,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>AI 깐부</td>
 <td>젠슨 황·이재용·정의선이 깐부치킨에서 치맥 회동. 골든벨, "AI 깐부 세트" 출시</td>
-<td>2025-10-30</td>
+<td>[전반] 2025-10-30</td>
 <td>치킨집에 모인 거물, "깐부"(오징어게임)</td>
 <td>실존 인물이지만 우호적 밈. <span class="t old">저무는 중</span></td>
 <td>https://www.mt.co.kr/industry/2025/10/31/2025103020434790398</td>
@@ -1498,7 +1533,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>젠슨 황 AI 밈</td>
 <td>젠슨 황 얼굴 합성 AI 영상 유행</td>
-<td>2025~2026</td>
+<td>[남성 다수] 2025~2026</td>
 <td>생성기는 인물 합성 언급 피함</td>
 <td>일부 풍자 영상 논란. 주의</td>
 <td>쇼츠 제목</td>
@@ -1514,7 +1549,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>F1 / 레이싱 코어</td>
 <td>영화 "F1 더 무비"(2025) 이후 Z세대 F1 열풍</td>
-<td>2025 3분기</td>
+<td>[범위 미확인] 2025 3분기</td>
 <td>빠른 동물에 "피트 스톱"</td>
 <td><span class="t ok">스테디</span></td>
 <td>https://boantoktok.kr/2025%EB%85%84-%EC%98%AC%ED%95%B4%EC%9D%98-%EB%B0%88%EC%9C%A0%ED%96%89-%EC%B4%9D%EA%B2%B0%EC%82%B0/</td>
@@ -1522,7 +1557,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>QUEEN NEVER CRY</td>
 <td>우는 아기에게 "여왕은 울지 않아"</td>
-<td>네이버웹툰 "기자매", 2025 1분기</td>
+<td>[범위 미확인] 네이버웹툰 "기자매", 2025 1분기</td>
 <td>울음 참는 동물</td>
 <td><span class="t old">저무는 중</span></td>
 <td>위와 같음</td>
@@ -1530,7 +1565,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>곶감 챌린지</td>
 <td>초등학생 숏폼발 춤 챌린지. 엔믹스 참여</td>
-<td>2026년 11월</td>
+<td>[10대~20대 초] 2026년 11월</td>
 <td>계절(곶감 철)</td>
 <td><span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts</td>
@@ -1538,7 +1573,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>셋로그</td>
 <td>2026 대유행 앱</td>
-<td>2026</td>
+<td>[범위 미확인] 2026</td>
 <td>[미확인 세부]</td>
 <td><span class="t ok">현역</span></td>
 <td>https://maily.so/trendaword/posts/1gz2w6q4z3q</td>
@@ -1546,7 +1581,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>오징어 게임 / 깐부 / 무궁화 꽃이 피었습니다</td>
 <td>넷플릭스 드라마(시즌3 2025 완결)</td>
-<td>넷플릭스</td>
+<td>[전반] 넷플릭스</td>
 <td>얼음 땡 정지 동물, 초록 체육복</td>
 <td><span class="t ok">스테디</span></td>
 <td><span class="t q">기억</span></td>
@@ -1554,7 +1589,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>폭싹 속았수다</td>
 <td>넷플릭스 드라마(2025). 제주어 "수고하셨습니다"</td>
-<td>넷플릭스</td>
+<td>[전반] 넷플릭스</td>
 <td>고생한 사람·동물에게</td>
 <td><span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span></td>
@@ -1562,7 +1597,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>꽁꽁 얼어붙은 한강 위로 고양이가 걸어다닙니다</td>
 <td>뉴스 인터뷰 장면이 영어 교재 문장처럼 밈화</td>
-<td>2025 초</td>
+<td>[전반] 2025 초</td>
 <td>얼음 위 동물, 번역투 놀이</td>
 <td><span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span></td>
@@ -1570,7 +1605,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>AI 같다 / 이거 AI임?</td>
 <td>너무 완벽하거나 이상한 영상을 AI로 의심</td>
-<td>2025~2026 댓글 상용구</td>
+<td>[전반] 2025~2026 댓글 상용구</td>
 <td>진짜 사진을 "AI 아님" 강조, 반대로 이상한 사진</td>
 <td>무해. <span class="t ok">현역</span></td>
 <td>"이젠 왜 다 AI같냐"</td>
@@ -1578,7 +1613,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>지브리 프사</td>
 <td>챗GPT로 사진을 지브리풍으로 바꾸기</td>
-<td>2025년 3월</td>
+<td>[전반] 2025년 3월</td>
 <td></td>
 <td>저작권 논란. <span class="t old">저무는 중</span></td>
 <td><span class="t q">기억</span></td>
@@ -1586,7 +1621,7 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>알고리즘</td>
 <td>추천 피드. "알고리즘이 나를 여기로 데려옴"</td>
-<td>오래됨</td>
+<td>[전반] 오래됨</td>
 <td></td>
 <td><span class="t ok">스테디</span></td>
 <td></td>
@@ -1594,12 +1629,602 @@ a{color:var(--q);word-break:break-all}
 <tr>
 <td>하이킥 짤 / 무한도전 짤</td>
 <td>반복 소환되는 고전 예능 짤</td>
-<td>2000~2010년대</td>
+<td>[전반] 2000~2010년대</td>
 <td>상황 대응 짤 문법</td>
 <td><span class="t ok">스테디</span></td>
 <td>"재혼 뚫고 하이킥"</td>
 </tr>
 </tbody>
 </table>
-<hr /></main>
+<hr />
+<h2>9. 스포츠 (54)</h2>
+<blockquote>
+<p>확인 방법: 웹 검색과 기사 열람(2026-12-01). 나무위키·더위키는 직접 열람이 막혀 검색 결과 요약으로만 확인했습니다. 경기 용어처럼 사전에 있는 말은 따로 찾지 않고 <strong><span class="t q">기억</span></strong>으로 표시했습니다. e스포츠는 2장(게임)에 있습니다.
+실존 인물 밈이 많은 분야입니다. 0장의 [피함] 기준을 같이 봅니다. 실존 인물은 애정·중립 방향으로만 쓰고, 깎아내리는 별명은 [피함]입니다.
+스포츠 밈은 대체로 해외축구·야구를 보는 남성 집단에서 넓게 돌고, 그 밖에서는 잘 안 통합니다(본인 관찰). "누가 아는가" 표시를 꼭 봅니다.</p>
+</blockquote>
+<h3>9-1. 발롱도르와 "~도르" 파생</h3>
+<table>
+<thead>
+<tr>
+<th>단어</th>
+<th>뜻</th>
+<th>어디서/누가</th>
+<th>농담에서 쓰는 방식</th>
+<th>수위·현재성</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>발롱도르</td>
+<td>프랑스풋볼이 주는 올해의 축구 선수상. "황금 공". 2025 뎀벨레, 2026 해리 케인(생애 첫 수상)</td>
+<td>[해축/스포츠팬] 프랑스풋볼, 매년 가을 시상. 이름은 축구 안 보는 사람도 대체로 앎</td>
+<td>"올해 최고"를 과장할 때 시상식 틀째로 빌림. 금색 공 모양 물건, 트로피 든 자세</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td>https://www.newdaily.co.kr/site/data/html/2025/09/23/2025092300019.amp.html , https://www.wikitree.co.kr/articles/1169386</td>
+</tr>
+<tr>
+<td>~도르 (발롱도르 드립)</td>
+<td>아무 의미 없는 기록이나 칭호 뒤에 "도르"를 붙여 금메달급 상처럼 대접하는 말. 원래는 비꼬는 쓰임이 많음("그거 하나는 잘함")</td>
+<td>[해축/스포츠팬] [남성 다수] 해외축구 커뮤니티에서 시작해 축구 밖으로 퍼짐</td>
+<td>사소한 행동에 가짜 상 수여: "올해의 낮잠도르", "간식 기다리기도르 수상". 사진 속 동물이 별것 아닌 일에 진지할 때 시상 틀로</td>
+<td>대상이 동물·사물이면 무해. 실존 선수를 비꼬는 원래 쓰임은 피함. <span class="t ok">스테디</span></td>
+<td>https://namu.wiki/w/%EB%B0%9C%EB%A1%B1%EB%8F%84%EB%A5%B4%20%EB%93%9C%EB%A6%BD (검색 요약), https://thewiki.kr/w/%EB%B0%9C%EB%A1%B1%EB%8F%84%EB%A5%B4%20%EB%93%9C%EB%A6%BD</td>
+</tr>
+<tr>
+<td>기점도르</td>
+<td>팀이 잘 풀린 "기점"이라고 칭찬받는 선수를 비꼬는 ~도르</td>
+<td>[커뮤:해외축구 커뮤]</td>
+<td>비꼼 대신 형식만: 일의 시작점에 있던 고양이 = "기점도르"</td>
+<td>선수 비꼼이 원뜻이라 조심. [미확인 현재성]</td>
+<td>위 발롱도르 드립 문서(검색 요약)</td>
+</tr>
+<tr>
+<td>무관 / 무관의 제왕</td>
+<td>실력에 비해 트로피가 없는 선수(대표적으로 해리 케인)에게 붙던 꼬리표. 케인이 2026 발롱도르로 떼어냈다는 기사가 나옴</td>
+<td>[해축/스포츠팬] 팬, 언론</td>
+<td>늘 2등인 존재, 상 못 받는 동물. "드디어 무관 탈출"</td>
+<td>비꼼 방향은 피함, "탈출" 축하 방향은 무해. <span class="t old">저무는 중</span></td>
+<td>https://khan.co.kr/article/202610272027005 , https://isplus.com/article/view/isp202610270035</td>
+</tr>
+</tbody>
+</table>
+<h3>9-2. 해외축구 인물 밈</h3>
+<table>
+<thead>
+<tr>
+<th>단어</th>
+<th>뜻</th>
+<th>어디서/누가</th>
+<th>농담에서 쓰는 방식</th>
+<th>수위·현재성</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GOAT / 염소</td>
+<td>Greatest Of All Time. 역대 최고. 염소 이모지로 대신 쓰기도 함</td>
+<td>[전반] 원래 무하마드 알리 별칭, 축구에서 메시·호날두 논쟁으로 대중화</td>
+<td>진짜 염소 사진에 "진짜 GOAT", 별것 아닌 일 잘하는 동물에 "이 분야 GOAT"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td>https://www.koreajoongangdaily.com/bilingual-news/the-price-of-the-goat-kor/10322899</td>
+</tr>
+<tr>
+<td>메호대전</td>
+<td>메시 vs 호날두 누가 더 위대한가 논쟁. 2022 메시 월드컵 우승 뒤 일단락된 줄 알았다가 2026 월드컵 때 다시 화제</td>
+<td>[해축/스포츠팬] [남성 다수]</td>
+<td>끝나지 않는 둘 사이 비교: 고양이 두 마리 서열 = "메호대전". 승패를 정하지 않는 쪽이 안전</td>
+<td>팬덤 싸움 소재. 한쪽 깎기 피함. <span class="t ok">스테디</span></td>
+<td>https://isplus.com/article/view/isp202212190029 , https://osen.co.kr/article/G1112827939</td>
+</tr>
+<tr>
+<td>시우(Siuuu)</td>
+<td>호날두 득점 세리머니. 뛰어올라 공중에서 돌고 착지하며 "시우" 외침(포르투갈어로 "그래"). 2013 첫선</td>
+<td>[남성 다수] 호날두, 전 세계 따라 하기(결혼식 들러리까지)</td>
+<td>점프 후 착지 자세 동물, 뭔가 해내고 팔 벌린 순간에 "시우~"</td>
+<td>세리머니 따라 하기는 우호적 밈. <span class="t ok">스테디</span></td>
+<td>https://en.wikipedia.org/wiki/Siuuu , https://www.espn.com/soccer/story/43690266/</td>
+</tr>
+<tr>
+<td>[Web발신] 너는 나를 존중해야 한다</td>
+<td>2021년 12월 호날두가 자신을 비판한 안토니오 카사노에게 장문 문자 4통을 보내 "나는 돈도 많고 골도 더 넣었다, 너는 나를 존중해야 한다"고 했다는 일화. 에펨코리아에서 드립이 됐고, 스팸 장문 느낌을 살리려고 [Web발신]이 붙음</td>
+<td>[남성 다수] [커뮤:에펨] 해외축구 커뮤니티발, 남성 커뮤니티 전반으로</td>
+<td>형식 재사용: [Web발신] 머리말 + 딱딱한 번역투 요구문. 누가 메시만 칭찬해도 이 문자가 온다는 농담. 사진 활용: 무시당한 고양이가 보내는 문자 "[Web발신] 너는 나를 간식으로 존중하여야 한다"</td>
+<td>호날두를 깎는 방향이 아니라 "자존심 센 캐릭터" 애정 밈으로만. <span class="t ok">스테디</span></td>
+<td>https://namu.wiki/w/Web%20%EB%B0%9C%EC%8B%A0 (검색 요약), https://bbs.ruliweb.com/best/board/300143/read/74230928</td>
+</tr>
+<tr>
+<td>한반두</td>
+<td>한반도+호날두. 2022 카타르 월드컵 포르투갈전에서 호날두 등 맞고 굴절된 공이 김영권 골로 이어져 "한국을 도왔다"는 놀림</td>
+<td>[해축/스포츠팬] 국내 누리꾼, 합성 주민등록증 짤</td>
+<td>의도치 않게 남을 도와준 존재 = "한반두"</td>
+<td>놀림이 섞임. 형식만 빌리고 인물 비하 피함. <span class="t old">저무는 중</span></td>
+<td>https://mobile.newsis.com/view/NISX20221203_0002110225</td>
+</tr>
+<tr>
+<td>찰칵 세리머니</td>
+<td>손흥민 득점 세리머니. 두 손으로 카메라 모양을 만들어 눈에 댐("골 장면을 사진으로 남긴다"). 톰 홀랜드도 따라 함, 런던 벽화</td>
+<td>[전반] 손흥민, 토트넘(~2025)→LAFC</td>
+<td>두 앞발을 얼굴에 모은 동물 = "찰칵". 기념사진 찍는 순간</td>
+<td>우호적. <span class="t ok">스테디</span></td>
+<td>https://sports.khan.co.kr/article/202112041020003 , https://sports.khan.co.kr/article/202512101503003</td>
+</tr>
+<tr>
+<td>쏘니</td>
+<td>손흥민 애칭(Sonny). 해외 팬·동료가 부르는 이름</td>
+<td>[전반] 토트넘</td>
+<td>착하고 늘 웃는 존재</td>
+<td>우호적. <span class="t ok">스테디</span></td>
+<td>https://sports.khan.co.kr/article/202112041020003</td>
+</tr>
+</tbody>
+</table>
+<h3>9-3. 축구 용어 비유</h3>
+<table>
+<thead>
+<tr>
+<th>단어</th>
+<th>뜻</th>
+<th>어디서/누가</th>
+<th>농담에서 쓰는 방식</th>
+<th>수위·현재성</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>침대축구</td>
+<td>앞서는 팀이 일부러 쓰러지고 아픈 척하며 시간 끄는 것. 한국에서는 중동 팀 경기에서 많이 씀</td>
+<td>[전반] 대표팀 경기 중계</td>
+<td>바닥에 드러누워 안 일어나는 동물·사람, 월요일 아침 이불 = "침대축구"</td>
+<td>특정 지역 비하로 흐르지 않게. 행동만 빌림. <span class="t ok">스테디</span></td>
+<td>https://sports.khan.co.kr/article/201111112245483 , https://www.aljazeera.com/sport/football/2013/04/20134110359855940.html</td>
+</tr>
+<tr>
+<td>버스 세우기 / 텐백</td>
+<td>골문 앞에 수비를 몰아 극단적으로 막는 전술(Parking the bus). 무리뉴와 자주 엮임</td>
+<td>[해축/스포츠팬]</td>
+<td>문 앞을 몸으로 막는 강아지들, 소파 밑을 지키는 고양이</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td>https://www.si.com/soccer/park-the-bus-soccer-meaning-origin-why-teams-use-defensive-tactic-explained , https://thewiki.kr/w/버막</td>
+</tr>
+<tr>
+<td>극장골</td>
+<td>경기 끝나기 직전 터지는 승부 결정골. 2013년쯤 기사에 처음 등장</td>
+<td>[전반] 축구 중계·기사</td>
+<td>마감 1분 전 해냄 = 극장골. 퇴근 직전 일 터짐</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td>https://sgsg.hankyung.com/article/2018070636321 (검색 요약), https://thewiki.kr/w/극장골</td>
+</tr>
+<tr>
+<td>자책골</td>
+<td>자기 팀 골문에 넣은 골</td>
+<td>[전반] 축구 기본 용어</td>
+<td>스스로 망친 장면: 간식 숨기다 자기가 못 찾는 강아지</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>PK / 승부차기</td>
+<td>페널티킥 / 무승부 뒤 번갈아 차기</td>
+<td>[전반] 축구 기본 용어</td>
+<td>일대일로 마주 선 긴장 장면, 눈치 싸움</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>오프사이드</td>
+<td>수비 뒤에 미리 가 있으면 반칙</td>
+<td>[남성 다수] 축구 기본 용어(규칙까지 아는 건 축구 보는 사람)</td>
+<td>남보다 너무 먼저 와 있는 존재 "오프사이드 아님?"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>해트트릭</td>
+<td>한 경기 세 골</td>
+<td>[전반] 축구 기본 용어</td>
+<td>같은 실수 세 번, 세 마리</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>슛 (허정무 해설)</td>
+<td>2012 런던 올림픽 무렵 허정무 해설위원의 "슛" 외침이 팬 사이 유머 코드가 됨</td>
+<td>[해축/스포츠팬] 축구 중계</td>
+<td>공 차기 직전 동물에 "슛!"</td>
+<td>무해. <span class="t old">저무는 중</span></td>
+<td>https://www.wikitree.co.kr/articles/365926</td>
+</tr>
+<tr>
+<td>말도 안 됩니다, 이건 사기입니다</td>
+<td>2006 독일 월드컵 스위스전 판정에 차두리 해설위원이 한 말</td>
+<td>[해축/스포츠팬] 축구 중계</td>
+<td>억울한 표정 동물</td>
+<td><span class="t old">아재 위험</span></td>
+<td>https://www.wikitree.co.kr/articles/365926</td>
+</tr>
+</tbody>
+</table>
+<h3>9-4. 야구(KBO)</h3>
+<table>
+<thead>
+<tr>
+<th>단어</th>
+<th>뜻</th>
+<th>어디서/누가</th>
+<th>농담에서 쓰는 방식</th>
+<th>수위·현재성</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>보살팬 (한화)</td>
+<td>오래 하위권이어도 떠나지 않는 한화 이글스 팬. 2018년쯤부터 붙은 별명. 2025 한국시리즈 준우승(LG에 1승 4패) 뒤에도 매진 행렬</td>
+<td>[해축/스포츠팬] 야구팬 전반, 기사로 일반인도 앎</td>
+<td>끝없이 참아주는 존재: 장난치는 아기 옆 무표정한 개 = "보살"</td>
+<td>애정 섞인 자조. 남의 팀 팬을 놀리는 쪽은 피함. <span class="t ok">스테디</span></td>
+<td>https://osen.co.kr/article/G1111405592 , https://www.esquirekorea.co.kr/article/1886573 , https://www.newsis.com/view/NISX20251031_0003385921</td>
+</tr>
+<tr>
+<td>나는 행복합니다</td>
+<td>한화 응원가(2010~). 지고 있어도 떼창. 연패 때는 "항복합니다"로 바꿔 부르기도</td>
+<td>[팬덤:한화] 대전 구장, 야구팬 전반이 앎</td>
+<td>상황은 망했는데 표정은 평온한 동물 = "나는 행복합니다"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td>https://osen.co.kr/article/G1110885035 , https://www.khan.co.kr/article/201408292120265</td>
+</tr>
+<tr>
+<td>야구 몰라요</td>
+<td>하일성 해설위원 유행어. 예측이 빗나갈 때 덧붙이던 "이래서 야구 몰라요(경기는 끝나봐야 압니다)"</td>
+<td>[전반] 야구 중계, 지금도 기사에 인용</td>
+<td>결과 예측 불가 장면 "○○ 몰라요" 변형: "고양이 몰라요"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td>https://nocutnews.co.kr/news/4652371 , https://car.withnews.kr/?p=35053</td>
+</tr>
+<tr>
+<td>역으로 가나요?</td>
+<td>하일성 해설위원의 또 다른 유행어</td>
+<td>[해축/스포츠팬] 야구 중계</td>
+<td>반대로 움직이는 동물</td>
+<td><span class="t old">아재 위험</span></td>
+<td>https://nocutnews.co.kr/news/4652371</td>
+</tr>
+<tr>
+<td>봄데 / 벚꽃야구</td>
+<td>"봄에만 잘하는 롯데". 시범경기·시즌 초반만 반짝한다는 놀림</td>
+<td>[해축/스포츠팬] 야구팬</td>
+<td>초반만 열심인 것: 3월의 헬스장, 새해 다짐 = "봄데"</td>
+<td>롯데 구단·팬이 싫어하는 별칭. 형식만 빌리고 팀 비하 피함. <span class="t ok">스테디</span></td>
+<td>https://osen.co.kr/article/G1111346041 , https://sports.khan.co.kr/article/202506160536006</td>
+</tr>
+<tr>
+<td>최강야구 / 불꽃야구</td>
+<td>은퇴 선수 야구 예능. 2025년 JTBC와 제작진이 갈라져 JTBC "최강야구"(이종범 감독)와 스튜디오C1 유튜브 "불꽃야구"로 나뉨. 불꽃야구 동시 시청 20만 명대</td>
+<td>[해축/스포츠팬] [남성 다수] JTBC, 스튜디오C1</td>
+<td>은퇴했는데 아직 진심인 존재: 나이 든 개가 공 쫓기 = "최강야구"</td>
+<td>두 프로그램 분쟁이 있어 편 들기 피함. <span class="t ok">현역~스테디</span></td>
+<td>https://www.mt.co.kr/entertainment/2025/09/23/2025092309597234236 , https://www.osen.co.kr/article/G1112603571</td>
+</tr>
+<tr>
+<td>가을야구</td>
+<td>포스트시즌 진출</td>
+<td>[전반] 야구 기본 용어</td>
+<td>가을에도 살아남음, 가을 사진</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>병살</td>
+<td>한 번에 두 명 아웃(더블플레이)</td>
+<td>[해축/스포츠팬] 야구 기본 용어</td>
+<td>한 번 실수로 두 개 망침</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>끝내기</td>
+<td>마지막 공격에서 점수 내 바로 경기 끝냄</td>
+<td>[전반] 야구 기본 용어</td>
+<td>마지막 한 방으로 상황 종료: "끝내기 하품"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>퍼펙트</td>
+<td>한 명도 출루 못 시킨 완벽 투구</td>
+<td>[전반] 야구 기본 용어</td>
+<td>실수 없는 하루, 완벽한 낮잠</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>대타</td>
+<td>원래 타자 대신 나온 타자</td>
+<td>[전반] 야구 용어가 일상어가 됨</td>
+<td>대신 나온 존재: 엄마 대신 아기 돌보는 개 = "대타"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>육성응원 / 떼창 응원가</td>
+<td>선수마다 있는 응원가를 관중이 다 같이 부르는 KBO 문화</td>
+<td>[전반] KBO 전 구단</td>
+<td>여럿이 한 방향 보고 소리 내는 동물 무리 = 응원석</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+</tbody>
+</table>
+<h3>9-5. 배구·격투기·올림픽·기타</h3>
+<table>
+<thead>
+<tr>
+<th>단어</th>
+<th>뜻</th>
+<th>어디서/누가</th>
+<th>농담에서 쓰는 방식</th>
+<th>수위·현재성</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신인감독 김연경 / 필승 원더독스</td>
+<td>MBC 배구 예능(2025 시즌1, 2026 시즌2). 김연경이 감독. 선수 실수에 답답해하는 김연경 모습과 그 성대모사가 SNS 화제</td>
+<td>[전반] MBC</td>
+<td>답답해서 한숨 쉬는 표정 = "김연경 감독 모드". 약체가 이기는 구도 = 원더독스</td>
+<td>우호적 밈. <span class="t ok">현역</span></td>
+<td>https://enews.imbc.com/News/ViewAmp/484933 , https://isplus.com/article/view/isp202611150058 , https://sports.khan.co.kr/article/202511230900003</td>
+</tr>
+<tr>
+<td>식빵 언니</td>
+<td>김연경 별명(경기 중 입 모양에서 나옴)</td>
+<td>[전반] 배구 팬에서 퍼짐</td>
+<td>별명 유래가 욕설 연상이라 생성기는 쓰지 않음</td>
+<td>이번에 출처 확인 못 함. 쓰지 않음</td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>김예지 (사격)</td>
+<td>2024 파리 올림픽. 무표정 "007 카리스마"에 주머니 코끼리 인형 반전. 미국 NBC 10대 화제 스타</td>
+<td>[전반] 파리 올림픽</td>
+<td>무표정하게 집중한 동물 = "김예지 모드". 겉은 냉정 속은 귀여움</td>
+<td>우호적. <span class="t old">저무는 중</span></td>
+<td>https://www.seoul.co.kr/news/2024/08/10/20240810500054</td>
+</tr>
+<tr>
+<td>신유빈 바나나 먹방</td>
+<td>2024 파리 올림픽 탁구 경기 중 바나나 먹는 모습이 화제, "광고 줘라" 반응</td>
+<td>[전반] 파리 올림픽</td>
+<td>쉬는 틈에 열심히 먹는 동물</td>
+<td>우호적. <span class="t old">저무는 중</span></td>
+<td>https://www.twig24.com/news/world/2024/07/31/20240731500145</td>
+</tr>
+<tr>
+<td>주머니 손 사격 (유수프 디케치)</td>
+<td>2024 파리 올림픽 튀르키예 사격 선수. 장비 없이 한 손은 주머니에 넣고 쏴 은메달</td>
+<td>[전반] 세계적 밈</td>
+<td>대충 하는데 잘하는 존재, 무심한 고수 자세</td>
+<td>우호적. <span class="t old">저무는 중</span></td>
+<td>https://www.euronews.com/culture/2024/08/09/meet-the-athletes-who-became-viral-sensations-during-the-paris-olympics</td>
+</tr>
+<tr>
+<td>한일전</td>
+<td>한국 vs 일본 경기. 종목 상관없이 "이건 져선 안 된다"는 정서</td>
+<td>[전반] 전 종목</td>
+<td>사소한 대결을 비장하게: 강아지 두 마리 간식 싸움 = "한일전"</td>
+<td>국가 감정 자극 방향은 피하고 "비장함"만 빌림. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>국대 / 국가대표</td>
+<td>국가대표. "국대급" = 그 분야 최고 수준</td>
+<td>[전반] 범용</td>
+<td>"낮잠 국대", "먹방 국대급"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+</tbody>
+</table>
+<h3>9-6. 패턴형 밈 (시상식·중계 말투)</h3>
+<table>
+<thead>
+<tr>
+<th>단어</th>
+<th>뜻</th>
+<th>어디서/누가</th>
+<th>농담에서 쓰는 방식</th>
+<th>수위·현재성</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역대급</td>
+<td>역사상 손꼽힐 만큼</td>
+<td>[전반] 범용</td>
+<td>"역대급 하품". 흔해서 힘이 약함, 다른 비유와 함께</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td>"역대급 웃긴"</td>
+</tr>
+<tr>
+<td>올해의 OO상 / MVP / 시상식 패러디</td>
+<td>연말 시상식 형식을 빌려 사소한 것에 상 주기. ~도르와 같은 계열</td>
+<td>[전반] 범용</td>
+<td>"2026 올해의 이불 MVP", "신인상 수상 소감" 구도</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>수상 소감 형식</td>
+<td>"이 상을 ○○에게 바칩니다" 시상식 대사 틀</td>
+<td>[전반] 범용</td>
+<td>트로피 들 듯 물건 든 동물에 소감 대사</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>리플레이 / 다시 보기 / VAR</td>
+<td>판정 장면 다시 보기, 비디오 판독</td>
+<td>[전반] 축구·야구 중계</td>
+<td>결정적 순간 사진 = "VAR 결과 무죄", "느린 그림으로 다시 보시죠"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+<tr>
+<td>세리머니</td>
+<td>득점 후 기념 동작</td>
+<td>[전반] 범용</td>
+<td>뭔가 해낸 뒤 포즈 잡은 동물 "세리머니까지 완벽"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td><span class="t q">기억</span></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10. 브레인랏 (Italian brainrot 등) (16)</h2>
+<blockquote>
+<p>3장의 이탈리안 브레인롯·퉁퉁퉁 사후르·트랄랄레로 행을 넓힌 절입니다. 기사에는 "브레인롯" 표기가 더 많이 나옵니다.
+흐름: 2025년 1월 틱톡에서 시작, 3월쯤 정점. 한국은 초등학생 사이에서 크게 유행했습니다(캐릭터 많이 아는 사람끼리 "토론 배틀", 2025 개그콘서트 어린이날 특집 등장, 비공식 굿즈). 2025년 6월쯤부터 급격히 식었다는 기록이 있고, 2025년 5월 초등학교 신문이 벌써 "지난 유행"으로 소개했습니다. 다만 퉁퉁퉁 사후르는 2026년에도 새 파생(집 짓기 영상, 포트나이트 스킨)이 나오고 본인도 "몇 달 전엔 재밌었고 지금도 사후르는 웃겨"라고 해서 따로 봅니다.
+한국에서 쓰는 방식: (1) 소리·리듬 따라 하기(같은 말 세 번 반복, 이탈리아식 억양), (2) 이상한 합성 생물에 이탈리아식 가짜 이름 붙이기, (3) 캐릭터끼리 누가 센지 겨루기(파워스케일링, VS 영상), (4) 굿즈·짤·쇼츠. 10대 중심이라 20대에게는 "초등학생 유행인데 우리도 아는 것" 느낌으로 통합니다.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>단어</th>
+<th>뜻</th>
+<th>어디서/누가</th>
+<th>농담에서 쓰는 방식</th>
+<th>수위·현재성</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이탈리안 브레인롯</td>
+<td>AI로 만든 기괴한 합성 생물 + 이탈리아식 이름 + 이탈리아 억양 TTS 반복 대사 + 조잡한 편집. 미국·한국·독일 등으로 퍼짐</td>
+<td>[10대~20대 초] 2025-01 틱톡에서 시작</td>
+<td>이상한 조합 사진 전반의 틀. "이거 브레인롯 신캐 아님?"</td>
+<td>무해(일부 원본 음성 제외). <span class="t old">저무는 중</span></td>
+<td>https://en.wikipedia.org/wiki/Italian_brainrot , https://letter.wepick.kr/post/911</td>
+</tr>
+<tr>
+<td>퉁퉁퉁 사후르</td>
+<td>방망이 든 나무토막 캐릭터. 이름은 인도네시아 라마단 새벽 식사(사후르) 깨우는 북소리 흉내라 원래는 인도네시아 출신</td>
+<td>[10대~20대 초] 2025 3월 전후 확산. 2026년 4월 "사후르 집 짓기" 파생, 포트나이트 스킨. 브레인롯 중 20대까지 가장 넓게 앎</td>
+<td>"퉁퉁퉁"은 소리 반복만으로 통함. 막대기 든 존재, 새벽에 깨우는 존재, 노크 소리</td>
+<td>무해. 본인 판단 "지금도 웃김". <span class="t ok">현역~스테디</span></td>
+<td>https://knowyourmeme.com/memes/tung-tung-tung-sahur , https://knowyourmeme.com/memes/tung-tung-tung-sahur-building-a-house , https://en.wikipedia.org/wiki/Italian_brainrot</td>
+</tr>
+<tr>
+<td>트리플 T (Triple T)</td>
+<td>퉁퉁퉁 사후르의 별명(이름에 T가 셋). 사후르가 야구 타석에 선 짤에서 퍼짐. "Triple T 댄스" 틱톡 챌린지도 있음</td>
+<td>[10대~20대 초] 해외 틱톡·밈</td>
+<td>방망이 든 자세, 야구 타석 장면 = "트리플 T". 본인이 말한 "tripple t"는 이것으로 보임</td>
+<td>무해. <span class="t ok">현역~저무는 중</span></td>
+<td>https://knowyourmeme.com/memes/triple-t , https://knowyourmeme.com/memes/tung-tung-tung-sahur-triple-t-baseball-gif , https://knowyourmeme.com/memes/triple-t-dance</td>
+</tr>
+<tr>
+<td>트랄랄레로 트랄랄라</td>
+<td>나이키 운동화 신은 다리 셋 상어. 장르 첫 유행 캐릭터</td>
+<td>[10대~20대 초] 2025-01 틱톡</td>
+<td>신발 신은 동물, 리듬 따라 하기</td>
+<td>원본 음성에 신성모독 표현이 있어 무슬림 사용자 반발. 이름·모습만 쓰고 원본 대사는 쓰지 않음. <span class="t old">저무는 중</span></td>
+<td>https://en.wikipedia.org/wiki/Italian_brainrot , https://knowyourmeme.com/editorials/guides/what-are-the-italian-brainrot-animals-the-ai-memes-like-bombardiro-crocodilo-taking-over-tiktok-explained</td>
+</tr>
+<tr>
+<td>브르 브르 파타핌</td>
+<td>나무(숲)와 원숭이를 합친, 발이 큰 캐릭터. 사후르와 누가 센지 겨루는 영상(2025-03-24)이 크게 퍼짐</td>
+<td>[10대~20대 초] 2025 2~3월 틱톡</td>
+<td>발 큰 동물, "브르 브르" 떨림 소리</td>
+<td>무해. <span class="t old">저무는 중</span></td>
+<td>https://knowyourmeme.com/memes/brr-brr-patapim , https://meme.com/memes/brr-brr-patapim</td>
+</tr>
+<tr>
+<td>발레리나 카푸치나</td>
+<td>머리가 카푸치노 잔인 발레리나. 팬 설정상 카푸치노 아사시노의 아내</td>
+<td>[10대~20대 초] 2025. 2026-04 포트나이트 스킨</td>
+<td>발끝으로 선 동물, 커피잔 든 사진</td>
+<td>무해. <span class="t old">저무는 중</span></td>
+<td>https://en.wikipedia.org/wiki/Italian_brainrot , http://www.weschoolnews.com/news/243215</td>
+</tr>
+<tr>
+<td>카푸치노 아사시노</td>
+<td>닌자 캐릭터. 발레리나 카푸치나의 남편(팬 설정)</td>
+<td>[10대~20대 초] 2025</td>
+<td>몰래 다가오는 고양이</td>
+<td>무해. <span class="t old">저무는 중</span></td>
+<td>https://letter.wepick.kr/post/911 , https://en.wikipedia.org/wiki/Italian_brainrot</td>
+</tr>
+<tr>
+<td>침판지니 바나니니</td>
+<td>바나나 몸통 침팬지. "부서지지 않는" 주요 캐릭터</td>
+<td>[10대~20대 초] 2025</td>
+<td>바나나 든 원숭이, 노란 옷 동물</td>
+<td>무해. <span class="t old">저무는 중</span></td>
+<td>https://en.wikipedia.org/wiki/Italian_brainrot , http://www.weschoolnews.com/news/243215</td>
+</tr>
+<tr>
+<td>리릴리 라릴라</td>
+<td>버켄스탁 같은 샌들 신은 선인장 코끼리</td>
+<td>[10대~20대 초] 2025</td>
+<td>샌들 신은 동물, 가시 있는 것</td>
+<td>무해. <span class="t old">저무는 중</span></td>
+<td>https://en.wikipedia.org/wiki/Italian_brainrot , https://letter.wepick.kr/post/911</td>
+</tr>
+<tr>
+<td>트리피 트로피</td>
+<td>주로 새우 몸 고양이(물고기 머리 곰 버전도 있음)</td>
+<td>[10대~20대 초] 2025</td>
+<td>물가 고양이</td>
+<td>무해. <span class="t old">저무는 중</span></td>
+<td>https://en.wikipedia.org/wiki/Italian_brainrot</td>
+</tr>
+<tr>
+<td>브레인롯 훔치기 (Steal a Brainrot)</td>
+<td>브레인롯 캐릭터를 사고 훔치는 로블록스 게임. 2025-05 출시, 2025 가을 동시 접속 2,500만 명대 기록. 사후르가 저작권 분쟁으로 빠졌던 일도 있음</td>
+<td>[10대~20대 초] [게이머] 로블록스, 어린이</td>
+<td>남의 것 몰래 가져가는 동물 = "브레인롯 훔치기"</td>
+<td>무해. <span class="t ok">현역~저무는 중</span></td>
+<td>https://www.pocketgamer.biz/robloxs-steal-a-brainrot-becomes-first-game-to-surpass-25m-concurrent-players , https://knowyourmeme.com/memes/events/tung-tung-tung-sahur-removed-from-steal-a-brainrot</td>
+</tr>
+<tr>
+<td>파워스케일링 / VS 대결</td>
+<td>캐릭터끼리 누가 더 센지 영상·말로 겨루기. 한국 초등학생은 캐릭터 많이 아는 사람끼리 "토론 배틀"까지</td>
+<td>[10대~20대 초] 틱톡, 초등학교</td>
+<td>사진 속 두 동물 대치 = "사후르 vs 파타핌" 구도</td>
+<td>무해. <span class="t old">저무는 중</span></td>
+<td>https://knowyourmeme.com/memes/brr-brr-patapim , https://www.goodnews1.com/news/articleView.html?idxno=449152</td>
+</tr>
+<tr>
+<td>이탈리아식 가짜 이름 (형식)</td>
+<td>생김새를 섞어 "-이노/-이니/-오" 어미와 반복 음절로 이름 짓기("바나나+침팬지 = 침판지니 바나니니")</td>
+<td>[10대~20대 초] 브레인롯 전반</td>
+<td>사진 속 동물에 즉석 이름: 식빵 같은 고양이 = "파니니 고양니니"</td>
+<td>무해. 형식은 아직 통함. <span class="t old">저무는 중</span></td>
+<td>https://letter.wepick.kr/post/911 (이탈리아풍 이름 공식)</td>
+</tr>
+<tr>
+<td>뇌 썩는 콘텐츠 / 고자극 숏폼</td>
+<td>브레인롯(brain rot) 원뜻. 의미 없는 자극 영상에 빠지는 것에 대한 걱정 섞인 말</td>
+<td>[전반] 기사·칼럼</td>
+<td>멍하게 화면 보는 동물 "뇌 썩는 중"</td>
+<td>무해. <span class="t ok">스테디</span></td>
+<td>https://www.psychiatricnews.net/news/articleView.html?idxno=36083 , https://www.goodnews1.com/news/articleView.html?idxno=449152</td>
+</tr>
+</tbody>
+</table>
+<hr /><h2 id="avoid">쓰면 안 되는 말 (16개)과 그 분석</h2>
+<p class="note">이 사전을 만든 생성기는 아래 말을 쓰지 않습니다. 집단 혐오 표현은 가운데 글자를 ○로 가렸습니다.</p>
+<ul>
+<li><b>왜 웃기게 느껴지나:</b> 이 말들도 원래는 웃음에서 나왔습니다. 누군가를 깎아내리면 "우리 편"끼리 묶이는 느낌이 들기 때문입니다(공격형 유머, 비웃음). 실제로 커뮤니티 웃음 댓글을 분석하면 가장 흔한 웃음 방식이 "까기"였습니다.</li>
+<li><b>왜 안 쓰나:</b> 까는 대상이 상황이나 자기 자신이면 같이 웃을 수 있지만, 지역·성별·세대 같은 집단이나 고인·실존 인물이면 그 사람들은 웃음 밖으로 밀려납니다. 같은 말이 한 커뮤니티에서는 농담, 다른 곳에서는 상처가 됩니다.</li>
+<li><b>말투가 꼬리표가 된다:</b> "~노", "이기야" 같은 어미는 뜻보다 "어느 커뮤니티 말투인가"를 드러냅니다. 웃기려는 의도와 상관없이 그 집단의 말로 읽히기 때문에 생성기는 따라 하지 않습니다.</li>
+<li><b>팬덤 경계:</b> 특정 선수·팀·아이돌을 조롱하는 밈은 그 팬덤에게는 싸움 거는 말입니다. 같은 인물이라도 애정 섞인 밈(예: 호날두 [Web발신])은 쓰고, 조롱으로 굳은 밈(예: 날강두)은 쓰지 않습니다.</li>
+</ul>
+<h3>일베 계열 어미·표현 (3)</h3><table><tr><th>말</th><th>뜻·유래와 왜 안 쓰나</th></tr><tr><td>~노 / ~하노 / 이기야</td><td>[커뮤:일베] 일베식 경상도 어미 흉내. 고인 조롱 맥락에서 굳음</td></tr><tr><td>운지 / 부엉이바위 / MC무현 / 노무</td><td>[커뮤:일베] 전직 대통령 죽음 조롱</td></tr><tr><td>홍○ / 전라○언</td><td>[커뮤:일베] 지역 혐오</td></tr></table><h3>지역·성별·세대 혐오 (5)</h3><table><tr><th>말</th><th>뜻·유래와 왜 안 쓰나</th></tr><tr><td>한○ / 한○ / 김치○ / 메갈 / 꼴페미</td><td>[커뮤:성별 갈등 커뮤] 성별 혐오</td></tr><tr><td>허버허버 / 오조오억 / 웅앵웅</td><td>[커뮤:성별 갈등 커뮤] 성별 갈등 논쟁 표현으로 굳음</td></tr><tr><td>~충 (급식충, 틀○충 등) / 틀○</td><td>[전반] 집단 비하</td></tr><tr><td>재○해</td><td>[커뮤:성별 갈등 커뮤] 고인 조롱</td></tr><tr><td>다게스탄 2~3년 보내 (Send him 2-3 years Dagestan and forget)</td><td>UFC 챔피언 이슬람 마카체프가 대니얼 코미어 유튜브에서 "아들 레슬링 잘하게 하려면 다게스탄에 2~3년 보내고 잊어라"라고 한 말. 흔히 하빕(같은 다게스탄 출신) 밈으로 묶여 기억됨. 2025년 1월 틱톡에서 밈화, 2026년 3월 마카체프가 IShowSpeed 동생 건으로 다시 띄움 · [남성 다수] [해축/스포츠팬] 격투기·해외 밈 계정. 국내 확산 정도는 [미확인] · "혹독한 수련 보내기" 방향만: 약해 보이는 새끼 고양이 = "다게스탄 2~3년 보내야 함", 훈련 끝나 근엄해진 동물 = "다게스탄 다녀옴"</td></tr></table><h3>실존 인물 조롱 (3)</h3><table><tr><th>말</th><th>뜻·유래와 왜 안 쓰나</th></tr><tr><td>즙, 롤종원·롤왁굳 같은 특정 선수·인물 조롱 밈</td><td>[커뮤:롤갤] 실존 인물 비하</td></tr><tr><td>날강두</td><td>날강도+호날두. 2019-07-26 유벤투스 방한 친선전에서 호날두가 1분도 안 뛴 노쇼 사건 뒤 붙은 별명 · [전반] 국내 축구팬에서 언론까지 · 쓰지 않음</td></tr><tr><td>레이건 (브레이킹)</td><td>2024 파리 올림픽 호주 브레이킹 선수. 독특한 동작이 세계적 밈이 됐지만 본인 조롱이 심했음 · [범위 미확인] 세계적 밈 · 쓰지 않음 · 위와 같음</td></tr></table><h3>성적·노골 (1)</h3><table><tr><th>말</th><th>뜻·유래와 왜 안 쓰나</th></tr><tr><td>딸롱도르</td><td>성인물 배우 인기 투표 패러디 · [커뮤:에펨·인벤] [남성 다수] 연말 글 · 쓰지 않음</td></tr></table><h3>기타 (팬덤 싸움·모욕 등) (4)</h3><table><tr><th>말</th><th>뜻·유래와 왜 안 쓰나</th></tr><tr><td>개딸 / 대깨문 / 2찍 / 수꼴 / 좌좀</td><td>[커뮤:정치 커뮤] 정치 진영 비하</td></tr><tr><td>역겹도르</td><td>역겨운 행동을 한 선수를 대놓고 비난하는 ~도르 · [커뮤:해외축구 커뮤] · 쓰지 않음 · 위와 같음</td></tr><tr><td>꼴데</td><td>꼴찌+롯데 · [커뮤:야구 커뮤] · 쓰지 않음</td></tr><tr><td>봄바르디로 크로코딜로</td><td>악어 머리 + 2차대전 폭격기 몸 · [10대~20대 초] 2025-02 무렵 · 날아오는 것 같은 동물 자세. 이름만</td></tr></table></main>
 </body></html>
