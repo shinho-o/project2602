@@ -196,3 +196,4 @@
 - 2026-12-01 가설 보드 process/hypotheses.md (H1~H14, 반례·검증 방법·상태)
 - 2026-12-01 15시 데이터 현황 정리 reports/data_status_20261201.md: 제목학원 군중 21명 370평가(11/30 새벽 이후 정체), 사람 명작도 웃김 12%, 유형 테스트 파일럿 6명. H6 수정(말투는 거부권), 스냅샷 responses_20261201_1500
 - 2026-12-01 광고 보류(본인)
+- 2026-12-01 웃음의 진화·공동체·생물학 리서치 완료 research/humor_evolution_biology.md (Provine·Scott 사회적 웃음 30배, Dunbar 엔도르핀, McGraw 양성 위반, Moran 2014 잘 쓰는 사람이 프로 캡션을 덜 웃기게 봄, Nusbaum 2017 개방성, Greengross & Miller 어휘력)
