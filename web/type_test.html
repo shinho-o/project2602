@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>나의 유머 유형</title>
 <meta property="og:title" content="나의 유머 유형">
-<meta property="og:description" content="짤 제목 세 개 중 가장 재밌는 쪽을 고르면 유머 유형을 알려 드립니다. 15문항, 4분.">
+<meta property="og:description" content="짤 코멘트 세 개 중 가장 재밌는 쪽을 고르면 유머 유형을 알려 드립니다. 15문항, 4분.">
 <style>
 :root{--bg:#faf7f2;--fg:#1f1b16;--mut:#776f64;--card:#fff;--line:#e7e0d5;--acc:#e8572a;--acc2:#2a7de8;--bar:#efe8dd;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--fg:#efe9df;--mut:#a39a8c;--card:#211e18;--line:#3a352c;--acc:#ff7a4d;--acc2:#5d9dff;--bar:#2e2a22;color-scheme:dark}}
@@ -18,6 +18,7 @@ img.ph{width:100%;max-height:52vh;object-fit:contain;border-radius:12px;display:
 button{font:inherit;cursor:pointer}
 button.o{font-size:1.05rem;text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
 button.o:hover,button.o:focus-visible{border-color:var(--acc);outline:none}
+@keyframes qpop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}@keyframes qflash{0%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}100%{box-shadow:0 0 0 10px rgba(192,57,43,0)}}#qh.worst{color:#c0392b;animation:qpop .45s ease-out}.opts.worst button.o:not(.best){border-color:#c0392b;animation:qflash .7s ease-out}.opts.worst button.o.best{opacity:.55}.wait{pointer-events:none}
 .orow{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:stretch}.chip{font:inherit;font-size:.8rem;padding:0 10px;border-radius:10px;border:1.5px dashed var(--line);background:none;color:var(--mut);cursor:pointer}.chip.on{border-style:solid;border-color:#c0392b;color:#c0392b}button.o.best{border-color:var(--acc);background:var(--acc);color:#fff}
 button.none{justify-self:center;background:none;border:0;color:var(--mut);text-decoration:underline;padding:6px}
 .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
@@ -55,7 +56,7 @@ function send(o){if(!ENDPOINT)return;const body=JSON.stringify(Object.assign({ty
   post(body,4).then(ok=>{if(!ok){const a=qget();a.push(body);qset(a)}})}
 (function flush(){if(!ENDPOINT)return;const a=qget();if(!a.length)return;qset([]);a.forEach(b=>post(b,3).then(ok=>{if(!ok){const x=qget();x.push(b);qset(x)}}))})();
 function start(){
-  app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 제목 세 개가 나옵니다. 가장 재밌는 것을 고르고, 이어서 가장 별로인 것을 고르면 됩니다. 말투가 어색한 제목에는 옆의 "말투 어색"을 눌러 주세요. 빵 터지지 않아도 피식했으면 충분합니다. '+N+'문항, '+Math.ceil(N*20/60)+'분 정도 걸립니다.</p><p class="mut">제목은 모두 AI가 썼습니다. 사람마다 나오는 사진과 제목이 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이 (선택)<select id="age"><option value="">고르지 않음</option><option value="18">19세 이하</option><option value="21">20~22세</option><option value="24">23~25세</option><option value="27">26~29세</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
+  app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 코멘트 세 개가 나옵니다. 가장 재밌는 것을 고르고, 이어서 가장 별로인 것을 고르면 됩니다. 말투가 어색한 코멘트에는 옆의 "말투 어색"을 눌러 주세요. 빵 터지지 않아도 피식했으면 충분합니다. '+N+'문항, '+Math.ceil(N*20/60)+'분 정도 걸립니다.</p><p class="mut">코멘트는 모두 AI가 썼습니다. 사람마다 나오는 사진과 코멘트가 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이 (선택)<select id="age"><option value="">고르지 않음</option><option value="18">19세 이하</option><option value="21">20~22세</option><option value="24">23~25세</option><option value="27">26~29세</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
   document.getElementById("go").onclick=()=>{age=document.getElementById("age").value;gender=document.getElementById("gender").value;
     const nm=x=>x.cap.replace(/[\s.,!?…~'"]/g,"");
     const CS=["P","K","J","J2","J3"],TRI=[];for(let x=0;x<5;x++)for(let y=x+1;y<5;y++)for(let z=y+1;z<5;z++)TRI.push([CS[x],CS[y],CS[z]]);
@@ -68,7 +69,7 @@ function start(){
 function q(){
   const it=order[i],o=[it.a,it.b,it.d];t0=Date.now();const awk=new Set();let best=null;
   const opt=(c,k)=>'<div class="orow"><button class="o" data-k="'+(k+1)+'">'+esc(c.cap)+'</button><button class="chip" data-a="'+k+'">말투 어색</button></div>';
-  app.innerHTML='<h1 id="qh">가장 재밌는 제목은?</h1><div class="prog"><i style="width:'+(i/order.length*100)+'%"></i></div><p class="mut" id="qs">'+(i+1)+' / '+order.length+' · 빵 터지지 않아도 피식했으면 충분합니다</p><img class="ph" src="'+IMG+esc(it.img)+'.jpg" alt="문제 사진"><div class="opts">'+o.map(opt).join("")+'<button class="none" data-k="0">셋 다 재미없습니다</button></div>';
+  app.innerHTML='<h1 id="qh">가장 재밌는 코멘트는?</h1><div class="prog"><i style="width:'+(i/order.length*100)+'%"></i></div><p class="mut" id="qs">'+(i+1)+' / '+order.length+' · 빵 터지지 않아도 피식했으면 충분합니다</p><img class="ph" src="'+IMG+esc(it.img)+'.jpg" alt="문제 사진"><div class="opts">'+o.map(opt).join("")+'<button class="none" data-k="0">셋 다 재미없습니다</button></div>';
   app.querySelectorAll("button.chip").forEach(b=>b.onclick=()=>{const k=Number(b.dataset.a);awk.has(k)?awk.delete(k):awk.add(k);b.classList.toggle("on",awk.has(k))});
   const finish=(worst)=>{const ch=best?o[best-1]:null;picks.push({it,ch});
     send({type:"hfive",img:it.img,lc:o[0].c,mc:o[1].c,rc:o[2].c,best:ch?ch.c:"0",worst:worst?o[worst-1].c:"",awk:[...awk].map(k=>o[k].c).join(","),lt:o[0].t,mt:o[1].t,rt:o[2].t,pos:i+1,sec:Math.round((Date.now()-t0)/1000)});
@@ -78,7 +79,7 @@ function q(){
     if(best===null){
       if(!k){best=0;finish(0);return}
       best=k;b.classList.add("best");b.disabled=true;
-      document.getElementById("qh").textContent="그럼 가장 별로인 건?";document.getElementById("qs").textContent=(i+1)+" / "+order.length+" · 남은 두 개 중에서 골라 주세요";
+      const qh=document.getElementById("qh");qh.textContent="그럼 가장 별로인 건?";qh.classList.add("worst");const op=app.querySelector(".opts");op.classList.add("worst","wait");setTimeout(()=>op.classList.remove("wait"),450);if(navigator.vibrate)navigator.vibrate(30);document.getElementById("qs").textContent=(i+1)+" / "+order.length+" · 남은 두 개 중에서 골라 주세요";
       const nb=app.querySelector("button.none");nb.textContent="둘 다 비슷합니다";nb.dataset.k="9";
     }else{finish(k===9?0:k)}
   });
@@ -91,10 +92,10 @@ function result(){
   const tops=rate.filter(r=>r[1]===rate[0][1]).map(r=>r[0]);
   const strict=none>=Math.ceil(N*0.4);  // 15문항이면 6번 이상 "셋 다 별로"
   const name=strict?"깐깐한 심사위원형":tops.length>2||rate[0][1]===0?"아직 모르는 형":tops.map(k=>TYPES[k][0]).join(" + ");
-  const desc=strict?"웃음 문턱이 높습니다. AI 제목으로는 아직 웃기기 어려운 분입니다.":tops.length>2||rate[0][1]===0?"고른 제목이 고르게 퍼져서 한 유형으로 묶이지 않습니다.":TYPES[tops[0]][1];
+  const desc=strict?"웃음 문턱이 높습니다. AI 코멘트로는 아직 웃기기 어려운 분입니다.":tops.length>2||rate[0][1]===0?"고른 코멘트가 고르게 퍼져서 한 유형으로 묶이지 않습니다.":TYPES[tops[0]][1];
   const ti=strict?8:(tops.length===1&&rate[0][1]>0?tops[0]:0);
   const img=ti?'<img src="types/type'+ti+'.png" alt="" onerror="this.remove()">':"";
-  app.innerHTML='<div class="res" id="card"><div class="t">나의 유머 유형</div>'+img+'<div class="n">'+esc(name)+'</div><p>'+esc(desc)+'</p>'+rate.map(([k,v])=>'<div class="row"><span>'+TYPES[k][0]+'</span><b><i style="width:'+Math.round(v*100)+'%"></i></b><span>'+Math.round(v*100)+'%</span></div>').join("")+'<p class="t">막대는 그 유형 제목이 나왔을 때 고른 정도입니다. 두 번 이상 나온 유형만 보여 줍니다.'+(none?' "셋 다 재미없습니다"는 '+none+'번 눌렀습니다.':'')+'</p></div><div id="bonus"></div><button class="cta" id="share">결과 공유하기</button><a class="cta ghost" href="../?from=type">짤 제목 더 심사하기</a><button class="cta ghost" id="again">다시 하기</button>';
+  app.innerHTML='<div class="res" id="card"><div class="t">나의 유머 유형</div>'+img+'<div class="n">'+esc(name)+'</div><p>'+esc(desc)+'</p>'+rate.map(([k,v])=>'<div class="row"><span>'+TYPES[k][0]+'</span><b><i style="width:'+Math.round(v*100)+'%"></i></b><span>'+Math.round(v*100)+'%</span></div>').join("")+'<p class="t">막대는 그 유형 코멘트가 나왔을 때 고른 정도입니다. 두 번 이상 나온 유형만 보여 줍니다.'+(none?' "셋 다 재미없습니다"는 '+none+'번 눌렀습니다.':'')+'</p></div><div id="bonus"></div><button class="cta" id="share">결과 공유하기</button><a class="cta ghost" href="../?from=type">다른 짤 더 심사하기</a><button class="cta ghost" id="again">다시 하기</button>';
   document.getElementById("again").onclick=start;
   // 추천 제목 5개: 1등 유형 3개 + 다른 유형 2개를 섞어 O/X로 받는다 (깐깐형이면 그다음 1등 실제 유형)
   const topT=Number(rate.length?rate[0][0]:0);
@@ -104,7 +105,7 @@ function result(){
     const mine=take(b=>b.t===topT,3);const others=new Set();const rest=take(b=>{if(b.t===topT||!b.t||others.has(b.t))return false;others.add(b.t);return true},2);
     const list=shuffle(mine.concat(rest));
     if(list.length){
-      document.getElementById("bonus").innerHTML='<div class="res"><div class="t">'+esc(TYPES[topT][0])+'인 분께 추천하는 제목</div><p class="mut">웃기면 O, 아니면 X를 눌러 주세요.</p>'+list.map((b,k)=>'<div class="bn"><img class="ph" src="'+IMG+esc(b.img)+'.jpg" alt=""><p><b>'+esc(b.cap)+'</b></p><div class="bb"><button class="o" data-b="'+k+'" data-v="1">O</button><button class="o" data-b="'+k+'" data-v="0">X</button></div></div>').join("")+'</div>';
+      document.getElementById("bonus").innerHTML='<div class="res"><div class="t">'+esc(TYPES[topT][0])+'인 분께 추천하는 코멘트</div><p class="mut">웃기면 O, 아니면 X를 눌러 주세요.</p>'+list.map((b,k)=>'<div class="bn"><img class="ph" src="'+IMG+esc(b.img)+'.jpg" alt=""><p><b>'+esc(b.cap)+'</b></p><div class="bb"><button class="o" data-b="'+k+'" data-v="1">O</button><button class="o" data-b="'+k+'" data-v="0">X</button></div></div>').join("")+'</div>';
       document.querySelectorAll("button[data-b]").forEach(btn=>btn.onclick=()=>{const k=Number(btn.dataset.b),b=list[k],v=Number(btn.dataset.v);
         send({type:"hbonus",img:b.img,ct:b.t,top:topT,strict:strict?1:0,liked:v,pos:k+1});
         btn.parentNode.innerHTML='<p class="mut">'+(v?"O":"X")+'로 기록했습니다.</p>'});
