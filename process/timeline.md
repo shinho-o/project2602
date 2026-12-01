@@ -227,3 +227,4 @@
 - 2026-12-01 밤 유형 11개 확장 작업 중단 지점: web/type_test.html TYPES 수정(미배포), 수정 17-10 잠금(로컬), 라벨 세션 실행 중(%LOCALAPPDATA%/Temp/htype_label2/out/labels.json). 다음: 라벨을 data/htype_labels.json 형식으로 합치기 → build_type.py → precheck → site push → 17-10·lock main 복사
 - 2026-12-01 유형 11개 확장 배포(/type/): 라벨 420개 재부착(조건 모름) 표정 148·사연 72·우기기 67·태연 33·뒷이야기 21·받아치기 21·격 15·까기 14·말장난 11·무심 10·역할 8. 수정 17-10 main push
 - 2026-12-02 조건 J(본인 구상 짜임 + 어휘 사전) 생성 시작, 수정 20 잠금(예측: J가 기존 조건보다 더 뽑힘). 말투 분석 정리 reports/tone_analysis.md
+- 2026-12-02 최종 결과물 설계 결정(본인): P/K/J 비교. 조건 K 생성 시작
