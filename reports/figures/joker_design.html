@@ -1,0 +1,177 @@
+<title>웃기는 사람 설계</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 레이아웃: 위 비교도(지금 vs 새로), 아래 단계별 구현 표와 비교 조건 */
+:root{--bg:#f6f3ee;--fg:#22201c;--mut:#6c665d;--line:#d9d2c6;--card:#fffdf9;--new:#c2410c;--ok:#2b7a3d;--mem:#3d5a80;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181714;--fg:#ece8e1;--mut:#a39d93;--line:#3a362f;--card:#211f1b;--new:#ff9a5c;--ok:#6fcf86;--mem:#8fb3e0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181714;--fg:#ece8e1;--mut:#a39d93;--line:#3a362f;--card:#211f1b;--new:#ff9a5c;--ok:#6fcf86;--mem:#8fb3e0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:22px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}h2{font-size:1.15rem;margin:8px 0 0}
+p{margin:0;color:var(--mut);max-width:74ch;line-height:1.6}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+svg{display:block;width:100%;min-width:820px;height:auto;color:var(--fg)}
+figcaption{margin-top:10px;color:var(--mut);font-size:.92rem;line-height:1.6}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:640px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:.82rem}
+td:first-child{white-space:nowrap;font-weight:600}
+.n{color:var(--new);font-weight:600}
+</style>
+<div class="wrap">
+<h1>이해하는 사람에서 웃기는 사람으로</h1>
+<p>지금 구조는 지식을 순서대로 읽고 고르는 "이해하는 사람"입니다. 새 구조는 지식을 창고로 두고, 그 위에서 분위기 파악, 여러 발상가의 동시 발상, 다듬기, 고르기, 개성이 돌아가는 "웃기는 사람"입니다. 주황색이 새로 만드는 부분입니다.</p>
+
+<figure>
+<svg viewBox="0 0 1100 250" role="img" aria-label="지금 구조: 입력이 층을 순서대로 읽고, 한 세션이 후보를 만들고, 거르고, 취향 모델이 고르는 직렬 흐름">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="currentColor">
+<text x="20" y="28" font-weight="700" font-size="15">지금: 이해하는 사람 (직렬)</text>
+<rect x="20" y="70" width="110" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="75" y="105" text-anchor="middle" font-weight="600">입력</text>
+<line x1="130" y1="100" x2="168" y2="100" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="174" y="50" width="300" height="100" rx="8" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.3"/>
+<text x="324" y="76" text-anchor="middle" font-weight="600">층을 순서대로 읽음</text>
+<text x="324" y="98" text-anchor="middle" font-size="11.5" opacity=".75">골격 → 원리 → 매체 → 문화 틀 → 청중</text>
+<text x="324" y="116" text-anchor="middle" font-size="11.5" opacity=".75">→ 최근 → 목소리</text>
+<text x="324" y="138" text-anchor="middle" font-size="11" opacity=".6">한 세션이 전부 읽고 혼자 씀</text>
+<line x1="474" y1="100" x2="512" y2="100" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="518" y="70" width="150" height="60" rx="8" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.3"/>
+<text x="593" y="96" text-anchor="middle" font-weight="600">후보 만들기</text><text x="593" y="114" text-anchor="middle" font-size="11" opacity=".7">원리 목록대로</text>
+<line x1="668" y1="100" x2="706" y2="100" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="712" y="70" width="120" height="60" rx="8" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.3"/>
+<text x="772" y="96" text-anchor="middle" font-weight="600">거르기</text><text x="772" y="114" text-anchor="middle" font-size="11" opacity=".7">오히려 손해</text>
+<line x1="832" y1="100" x2="870" y2="100" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+<rect x="876" y="70" width="120" height="60" rx="8" fill="none" style="stroke:var(--ok)" stroke-width="2"/>
+<text x="936" y="96" text-anchor="middle" font-weight="600">고르기</text><text x="936" y="114" text-anchor="middle" font-size="11" style="fill:var(--ok)">효과 확인</text>
+<line x1="996" y1="100" x2="1034" y2="100" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+<text x="1062" y="104" text-anchor="middle" font-weight="600">제목</text>
+<text x="20" y="200" font-size="12" opacity=".8">결과: 웃긴 걸 잘 설명하지만, 만든 제목은 한 유형으로 몰리고(표정 47%) 명사형 말투(27%)에 "30~40대 같다", "AI 같다"는 반응</text>
+<text x="20" y="222" font-size="12" opacity=".8">빠진 것: 뻔한 반응이 뭔지 아는 감각, 동시에 떠오르는 발상, 말맛 다듬기, 그 사람다운 개성</text>
+</g>
+</svg>
+</figure>
+
+<figure>
+<svg viewBox="0 0 1100 640" role="img" aria-label="새 구조: 지식 창고 위에서 분위기 파악이 뻔한 반응을 정하고, 렌즈가 다른 다섯 발상가가 동시에 떠올리고, 뻔한 것을 빼고, 다듬고, 고르며, 사람 투표가 고르기와 개성을 다시 학습시키는 흐름">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="13" fill="currentColor">
+<text x="20" y="28" font-weight="700" font-size="15">새로: 웃기는 사람 (병렬 발상 + 다듬기)</text>
+
+<!-- 지식 창고 -->
+<rect x="200" y="48" width="600" height="58" rx="10" fill="none" style="stroke:var(--mem)" stroke-width="2"/>
+<text x="500" y="72" text-anchor="middle" font-weight="700" style="fill:var(--mem)">지식 창고 (지금까지 만든 층, 순서 없이 필요할 때 꺼냄)</text>
+<text x="500" y="92" text-anchor="middle" font-size="11.5" opacity=".8">골격 · 원리 · 문화 틀 · 20대 장면 · 이번 달 · 말투 · 목소리 · 커뮤니티 댓글</text>
+
+<!-- 입력 -->
+<rect x="20" y="300" width="100" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="70" y="333" text-anchor="middle" font-weight="600">입력</text>
+<line x1="120" y1="328" x2="152" y2="328" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+
+<!-- 1 분위기 파악 -->
+<rect x="158" y="270" width="140" height="116" rx="8" fill="none" style="stroke:var(--new)" stroke-width="2"/>
+<text x="228" y="296" text-anchor="middle" font-weight="700" style="fill:var(--new)">① 분위기 파악</text>
+<text x="228" y="318" text-anchor="middle" font-size="11.5" opacity=".85">다들 할 뻔한 반응</text>
+<text x="228" y="335" text-anchor="middle" font-size="11.5" opacity=".85">목록을 먼저 만듦</text>
+<text x="228" y="360" text-anchor="middle" font-size="11" opacity=".7">= 피해야 할 기준선</text>
+
+<!-- 1 → 발상가들 (분기) -->
+<line x1="298" y1="328" x2="336" y2="328" stroke="currentColor" stroke-width="1.5"/>
+<line x1="336" y1="168" x2="336" y2="488" stroke="currentColor" stroke-width="1.5"/>
+<g stroke="currentColor" stroke-width="1.5">
+<line x1="336" y1="168" x2="360" y2="168" marker-end="url(#a2)"/><line x1="336" y1="248" x2="360" y2="248" marker-end="url(#a2)"/><line x1="336" y1="328" x2="360" y2="328" marker-end="url(#a2)"/><line x1="336" y1="408" x2="360" y2="408" marker-end="url(#a2)"/><line x1="336" y1="488" x2="360" y2="488" marker-end="url(#a2)"/>
+</g>
+<text x="318" y="152" text-anchor="middle" font-size="11" opacity=".75">동시에</text>
+
+<!-- 2 병렬 발상가 다섯 -->
+<g fill="none" style="stroke:var(--new)" stroke-width="1.6">
+<rect x="366" y="142" width="200" height="52" rx="7"/><rect x="366" y="222" width="200" height="52" rx="7"/><rect x="366" y="302" width="200" height="52" rx="7"/><rect x="366" y="382" width="200" height="52" rx="7"/><rect x="366" y="462" width="200" height="52" rx="7"/>
+</g>
+<text x="466" y="134" text-anchor="middle" font-weight="700" style="fill:var(--new)">② 병렬 발상 (서로 못 봄)</text>
+<text x="378" y="163" font-weight="600">원리 렌즈</text><text x="378" y="181" font-size="11" opacity=".75">한 원리만 들고 빠르게 5개</text>
+<text x="378" y="243" font-weight="600">등장인물 렌즈</text><text x="378" y="261" font-size="11" opacity=".75">사진 속 누가 무슨 말을</text>
+<text x="378" y="323" font-weight="600">20대 장면 렌즈</text><text x="378" y="341" font-size="11" opacity=".75">알바·자취·과제·단톡</text>
+<text x="378" y="403" font-weight="600">이번 달 렌즈</text><text x="378" y="421" font-size="11" opacity=".75">요즘 밈·커뮤 말맛</text>
+<text x="378" y="483" font-weight="600">엉뚱한 연상 렌즈</text><text x="378" y="501" font-size="11" opacity=".75">먼 단어에서 출발</text>
+
+<!-- 창고 → 발상가 (꺼내 씀) -->
+<g stroke="currentColor" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="4 4">
+<line x1="466" y1="106" x2="466" y2="140" marker-end="url(#a2)"/>
+</g>
+<text x="476" y="124" font-size="11" opacity=".7">꺼내 씀</text>
+
+<!-- 발상가 → 모으기 -->
+<g stroke="currentColor" stroke-width="1.5">
+<line x1="566" y1="168" x2="600" y2="168"/><line x1="566" y1="248" x2="600" y2="248"/><line x1="566" y1="328" x2="600" y2="328"/><line x1="566" y1="408" x2="600" y2="408"/><line x1="566" y1="488" x2="600" y2="488"/>
+<line x1="600" y1="168" x2="600" y2="488"/><line x1="600" y1="328" x2="626" y2="328" marker-end="url(#a2)"/>
+</g>
+<text x="612" y="318" font-size="11" opacity=".75">25개쯤</text>
+
+<!-- 3 뻔한 것 빼기 -->
+<rect x="632" y="282" width="130" height="92" rx="8" fill="none" style="stroke:var(--new)" stroke-width="2"/>
+<text x="697" y="308" text-anchor="middle" font-weight="700" style="fill:var(--new)">③ 뻔한 것 빼기</text>
+<text x="697" y="330" text-anchor="middle" font-size="11.5" opacity=".85">①의 목록과 겹치는</text>
+<text x="697" y="347" text-anchor="middle" font-size="11.5" opacity=".85">발상을 버림</text>
+<!-- ① → ③ 기준선 -->
+<path d="M228 386 L228 560 L697 560 L697 378" fill="none" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+<text x="460" y="552" text-anchor="middle" font-size="11" opacity=".75">기준선으로 비교</text>
+
+<line x1="762" y1="328" x2="790" y2="328" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+<!-- 4 다듬기 -->
+<rect x="796" y="262" width="140" height="132" rx="8" fill="none" style="stroke:var(--new)" stroke-width="2"/>
+<text x="866" y="288" text-anchor="middle" font-weight="700" style="fill:var(--new)">④ 다듬기</text>
+<text x="866" y="310" text-anchor="middle" font-size="11.5" opacity=".85">말투 2~3개로 다시 써 봄</text>
+<text x="866" y="327" text-anchor="middle" font-size="11.5" opacity=".85">가장 짧게 줄임</text>
+<text x="866" y="344" text-anchor="middle" font-size="11.5" opacity=".85">끝맺음 한 음절 고름</text>
+<text x="866" y="372" text-anchor="middle" font-size="11" opacity=".7">사람 손 조건 따로</text>
+<line x1="936" y1="328" x2="964" y2="328" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+<!-- 5 고르기 -->
+<rect x="970" y="282" width="110" height="92" rx="8" fill="none" style="stroke:var(--ok)" stroke-width="2"/>
+<text x="1025" y="310" text-anchor="middle" font-weight="700">⑤ 고르기</text>
+<text x="1025" y="330" text-anchor="middle" font-size="11.5" opacity=".85">취향 모델</text>
+<text x="1025" y="350" text-anchor="middle" font-size="11" style="fill:var(--ok)">지금 것 그대로</text>
+<!-- 제목, 투표 -->
+<line x1="1025" y1="374" x2="1025" y2="420" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="970" y="426" width="110" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="1025" y="453" text-anchor="middle" font-weight="600">제목</text>
+<line x1="1025" y1="470" x2="1025" y2="500" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/>
+<rect x="955" y="506" width="140" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="1025" y="533" text-anchor="middle" font-weight="600">사람 투표</text>
+<!-- 피드백 -->
+<path d="M1090 528 L1094 528 L1094 328 L1084 328" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+<!-- 개성 -->
+<rect x="796" y="140" width="190" height="76" rx="8" fill="none" style="stroke:var(--new)" stroke-width="2"/>
+<text x="891" y="166" text-anchor="middle" font-weight="700" style="fill:var(--new)">⑥ 개성</text>
+<text x="891" y="186" text-anchor="middle" font-size="11.5" opacity=".85">그 사람다운 유머감</text>
+<text x="891" y="203" text-anchor="middle" font-size="11" opacity=".7">좋아하는 원리·말투·문턱</text>
+<path d="M955 540 L760 540 L760 610 L1060 610 L1060 180 L986 180" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+<text x="910" y="603" text-anchor="middle" font-size="11" opacity=".8">투표로 취향 모델과 개성을 다시 학습</text>
+<line x1="866" y1="216" x2="866" y2="256" stroke="currentColor" stroke-width="1.3" marker-end="url(#a2)"/>
+<text x="876" y="240" font-size="11" opacity=".75">말맛 기준</text>
+<path d="M796 178 L590 178 L590 140 L568 140" fill="none" stroke="currentColor" stroke-opacity=".7" stroke-width="1.3" marker-end="url(#a2)"/>
+<text x="690" y="170" text-anchor="middle" font-size="11" opacity=".75">발상 방향</text>
+</g>
+</svg>
+<figcaption>지식은 순서대로 읽는 층이 아니라 필요할 때 꺼내는 창고가 됩니다. 다양성은 지시문 목록이 아니라 서로를 못 보는 여러 발상가에서 나오고, "뻔한 반응" 목록을 기준선으로 빼서 먼 발상만 남깁니다. 남은 것은 말투를 바꿔 다듬은 뒤 취향 모델이 고르고, 사람 투표가 고르기와 개성을 다시 가르칩니다.</figcaption>
+</figure>
+
+<h2>단계별로 어떻게 구현하나</h2>
+<div class="tw"><table>
+<tr><th>단계</th><th>구현</th><th>지금 있는 것과의 관계</th></tr>
+<tr><td class="n">① 분위기 파악</td><td>사진마다 "누구나 할 반응" 10개를 먼저 뽑음 (분리 세션). 기존 조건들이 쓴 제목도 여기에 넣음</td><td>새로. 오늘 나온 "같은 제목이 겹친다", "뻔하다"를 기준선으로 씀</td></tr>
+<tr><td class="n">② 병렬 발상</td><td>렌즈 하나만 받은 분리 세션 5개가 사진마다 짧게 5개씩. 서로의 결과를 못 봄</td><td>V 조건은 한 세션이 7갈래를 다 써서 짜 맞춘 느낌이 났음 → 세션을 나눔</td></tr>
+<tr><td class="n">③ 뻔한 것 빼기</td><td>①과 뜻이 겹치는 후보를 문장 임베딩 거리로 버림 (규칙, AI 판단 아님)</td><td>거르기(F)는 AI가 판단해서 손해였음 → 기준선 비교로 바꿈</td></tr>
+<tr><td class="n">④ 다듬기</td><td>남은 후보마다 말투 층에서 2~3개 말투로 다시 쓰고 가장 짧게. 비교 조건으로 "본인이 다듬기"</td><td>말투 층(L3k) 사용. 일괄 규칙 다듬기는 실패했으므로 후보마다</td></tr>
+<tr><td>⑤ 고르기</td><td>취향 모델 + 유형 테스트 투표</td><td>그대로 (효과 확인된 부분)</td></tr>
+<tr><td class="n">⑥ 개성</td><td>특정 사람(예: 본인)이 고른 기록으로 원리·말투·문턱 선호를 정리해 발상 방향과 다듬기 기준에 넣음</td><td>연구자 데이터(수정 17-3)와 유형 테스트 축을 씀</td></tr>
+</table></div>
+
+<h2>무엇과 비교하나 (유형 테스트에 넣을 조건)</h2>
+<div class="tw"><table>
+<tr><th>조건</th><th>무엇이 다른가</th><th>답하는 질문</th></tr>
+<tr><td>지금 (R, W, V)</td><td>직렬 층, 한 세션</td><td>기준</td></tr>
+<tr><td>병렬 발상 + 고르기</td><td>② + ③ + ⑤</td><td>발상을 나누면 더 웃긴가</td></tr>
+<tr><td>병렬 발상 + 다듬기 + 고르기</td><td>② + ③ + ④ + ⑤</td><td>말맛 다듬기가 더하는 것</td></tr>
+<tr><td>같은 내용, 사람이 다듬기</td><td>④만 본인이</td><td>"내용은 AI, 말맛은 사람"이 맞나</td></tr>
+</table></div>
+</div>
