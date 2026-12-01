@@ -28,6 +28,11 @@ def check():
         os.unlink(f.name)
         if r.returncode != 0:
             errs.append(page + " JS 문법 오류: " + (r.stderr.strip().splitlines() or ["?"])[-1])
+        elif page == "docs/type/index.html":  # smoke: 가짜 DOM으로 첫 화면을 실제로 그려 본다
+            js = "const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const js=s.match(/<script>([\s\S]*)<\/script>/)[1];let h='';const el={set innerHTML(v){h=v},get innerHTML(){return h},querySelectorAll:()=>[]};global.location={search:'?from=test',origin:'',pathname:''};global.document={getElementById:i=>i==='app'?el:{value:''}};new Function(js)();if(!h.includes('문항'))throw new Error('첫 화면이 비어 있음')"
+            r = subprocess.run(["node", "-e", js, fp], capture_output=True, text=True)
+            if r.returncode != 0:
+                errs.append(page + " 실행 오류: " + (r.stderr.strip().splitlines() or ["?"])[-1])
     src = "\n".join(open(os.path.join(ROOT, "web", f), encoding="utf-8").read() for f in ["review_v5.html", "type_test.html"] if os.path.exists(os.path.join(ROOT, "web", f)))
     lines = [l for l in src.splitlines() if not l.lstrip().startswith(("const ITEMS=", "const POOL="))]
     text = "\n".join(lines)
