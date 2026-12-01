@@ -12,7 +12,7 @@ items = [{"img": img, "caps": [{"c": c, "cap": cap, "t": int(lab.get(img, {}).ge
 src = src.replace("const POOL=[];", "const POOL=" + json.dumps(items, ensure_ascii=False).replace("<", "\\u003c") + ";", 1)
 bp = os.path.join(ROOT, "data/htype_bonus.json")  # [{img,t,cap}] V 조건의 고르지 않은 후보
 bonus = json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else []
-src = src.replace("const BONUS=[];", "const BONUS=" + json.dumps(bonus, ensure_ascii=False).replace("<", "\u003c") + ";", 1)
+src = src.replace("const BONUS=[];", "const BONUS=" + json.dumps(bonus, ensure_ascii=False).replace("<", "\\u003c") + ";", 1)
 if "--preview" in sys.argv:
     out = sys.argv[sys.argv.index("--preview") + 1]; os.makedirs(out + "/img", exist_ok=True)
     src = src.replace('const IMG="../img/";', 'const IMG="img/";', 1)
