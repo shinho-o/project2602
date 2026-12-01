@@ -66,10 +66,8 @@ if __name__ == "__main__":
     keep = _save("J3_keep.json", rule_filter(s5, s1))
     pick = _load("J3_pick.json")
     if not pick:
-        task = ("# ⑥ 고르기
-s5.json에 사진마다 후보가 있다. 사진(photos/)을 보고 처음 보는 한국 20대가 소리 내 웃을 짤 제목 1개를 골라라. "
-                "한 방이 큰 것, 사진을 보자마자 연결되는 것, 사람이 쓴 것 같은 말투(설명조·AI 말투 감점).
-"
+        task = ("# ⑥ 고르기\ns5.json에 사진마다 후보가 있다. 사진(photos/)을 보고 처음 보는 한국 20대가 소리 내 웃을 짤 제목 1개를 골라라. "
+                "한 방이 큰 것, 사진을 보자마자 연결되는 것, 사람이 쓴 것 같은 말투(설명조·AI 말투 감점).\n"
                 "출력 out/s6.json: {\"fr_001\": {\"i\": 순번(0부터), \"why\": \"한 줄\"}, ...} 사진 전부")
         res = {}
         with ThreadPoolExecutor(3) as ex:
