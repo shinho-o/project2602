@@ -120,10 +120,15 @@ def stage6(s5):
         if c: pick[i] = {"cap": c[min(int(k), len(c) - 1)]["line"], "bridge": c[min(int(k), len(c) - 1)].get("bridge", ""), "why": res.get(i, {}).get("why", "")}
     json.dump(pick, open(OUT + "/J_pick.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); return pick
 
+def _load(name):
+    p = os.path.join(OUT, name)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
 if __name__ == "__main__":
-    s1 = stage1(); print("s1", len(s1), flush=True)
-    s2 = stage2(s1); print("s2", sum(len(v) for v in s2.values()), flush=True)
-    s3 = stage3(s1, s2); print("s3", sum(len(v) for v in s3.values()), flush=True)
-    keep = stage4(s1, s3); print("s4 keep", sum(len(v) for v in keep.values()), flush=True)
-    s5 = stage5(keep); print("s5", sum(len(v) for v in s5.values()), flush=True)
-    pick = stage6(s5); print("J picks", len(pick), flush=True)
+    # 끊겨도 이어서: 이미 저장된 단계는 건너뜀 (단계 내용은 그대로)
+    s1 = _load("s1.json") or stage1(); print("s1", len(s1), flush=True)
+    s2 = _load("s2.json") or stage2(s1); print("s2", sum(len(v) for v in s2.values()), flush=True)
+    s3 = _load("s3.json") or stage3(s1, s2); print("s3", sum(len(v) for v in s3.values()), flush=True)
+    keep = _load("s4_keep.json") or stage4(s1, s3); print("s4 keep", sum(len(v) for v in keep.values()), flush=True)
+    s5 = _load("s5.json") or stage5(keep); print("s5", sum(len(v) for v in s5.values()), flush=True)
+    pick = _load("J_pick.json") or stage6(s5); print("J picks", len(pick), flush=True)
