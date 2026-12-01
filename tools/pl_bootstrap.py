@@ -9,7 +9,9 @@
 
 제외 규칙 (수정 21, 21-2)
   1. 경로가 test인 세션, --exclude-sessions 파일에 적은 세션(연구자 본인)은 뺀다.
-  2. 같은 세션이 같은 사진에 여러 번 답했으면 마지막 답만 쓴다 (시각 순, 같으면 파일 순서).
+  2. 같은 세션이 같은 사진에 여러 번 답했으면 마지막 답만 쓴다. "마지막"은 파일(시트) 줄 순서로 정한다.
+     시트는 받은 순서대로 줄을 덧붙이고, 시각 열은 "2026. 12. 1 오후 9:33:50" 꼴이라 문자열 정렬이 시간 순서와
+     어긋나므로 쓰지 않는다 (수정 21-4).
   3. 성의 없는 응답: 세션의 문항 중앙 응답 시간(초)이 3 미만이거나, 15문항 이상 답했고 모든 문항에서
      같은 자리(왼쪽·가운데·오른쪽 중 하나)를 "가장 재밌음"으로 고른 세션. 주 분석에서 빼고 민감도 분석에서 넣는다.
      ("셋 다 재미없음"이 한 번이라도 있으면 "모두 같은 자리"가 아니다.)
@@ -50,6 +52,9 @@ COLS = {"sid": "세션", "img": "짤", "l": "왼쪽 조건", "m": "가운데 조
         "worst": "가장 별로", "awk": "말투 어색", "sec": "초", "path": "경로", "time": "시각"}
 
 
+DROPPED = []  # 형식이 안 맞아 버린 줄 (파일 줄 번호, 이유)
+
+
 def read_rows(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -58,6 +63,7 @@ def read_rows(path):
         g = lambda k: (r.get(COLS[k]) or "").strip()
         shown = [g("l"), g("m"), g("r")]
         if not all(c in CONDS for c in shown) or len(set(shown)) != 3:
+            DROPPED.append((n + 2, "보여 준 조건 셋이 형식에 안 맞음"))
             continue
         try:
             sec = float(g("sec"))
@@ -71,7 +77,7 @@ def read_rows(path):
 def clean(rows, excluded):
     """제외 규칙 1, 2. 세션별 묶음과 세션별 성의 없음 여부를 돌려준다."""
     last = {}
-    for r in sorted(rows, key=lambda r: (r["time"], r["n"])):
+    for r in sorted(rows, key=lambda r: r["n"]):  # 파일 줄 순서 = 받은 순서 (수정 21-4)
         if r["path"] == "test" or r["sid"] in excluded or not r["sid"]:
             continue
         last[(r["sid"], r["img"])] = r
@@ -245,7 +251,9 @@ def main():
         "민감도: pumasi 제외": [s for s in main_s if path[s] != "pumasi"],
         "민감도: pumasi만": [s for s in main_s if path[s] == "pumasi"],
     }
-    res = {"input_rows": len(rows), "excluded_sessions_listed": len(excluded),
+    if DROPPED:
+        print(f"형식이 안 맞아 버린 줄 {len(DROPPED)}개: {DROPPED[:10]}", file=sys.stderr)
+    res = {"input_rows": len(rows), "dropped_rows": len(DROPPED), "dropped_examples": DROPPED[:20], "excluded_sessions_listed": len(excluded),
            "careless_sessions": sorted(s for s in all_s if careless[s]), "boot": a.boot, "seed": a.seed, "prior": PRIOR,
            "analyses": {}}
     for name, sids in plans.items():
