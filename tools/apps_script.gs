@@ -30,7 +30,7 @@ function doPost(e) {
   if (d.type === 'hbonus') return addBonus(d);
   if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || RATINGS.indexOf(d.r) < 0) return out({ ok: false, error: 'bad row' });
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  lock.waitLock(30000);
   try {
     SpreadsheetApp.openById(SHEET_ID).getSheetByName(TAB).appendRow([
       new Date(), clip(d.nick, 20), clip(d.sid, 12), d.id, d.id[0],
@@ -49,7 +49,7 @@ function addComment(d) {
   const txt = String(d.text || '').trim(), nick = String(d.cnick || '').trim() || '익명';
   if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || !txt || txt.length > 100) return out({ ok: false, error: 'bad comment' });
   if (BAD.test(txt) || BAD.test(nick)) return out({ ok: false, error: 'blocked' });
-  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
   try {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName(CTAB) || ss.insertSheet(CTAB);
@@ -63,7 +63,7 @@ function addComment(d) {
 // 판 끝난 뒤 AI 맞히기 게임 기록
 function addQuiz(d) {
   if (!/^[A-Z]\d{2,3}$/.test(d.h || '') || !/^[A-Z]\d{2,3}$/.test(d.a || '')) return out({ ok: false, error: 'bad quiz' });
-  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
   try {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName('맞히기') || ss.insertSheet('맞히기');
@@ -77,7 +77,7 @@ function addQuiz(d) {
 function addType(d) {
   const C = /^[PQRTMWVU]$/;  // V·U: 새 조건 자리
   if (!/^fr_\d{3}$/.test(d.img || '') || !C.test(d.lc || '') || !C.test(d.rc || '') || (d.mc && !C.test(d.mc)) || !(C.test(d.pick || '') || d.pick === '0')) return out({ ok: false, error: 'bad type row' });
-  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
   try {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName('유형 테스트') || ss.insertSheet('유형 테스트');
@@ -92,7 +92,7 @@ function addType(d) {
 // 유형 테스트 결과 화면의 추천 제목 O/X (1등 유형 3개 + 다른 유형 2개 섞음)
 function addBonus(d) {
   if (!/^fr_\d{3}$/.test(d.img || '') || [0, 1].indexOf(Number(d.liked)) < 0) return out({ ok: false, error: 'bad bonus row' });
-  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
   try {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName('유형 추천') || ss.insertSheet('유형 추천');
