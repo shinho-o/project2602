@@ -27,6 +27,7 @@ function doPost(e) {
   if (d.type === 'comment') return addComment(d);
   if (d.type === 'quiz') return addQuiz(d);
   if (d.type === 'htype') return addType(d);
+  if (d.type === 'hbonus') return addBonus(d);
   if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || RATINGS.indexOf(d.r) < 0) return out({ ok: false, error: 'bad row' });
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -74,15 +75,30 @@ function addQuiz(d) {
 
 // 유머 유형 테스트 (속은 조건 짝 고르기): 사진 하나 고를 때마다 한 줄. pick = 고른 조건 글자, 0 = 둘 다 별로
 function addType(d) {
-  const C = /^[PQRTMW]$/;
-  if (!/^fr_\d{3}$/.test(d.img || '') || !C.test(d.lc || '') || !C.test(d.rc || '') || !(C.test(d.pick || '') || d.pick === '0')) return out({ ok: false, error: 'bad type row' });
+  const C = /^[PQRTMWVU]$/;  // V·U: 새 조건 자리
+  if (!/^fr_\d{3}$/.test(d.img || '') || !C.test(d.lc || '') || !C.test(d.rc || '') || (d.mc && !C.test(d.mc)) || !(C.test(d.pick || '') || d.pick === '0')) return out({ ok: false, error: 'bad type row' });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName('유형 테스트') || ss.insertSheet('유형 테스트');
     if (sh.getLastRow() === 0) sh.appendRow(['시각', '세션', '짤', '왼쪽 조건', '오른쪽 조건', '고른 조건', '왼쪽 유형', '오른쪽 유형', '순서', '초', '나이', '성별', '경로']);
     sh.appendRow([new Date(), clip(d.sid, 12), d.img, d.lc, d.rc, d.pick, Number(d.lt) || 0, Number(d.rt) || 0,
-      Number(d.pos) || '', Number(d.sec) || '', Number(d.age) || '', clip(d.gender, 8), clip(d.from, 20)]);
+      Number(d.pos) || '', Number(d.sec) || '', Number(d.age) || '', clip(d.gender, 8), clip(d.from, 20),
+      d.mc || '', Number(d.mt) || 0]);  // 가운데 보기 (3개 보기부터)
+  } finally { lock.releaseLock(); }
+  return out({ ok: true });
+}
+
+// 유형 테스트 결과 화면의 추천 제목 O/X (1등 유형 3개 + 다른 유형 2개 섞음)
+function addBonus(d) {
+  if (!/^fr_\d{3}$/.test(d.img || '') || [0, 1].indexOf(Number(d.liked)) < 0) return out({ ok: false, error: 'bad bonus row' });
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sh = ss.getSheetByName('유형 추천') || ss.insertSheet('유형 추천');
+    if (sh.getLastRow() === 0) sh.appendRow(['시각', '세션', '짤', '제목 유형', '1등 유형', '깐깐형', 'O(1)/X(0)', '순서', '나이', '성별', '경로']);
+    sh.appendRow([new Date(), clip(d.sid, 12), d.img, Number(d.ct) || 0, Number(d.top) || 0, Number(d.strict) ? 1 : 0, Number(d.liked),
+      Number(d.pos) || '', Number(d.age) || '', clip(d.gender, 8), clip(d.from, 20)]);
   } finally { lock.releaseLock(); }
   return out({ ok: true });
 }
