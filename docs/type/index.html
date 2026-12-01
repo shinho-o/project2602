@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>나의 유머 유형</title>
 <meta property="og:title" content="나의 유머 유형">
-<meta property="og:description" content="짤 제목 세 개 중 가장 웃긴 쪽을 고르면 유머 유형을 알려 드립니다. 15문항, 4분.">
+<meta property="og:description" content="짤 제목 세 개 중 가장 재밌는 쪽을 고르면 유머 유형을 알려 드립니다. 15문항, 4분.">
 <style>
 :root{--bg:#faf7f2;--fg:#1f1b16;--mut:#776f64;--card:#fff;--line:#e7e0d5;--acc:#e8572a;--acc2:#2a7de8;--bar:#efe8dd;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root{--bg:#16140f;--fg:#efe9df;--mut:#a39a8c;--card:#211e18;--line:#3a352c;--acc:#ff7a4d;--acc2:#5d9dff;--bar:#2e2a22;color-scheme:dark}}
@@ -47,14 +47,14 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 let order=[],i=0,picks=[],t0=0,age="",gender="";
 function send(o){if(!ENDPOINT)return;try{fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({type:"htype",sid,age,gender,from:FROM},o))}).catch(()=>{})}catch(e){}}
 function start(){
-  app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 제목 세 개가 나옵니다. 가장 웃긴 것을 고르면 됩니다. '+N+'문항, '+Math.ceil(N*16/60)+'분 정도 걸립니다.</p><p class="mut">제목은 모두 AI가 썼습니다. 사람마다 나오는 사진과 제목이 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이 (선택)<select id="age"><option value="">고르지 않음</option><option value="18">19세 이하</option><option value="21">20~22세</option><option value="24">23~25세</option><option value="27">26~29세</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
+  app.innerHTML='<h1>나의 유머 유형</h1><p class="mut">짤 하나에 제목 세 개가 나옵니다. 가장 재밌는 것을 고르면 됩니다. 빵 터지지 않아도 피식했으면 충분합니다. '+N+'문항, '+Math.ceil(N*16/60)+'분 정도 걸립니다.</p><p class="mut">제목은 모두 AI가 썼습니다. 사람마다 나오는 사진과 제목이 다릅니다. 고른 답은 유머 연구에 쓰이며 이름이나 연락처는 받지 않습니다.</p><div class="demo"><label>나이 (선택)<select id="age"><option value="">고르지 않음</option><option value="18">19세 이하</option><option value="21">20~22세</option><option value="24">23~25세</option><option value="27">26~29세</option><option value="35">30대</option><option value="45">40대 이상</option></select></label><label>성별 (선택)<select id="gender"><option value="">고르지 않음</option><option>여성</option><option>남성</option><option>기타</option></select></label></div><button class="cta" id="go">시작하기</button>';
   document.getElementById("go").onclick=()=>{age=document.getElementById("age").value;gender=document.getElementById("gender").value;
     const nm=x=>x.cap.replace(/[\s.,!?…~'"]/g,"");
     order=shuffle(POOL.slice()).slice(0,N).map(p=>{const c=shuffle(p.caps.slice());const a=c[0],b=c.find(x=>nm(x)!==nm(a)),d=c.find(x=>nm(x)!==nm(a)&&nm(x)!==nm(b));return {img:p.img,a,b,d}});i=0;picks=[];q()};  // 조건이 달라도 같은 제목이면 짝으로 안 씀
 }
 function q(){
   const it=order[i],o=[it.a,it.b,it.d];t0=Date.now();
-  app.innerHTML='<h1>가장 웃긴 제목은?</h1><div class="prog"><i style="width:'+(i/order.length*100)+'%"></i></div><p class="mut">'+(i+1)+' / '+order.length+'</p><img class="ph" src="'+IMG+esc(it.img)+'.jpg" alt="문제 사진"><div class="opts">'+o.map((c,k)=>'<button class="o" data-k="'+(k+1)+'">'+esc(c.cap)+'</button>').join("")+'<button class="none" data-k="0">셋 다 별로입니다</button></div>';
+  app.innerHTML='<h1>가장 재밌는 제목은?</h1><div class="prog"><i style="width:'+(i/order.length*100)+'%"></i></div><p class="mut">'+(i+1)+' / '+order.length+' · 빵 터지지 않아도 피식했으면 충분합니다</p><img class="ph" src="'+IMG+esc(it.img)+'.jpg" alt="문제 사진"><div class="opts">'+o.map((c,k)=>'<button class="o" data-k="'+(k+1)+'">'+esc(c.cap)+'</button>').join("")+'<button class="none" data-k="0">셋 다 재미없습니다</button></div>';
   app.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{
     const k=Number(b.dataset.k),ch=k?o[k-1]:null;picks.push({it,ch});
     send({img:it.img,lc:o[0].c,mc:o[1].c,rc:o[2].c,pick:ch?ch.c:"0",lt:o[0].t,mt:o[1].t,rt:o[2].t,pos:i+1,sec:Math.round((Date.now()-t0)/1000)});
@@ -71,7 +71,7 @@ function result(){
   const desc=strict?"웃음 문턱이 높습니다. AI 제목으로는 아직 웃기기 어려운 분입니다.":tops.length>2||rate[0][1]===0?"고른 제목이 고르게 퍼져서 한 유형으로 묶이지 않습니다.":TYPES[tops[0]][1];
   const ti=strict?8:(tops.length===1&&rate[0][1]>0?tops[0]:0);
   const img=ti?'<img src="types/type'+ti+'.png" alt="" onerror="this.remove()">':"";
-  app.innerHTML='<div class="res" id="card"><div class="t">나의 유머 유형</div>'+img+'<div class="n">'+esc(name)+'</div><p>'+esc(desc)+'</p>'+rate.map(([k,v])=>'<div class="row"><span>'+TYPES[k][0]+'</span><b><i style="width:'+Math.round(v*100)+'%"></i></b><span>'+Math.round(v*100)+'%</span></div>').join("")+'<p class="t">막대는 그 유형 제목이 나왔을 때 고른 정도입니다. 두 번 이상 나온 유형만 보여 줍니다.'+(none?' "셋 다 별로"는 '+none+'번 눌렀습니다.':'')+'</p></div><div id="bonus"></div><button class="cta" id="share">결과 공유하기</button><a class="cta ghost" href="../?from=type">짤 제목 더 심사하기</a><button class="cta ghost" id="again">다시 하기</button>';
+  app.innerHTML='<div class="res" id="card"><div class="t">나의 유머 유형</div>'+img+'<div class="n">'+esc(name)+'</div><p>'+esc(desc)+'</p>'+rate.map(([k,v])=>'<div class="row"><span>'+TYPES[k][0]+'</span><b><i style="width:'+Math.round(v*100)+'%"></i></b><span>'+Math.round(v*100)+'%</span></div>').join("")+'<p class="t">막대는 그 유형 제목이 나왔을 때 고른 정도입니다. 두 번 이상 나온 유형만 보여 줍니다.'+(none?' "셋 다 재미없습니다"는 '+none+'번 눌렀습니다.':'')+'</p></div><div id="bonus"></div><button class="cta" id="share">결과 공유하기</button><a class="cta ghost" href="../?from=type">짤 제목 더 심사하기</a><button class="cta ghost" id="again">다시 하기</button>';
   document.getElementById("again").onclick=start;
   // 추천 제목 5개: 1등 유형 3개 + 다른 유형 2개를 섞어 O/X로 받는다 (깐깐형이면 그다음 1등 실제 유형)
   const topT=Number(rate.length?rate[0][0]:0);
