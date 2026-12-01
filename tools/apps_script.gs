@@ -74,15 +74,16 @@ function addQuiz(d) {
 
 // 유머 유형 테스트 (속은 조건 짝 고르기): 사진 하나 고를 때마다 한 줄. pick = 고른 조건 글자, 0 = 둘 다 별로
 function addType(d) {
-  const C = /^[PQRTMW]$/;
-  if (!/^fr_\d{3}$/.test(d.img || '') || !C.test(d.lc || '') || !C.test(d.rc || '') || !(C.test(d.pick || '') || d.pick === '0')) return out({ ok: false, error: 'bad type row' });
+  const C = /^[PQRTMWVU]$/;  // V·U: 새 조건 자리
+  if (!/^fr_\d{3}$/.test(d.img || '') || !C.test(d.lc || '') || !C.test(d.rc || '') || (d.mc && !C.test(d.mc)) || !(C.test(d.pick || '') || d.pick === '0')) return out({ ok: false, error: 'bad type row' });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName('유형 테스트') || ss.insertSheet('유형 테스트');
     if (sh.getLastRow() === 0) sh.appendRow(['시각', '세션', '짤', '왼쪽 조건', '오른쪽 조건', '고른 조건', '왼쪽 유형', '오른쪽 유형', '순서', '초', '나이', '성별', '경로']);
     sh.appendRow([new Date(), clip(d.sid, 12), d.img, d.lc, d.rc, d.pick, Number(d.lt) || 0, Number(d.rt) || 0,
-      Number(d.pos) || '', Number(d.sec) || '', Number(d.age) || '', clip(d.gender, 8), clip(d.from, 20)]);
+      Number(d.pos) || '', Number(d.sec) || '', Number(d.age) || '', clip(d.gender, 8), clip(d.from, 20),
+      d.mc || '', Number(d.mt) || 0]);  // 가운데 보기 (3개 보기부터)
   } finally { lock.releaseLock(); }
   return out({ ok: true });
 }
