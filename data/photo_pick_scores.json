@@ -1,0 +1,1426 @@
+{
+"0510c509": {
+"need": 3,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "대파 꽂힌 눈사람"
+},
+"118131cd": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "절벽 위 산양 두 마리"
+},
+"19a30c3e": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "정면 응시하는 양 둘"
+},
+"2fde1468": {
+"need": 2,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "목털 부푼 비둘기 그림"
+},
+"4f0d1c2a": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "침대에 누운 노견"
+},
+"7b5882c2": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "웃는 듯한 하이에나"
+},
+"94211fa0": {
+"need": 3,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "울음주머니 부푼 개구리"
+},
+"acf62cf3": {
+"need": 1,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "난간 위 초록 비둘기"
+},
+"ba0bb45e": {
+"need": 4,
+"selffunny": 3,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "미니의자 위 햄스터"
+},
+"d93df847": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "담장 위 장모 고양이"
+},
+"dea71b3d": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "레고 로봇"
+},
+"f0f21288": {
+"need": 3,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "얼굴 같은 접시 음식"
+},
+"in_005": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "깃털 범벅 개 (베개 사고)"
+},
+"in_009": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "조명 둘러앉아 밥먹는 고양이들"
+},
+"in_014": {
+"need": 4,
+"selffunny": 2,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "벽 구멍 드나드는 고양이 둘"
+},
+"in_036": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "앞니 나온 알파카"
+},
+"in_050": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "입 벌려 웃는 말"
+},
+"in_055": {
+"need": 3,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "혀 내민 스라소니"
+},
+"in_063": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "왕눈이 닭 인형과 사과"
+},
+"in_078": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "소리지르는 고무닭 조형물"
+},
+"lk2_005": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "노려보는 넓적부리황새"
+},
+"lk2_014": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "심드렁한 고양이 얼굴"
+},
+"lk2_018": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "철망 앞 사람과 사자"
+},
+"lk2_022": {
+"need": 2,
+"selffunny": 5,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "펭귄 앞 셀카 물범"
+},
+"lk2_025": {
+"need": 2,
+"selffunny": 5,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "유리병에 눈 왜곡된 고양이"
+},
+"lk2_030": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "이빨 보이며 웃는 물고기"
+},
+"lk2_033": {
+"need": 5,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "나무서 떨어지는 새끼사자"
+},
+"lk2_036": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "등돌린 펭귄과 날개편 펭귄"
+},
+"lk2_040": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "목 감싸 안는 미어캣"
+},
+"lk2_044": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "썩소 짓는 암사자"
+},
+"lk2_051": {
+"need": 3,
+"selffunny": 4,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "깔깔 웃는 흰올빼미"
+},
+"lk2_054": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "줄기 뒤 숨은 실잠자리"
+},
+"lk2_057": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "부리로 얼굴 막힌 바다오리"
+},
+"lk2_060": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "촬영자 덮치는 독수리"
+},
+"lk2_068": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "입 벌린 카멜레온"
+},
+"lk2_071": {
+"need": 2,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "물범 사진 닮은 퍼그"
+},
+"lk2_076": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "잎 물고 놀란 코알라"
+},
+"lk2_083": {
+"need": 4,
+"selffunny": 3,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "앞발 모은 흰 고양이"
+},
+"lk_001": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "까마귀 앞 맥의 표정"
+},
+"lk_004": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "운전대 잡은 고양이"
+},
+"lk_009": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "원숭이 얹힌 남자 동상"
+},
+"lk_015": {
+"need": 5,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "두발로 선 고양이와 치즈냥"
+},
+"lk_019": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "기겁한 허스키"
+},
+"lk_024": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "팔짱 낀 듯한 거북"
+},
+"lk_027": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "째려보는 표범"
+},
+"lk_033": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "상자 속 뚱한 고양이"
+},
+"lk_040": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "미어캣 틈 고양이"
+},
+"lk_045": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "사람(얼굴 안 보임)",
+"note": "자전거 탄 스모선수 뒷모습"
+},
+"lk_048": {
+"need": 3,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "핀아트에 찍힌 얼굴"
+},
+"lk_051": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "빙벽서 뛰어내리는 펭귄"
+},
+"lk_055": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "김 피어오르는 펭귄"
+},
+"lk_062": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "정면 보는 고양이 떼"
+},
+"lk_069": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "경악한 고양이"
+},
+"lk_073": {
+"need": 3,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "사람(얼굴 안 보임)",
+"note": "고무가면 벗는 사람"
+},
+"lk_076": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "기차 얼굴 클로즈업"
+},
+"lk_079": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "운전대 고양이(중복)"
+},
+"lk_084": {
+"need": 3,
+"selffunny": 2,
+"cute": 0,
+"exclude": 1,
+"kind": "장소·상황",
+"note": "다리 위 오토바이 정체"
+},
+"lk_088": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "시바견 옆얼굴"
+},
+"lk_095": {
+"need": 3,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "사자 문고리"
+},
+"lk_099": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 1,
+"kind": "장소·상황",
+"note": "운하로 빠지는 자전거"
+},
+"0616a198": {
+"need": 1,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "일본 음료 자판기"
+},
+"1445953e": {
+"need": 3,
+"selffunny": 2,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "카메라 응시하는 물개"
+},
+"1a0147d8": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "솔방울 문 다람쥐"
+},
+"3d99f54a": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "정색하고 노려보는 부엉이"
+},
+"52f5410c": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "웅장하게 찍힌 라바콘"
+},
+"8a6998b8": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "손 모은 수상한 다람쥐"
+},
+"9f171794": {
+"need": 2,
+"selffunny": 1,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "방석에서 자는 코기"
+},
+"b6cbdf25": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "일제히 쳐다보는 양떼"
+},
+"c09179d8": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "올려다보는 늙은 치와와"
+},
+"dc50e1de": {
+"need": 2,
+"selffunny": 1,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "풀밭의 햄스터"
+},
+"e4d18c2b": {
+"need": 3,
+"selffunny": 2,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "새끼들 거느린 거위"
+},
+"f98708ee": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "해초 위 엎드린 물범"
+},
+"in_007": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "팔짱 끼고 삐진 침팬지"
+},
+"in_011": {
+"need": 5,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "문 위에서 내려다보는 고양이"
+},
+"in_023": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "인상 쓰는 개"
+},
+"in_041": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "선글라스 씹는 앵무새"
+},
+"in_052": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "간식 받는 눈 커진 개"
+},
+"in_058": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "다리 들고 정색한 고양이"
+},
+"in_073": {
+"need": 2,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "표정 그린 달걀들"
+},
+"lk2_001": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "해변 펭귄과 다가가는 남자"
+},
+"lk2_006": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "서서 박수치는 고릴라"
+},
+"lk2_016": {
+"need": 5,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "피크닉 테이블 앉은 곰"
+},
+"lk2_019": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "사람 쳐다보는 치타"
+},
+"lk2_023": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "웃는 개와 엿보는 고양이"
+},
+"lk2_026": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "와인잔 너머 개 얼굴"
+},
+"lk2_031": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "가는 나무 뒤에 숨은 곰"
+},
+"lk2_034": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "하품하는 하마 옆 왜가리"
+},
+"lk2_038": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "날아차기 캥거루"
+},
+"lk2_041": {
+"need": 3,
+"selffunny": 5,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "연어에 맞는 곰"
+},
+"lk2_049": {
+"need": 2,
+"selffunny": 4,
+"cute": 0,
+"exclude": 1,
+"kind": "동물",
+"note": "SLOW 표지판 앞 거북"
+},
+"lk2_052": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "상어 앞 놀란 물고기"
+},
+"lk2_055": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "열창하는 듯한 다람쥐"
+},
+"lk2_058": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "풀로 얼굴 덮인 새"
+},
+"lk2_061": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "충격받은 표정 올빼미"
+},
+"lk2_069": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "놀란 아기 코끼리"
+},
+"lk2_073": {
+"need": 3,
+"selffunny": 5,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "양말 신고 비명 치와와"
+},
+"lk2_077": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "방충망 매달린 고양이"
+},
+"lk2_086": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "내려다보는 검은 고양이"
+},
+"lk_002": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "흙덩이 던지는 고릴라"
+},
+"lk_005": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "생각에 잠긴 개구리상"
+},
+"lk_010": {
+"need": 2,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "휠체어와 악어 표지판"
+},
+"lk_016": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "절하듯 기지개 고양이"
+},
+"lk_020": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "사모예드 표정 2컷"
+},
+"lk_025": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "사람(얼굴 안 보임)",
+"note": "누운 고양이 만지는 경찰"
+},
+"lk_028": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "원형 배치 고양이 합성"
+},
+"lk_035": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "입 벌린 놀란 고양이"
+},
+"lk_043": {
+"need": 1,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "장소·상황",
+"note": "물속 기포"
+},
+"lk_046": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "사람(얼굴 안 보임)",
+"note": "부서진 자전거 옆 남자"
+},
+"lk_049": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "한쪽 눈 빛나는 고양이"
+},
+"lk_053": {
+"need": 3,
+"selffunny": 5,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "연어에 뺨 맞는 곰"
+},
+"lk_056": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "천장에 붙은 듯한 개"
+},
+"lk_065": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "삐죽머리 화난 새"
+},
+"lk_070": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "마주 선 털북숭이 비둘기"
+},
+"lk_074": {
+"need": 5,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "못마땅한 눈빛의 개"
+},
+"lk_077": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "사람 다리 종이학"
+},
+"lk_080": {
+"need": 3,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "엎드려 쳐다보는 알파카"
+},
+"lk_086": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "반쪽만 보이는 시바"
+},
+"lk_089": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "진흙 속 코끼리 구조"
+},
+"lk_097": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "지프 옆 백사자와 아이"
+},
+"0a579085": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "잎 위 개구리"
+},
+"158a2715": {
+"need": 3,
+"selffunny": 1,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "나무 타는 다람쥐"
+},
+"2cfeaa08": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "튀튀 입은 금색 해골"
+},
+"45bcd2cc": {
+"need": 3,
+"selffunny": 2,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "어미에 뽀뽀하는 새끼물범"
+},
+"72f16ffd": {
+"need": 1,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "꽃 드레스 고전 삽화"
+},
+"8d449528": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "베네치아 쌍가면"
+},
+"aa5a09f8": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "노려보는 부엉이"
+},
+"b7ab2a24": {
+"need": 2,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "양파링과 샌드위치"
+},
+"d0182ca6": {
+"need": 3,
+"selffunny": 2,
+"cute": 0,
+"exclude": 1,
+"kind": "장소·상황",
+"note": "눈사람과 커플"
+},
+"de682582": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "뒤집혀 버려진 우산"
+},
+"e8cdca1a": {
+"need": 3,
+"selffunny": 2,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "누워 뒹구는 고양이"
+},
+"in_003": {
+"need": 3,
+"selffunny": 4,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "양동이 속 아기올빼미들"
+},
+"in_008": {
+"need": 5,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "울타리 넘은 코끼리 코"
+},
+"in_013": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "밥 뺏긴 고양이"
+},
+"in_025": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "올려다보며 웃는 개"
+},
+"in_047": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "소곤대는 오리 셋"
+},
+"in_054": {
+"need": 3,
+"selffunny": 3,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "안경 쓴 독서견"
+},
+"in_060": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "고깔 물고 가는 개"
+},
+"in_075": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "장소·상황",
+"note": "벤치에 앉은 눈사람"
+},
+"lk2_004": {
+"need": 2,
+"selffunny": 5,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "변기 위 폰 보는 고양이"
+},
+"lk2_010": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "헬기 삼킬 듯한 수송기"
+},
+"lk2_017": {
+"need": 2,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "뚱뚱한 비둘기"
+},
+"lk2_021": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "고양이와 웃는 도마뱀"
+},
+"lk2_024": {
+"need": 3,
+"selffunny": 3,
+"cute": 1,
+"exclude": 0,
+"kind": "동물",
+"note": "안경 너머 고양이"
+},
+"lk2_029": {
+"need": 2,
+"selffunny": 5,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "손가락 욕 거북"
+},
+"lk2_032": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "바이올린 켜는 듯한 새"
+},
+"lk2_035": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "이빨 드러낸 물고기"
+},
+"lk2_039": {
+"need": 2,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "날개 달린 영양"
+},
+"lk2_042": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "머리 없는 펭귄"
+},
+"lk2_050": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "열창 포즈 마멋"
+},
+"lk2_053": {
+"need": 5,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "거꾸로 박힌 여우"
+},
+"lk2_056": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "수면 달리는 새"
+},
+"lk2_059": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "사진가 등 탄 여우"
+},
+"lk2_066": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "유리문 앞 허스키 표정"
+},
+"lk2_070": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "어색한 표정 물범"
+},
+"lk2_075": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "기둥 뒤 숨은 맥"
+},
+"lk2_079": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "검은 고양이 속 하나"
+},
+"lk2_087": {
+"need": 2,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "충전되는 고양이"
+},
+"lk_003": {
+"need": 3,
+"selffunny": 1,
+"cute": 0,
+"exclude": 1,
+"kind": "장소·상황",
+"note": "임종 장면 옛 그림"
+},
+"lk_007": {
+"need": 3,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "위 보는 펭귄 둘"
+},
+"lk_011": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "흰 늑대 사이 성난 늑대"
+},
+"lk_018": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "이불 속 눈빛 개"
+},
+"lk_023": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "말린 생선 노리는 고양이"
+},
+"lk_026": {
+"need": 2,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "레몬 투구 고양이"
+},
+"lk_032": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "발레 포즈 개"
+},
+"lk_037": {
+"need": 3,
+"selffunny": 3,
+"cute": 0,
+"exclude": 1,
+"kind": "동물",
+"note": "犬 스티커 위 고양이"
+},
+"lk_044": {
+"need": 5,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "물건",
+"note": "찡그린 남자 옛 그림"
+},
+"lk_047": {
+"need": 3,
+"selffunny": 4,
+"cute": 0,
+"exclude": 1,
+"kind": "동물",
+"note": "곰 주의 표지판 든 곰"
+},
+"lk_050": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "립스틱 묻은 개"
+},
+"lk_054": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "웃는 개와 놀란 개"
+},
+"lk_057": {
+"need": 4,
+"selffunny": 4,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "고개 꺾은 올빼미"
+},
+"lk_068": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "도둑갈매기와 펭귄"
+},
+"lk_071": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "뱀에 올라탄 개구리"
+},
+"lk_075": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "사람(얼굴 안 보임)",
+"note": "솜뭉치 맞은 히어로"
+},
+"lk_078": {
+"need": 4,
+"selffunny": 3,
+"cute": 0,
+"exclude": 0,
+"kind": "장소·상황",
+"note": "트럭 짐칸 위 곰"
+},
+"lk_081": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "사람(얼굴 안 보임)",
+"note": "괴수와 씨름하는 히어로"
+},
+"lk_087": {
+"need": 4,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "장소·상황",
+"note": "지구 위 우주유영"
+},
+"lk_092": {
+"need": 3,
+"selffunny": 1,
+"cute": 0,
+"exclude": 0,
+"kind": "사람(얼굴 안 보임)",
+"note": "대치하는 히어로 둘"
+},
+"lk_098": {
+"need": 4,
+"selffunny": 2,
+"cute": 0,
+"exclude": 0,
+"kind": "동물",
+"note": "포효하는 백호와 호랑이"
+}
+}

@@ -4,10 +4,11 @@
 import json, os, re, sys, shutil, subprocess, random
 from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "joker_J"); os.makedirs(OUT, exist_ok=True)
-WORK = os.path.join(os.environ["LOCALAPPDATA"], "Temp", "jokerJ")
+SET = os.environ.get("JOKER_SET", "")  # "" = 1차(fr_ 60장), "set2" = 새 사진 40장
+OUT = os.path.join(ROOT, "data", "joker_J" + ("_" + SET if SET else "")); os.makedirs(OUT, exist_ok=True)
+WORK = os.path.join(os.environ["LOCALAPPDATA"], "Temp", "jokerJ" + SET)
 POOL = json.load(open(os.path.join(ROOT, "data/htype_pool.json"), encoding="utf-8"))
-IMGS = sorted(POOL)
+IMGS = sorted(POOL) if not SET else json.load(open(os.path.join(ROOT, "data/photo_set2.json"), encoding="utf-8"))["selected40"]
 LEX = json.load(open(os.path.join(ROOT, "data/joker_lexicon_current.json"), encoding="utf-8"))
 REAL = json.load(open(os.path.join(ROOT, "data/register_corpus/real_pool_100.json"), encoding="utf-8"))
 TONE = ("말맛 기준(실제 20대 대화 통계): 짧게(대부분 10자 안팎), 마침표 없음, 설명 없이 반응하듯 툭. "
@@ -46,7 +47,7 @@ def stage1():
             "existing.json의 기존 제목도 이미 나온 것이므로 참고.\n출력 out/s1.json: {\"fr_001\": {\"odd\": \"...\", \"obvious\": [8개]}, ...} 사진 전부")
     res = {}
     with ThreadPoolExecutor(3) as ex:
-        for r in ex.map(lambda k_c: run_session(f"s1_{k_c[0]}", task, {"existing.json": {i: list(POOL[i].values()) for i in k_c[1]}}, "s1.json", k_c[1]), enumerate(chunks(IMGS, 3))):
+        for r in ex.map(lambda k_c: run_session(f"s1_{k_c[0]}", task, {"existing.json": {i: list(POOL.get(i, {}).values()) for i in k_c[1]}}, "s1.json", k_c[1]), enumerate(chunks(IMGS, 3))):
             res.update(r)
     json.dump(res, open(OUT + "/s1.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); return res
 
@@ -88,7 +89,7 @@ def sim(a, b):
 def stage4(s1, s3):
     keep = {}
     for i, js in s3.items():
-        base = s1.get(i, {}).get("obvious", []) + list(POOL[i].values())
+        base = s1.get(i, {}).get("obvious", []) + list(POOL.get(i, {}).values())
         keep[i] = [j for j in js if max([sim(j.get("line", ""), o) for o in base] + [0]) < 0.5]
     json.dump(keep, open(OUT + "/s4_keep.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); return keep
 

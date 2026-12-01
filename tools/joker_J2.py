@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import joker_pipeline as jp
 OUT = jp.OUT
-LEG = json.load(open(os.path.join(OUT, "legend_examples_80.json"), encoding="utf-8"))
+LEG = json.load(open(os.path.join(jp.ROOT, "data/joker_J/legend_examples_80.json"), encoding="utf-8"))
 TONE2 = ("제목 자리 말투: 짤 제목은 구경꾼의 보고가 아니라 사진 속 누군가가 지금 하는 말(대사)이거나, 그 장면을 한 컷 만화처럼 보여 주는 한 줄이다. "
          "legend.json은 사람들이 웃은 실제 제목학원 명작이다(다른 사진, 베끼지 말고 말투·박자만): 대사체, 만화·더빙·사극 같은 극화 말투, '~했다' 같은 담담한 서술이 많다. "
          "금지: '~임' '~함' '~음' '~옴' '~됨' '~중' 같은 명사형 끝맺음, '~한 이유', '~라서 ~함'처럼 웃음 포인트를 설명하는 꼴, ~습니다·~네요·~군요 같은 AI 존댓말(인물 대사로 자연스러운 존댓말은 됨), 마침표·느낌표 끝. "

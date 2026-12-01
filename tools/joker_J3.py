@@ -47,7 +47,7 @@ def write(memos):
 def rule_filter(s5, s1):
     out = {}; raw = 0
     for i, xs in s5.items():
-        base = s1.get(i, {}).get("obvious", []) + list(jp.POOL[i].values())
+        base = s1.get(i, {}).get("obvious", []) + list(jp.POOL.get(i, {}).values())
         keep = []
         for x in xs:
             raw += 1; l = re.sub(r"[.!]+$", "", x.get("line", "").strip())
