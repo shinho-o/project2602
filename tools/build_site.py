@@ -11,6 +11,7 @@ if url:
     assert re.match(r"^https://script\.google\.com/macros/s/[\w-]+/exec$", url), "웹 앱 URL 형식이 아님"
 base = open(os.path.join(ROOT, "web", "review_v5.html"), encoding="utf-8").read()  # v5 틀: 나이·성별, 사진당 1제목, 주의 확인, 본 적 있음
 head = ('<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<script data-goatcounter="https://humor-harness.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
         '<meta name="robots" content="noindex,nofollow">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta property="og:title" content="이 짤 제목, 웃긴가요?">'
