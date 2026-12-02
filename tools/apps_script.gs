@@ -29,6 +29,7 @@ function doPost(e) {
   if (d.type === 'htype') return addType(d);
   if (d.type === 'hbonus') return addBonus(d);
   if (d.type === 'hfive') return addFive(d);
+  if (d.type === 'dictfb') return addDictFb(d);
   if (!/^[A-Z]\d{2,3}$/.test(d.id || '') || RATINGS.indexOf(d.r) < 0) return out({ ok: false, error: 'bad row' });
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
@@ -169,4 +170,22 @@ function dailyBackup() {
 function installBackupTrigger() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'dailyBackup').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('dailyBackup').timeBased().everyDays(1).atHour(4).inTimezone('Asia/Seoul').create();
+}
+
+
+// 어휘·밈 사전 피드백 (/dict/): 단어별 맞아요·좀 달라요·이제 안 써요, 한 줄 의견, 빠진 말 제보. 이름·연락처는 받지 않는다
+function addDictFb(d) {
+  const V = /^(ok|diff|old|new)$/;
+  const word = String(d.word || '').trim(), note = String(d.note || '').trim();
+  if (!V.test(d.vote || '') || !word || word.length > 40 || note.length > 200) return out({ ok: false, error: 'bad dict row' });
+  if (BAD.test(word) || BAD.test(note)) return out({ ok: false, error: 'blocked' });
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sh = ss.getSheetByName('사전 피드백') || ss.insertSheet('사전 피드백');
+    if (sh.getLastRow() === 0) sh.appendRow(['시각', '세션', '단어', '의견', '한 줄', '분야']);
+    const label = { ok: '맞아요', diff: '좀 달라요', old: '이제 안 써요', new: '빠진 말 제보' }[d.vote];
+    sh.appendRow([new Date(), clip(d.sid, 12), clip(word, 40), label, clip(note, 200), clip(d.sec, 30)]);
+  } finally { lock.releaseLock(); }
+  return out({ ok: true });
 }
